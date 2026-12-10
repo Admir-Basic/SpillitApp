@@ -1,0 +1,1471 @@
+{
+  "common": {
+    "appName": "Spillit",
+    "retry": "Pokušaj ponovo",
+    "save": "Sačuvaj",
+    "cancel": "Odustani",
+    "copy": "Kopiraj",
+    "copied": "Kopirano!",
+    "confirm": "Potvrdi",
+    "continue": "Nastavi",
+    "next": "Dalje",
+    "back": "Nazad",
+    "goHome": "Nazad na moje grupe",
+    "comingSoon": "Uskoro ✨",
+    "close": "Zatvori",
+    "more": "Više"
+  },
+  "errors": {
+    "title": "Ups",
+    "generic": "Nešto je pošlo po zlu. Pokušaj ponovo.",
+    "network": "Ne možemo do Spillita. Provjeri internet pa pokušaj ponovo.",
+    "UNAUTHORIZED": "Sesija je istekla. Pokušaj ponovo.",
+    "INVALID_REFRESH_TOKEN": "Sesija je istekla. Pokušaj ponovo.",
+    "NOT_FOUND": "Nismo to našli.",
+    "NOT_A_MEMBER": "Nisi (više) član ove grupe.",
+    "ADMIN_ONLY": "To može samo admin grupe.",
+    "GROUP_FULL": "Grupa je puna.",
+    "ALREADY_MEMBER": "Već si u ovoj grupi.",
+    "REQUEST_PENDING": "Tvoj zahtjev već čeka admina.",
+    "INVALID_INVITE": "Ovaj link za poziv više ne radi. Traži novi.",
+    "INVALID_TIMEZONE": "Vremenska zona tvog uređaja nije podržana.",
+    "DAILY_TIME_COOLDOWN": "Vrijeme pitanja je nedavno mijenjano. Pokušaj kasnije.",
+    "ADULT_NOT_ALLOWED": "18+ paketi se mogu uključiti tek kad svi članovi potvrde da imaju 18 ili više godina.",
+    "QUESTION_NOT_OPEN": "Ovo pitanje još nije otvoreno.",
+    "QUESTION_CLOSED": "Glasanje za ovo pitanje je zatvoreno.",
+    "ALREADY_ANSWERED": "Već si glasao/la na ovo pitanje.",
+    "INVALID_CHOICE": "Taj izbor ne važi. Izaberi ponovo.",
+    "INVALID_FILE": "Ta slika ne radi. Probaj neku drugu.",
+    "STORAGE_DISABLED": "Slanje slika trenutno nije dostupno.",
+    "RATE_LIMITED": "Polako malo 😅 Pokušaj opet za koji trenutak.",
+    "ALREADY_NUDGED": "Već si ih gurnuo/la za ovo pitanje.",
+    "NOTHING_TO_NUDGE": "Svi su već glasali 🎉",
+    "CHAT_LOCKED": "Prvo glasaj, pa se uključi u chat.",
+    "MESSAGE_EMPTY": "Napiši nešto ili izaberi GIF.",
+    "INVALID_GIF": "Taj GIF ne može proći. Probaj neki drugi.",
+    "NOT_YOURS": "Možeš brisati samo svoje poruke.",
+    "INVALID_REPORT_TARGET": "To se više ne može prijaviti.",
+    "INSUFFICIENT_COINS": "Nemaš dovoljno coina za to.",
+    "GROUP_INACTIVE": "Vašoj grupi treba više članova prije nego što to možeš uraditi.",
+    "PACK_NOT_AVAILABLE": "Ovaj paket trenutno nije dostupan.",
+    "PACK_ACTIVE": "Ovaj paket je već aktivan u vašoj grupi — prvo ga odigrajte.",
+    "PACK_ALREADY_CLAIMED": "Vaša grupa je već dobila svoj besplatni paket.",
+    "PACK_AGE_LOCKED": "18+ paketi su isključeni u ovoj grupi.",
+    "PACK_NEEDS_MEMBERS": "Za ovaj paket vašoj grupi treba više članova.",
+    "TEXT_NOT_ALLOWED": "Taj tekst nije dozvoljen. Probaj drugim riječima.",
+    "STREAK_NOT_SAVABLE": "Ovaj niz se više ne može spasiti.",
+    "PROMO_INVALID": "Taj kod ne postoji ili je istekao.",
+    "PROMO_USED": "Ovaj kod si već iskoristio/la.",
+    "PROMO_NEEDS_GROUP": "Ovaj kod otključava paket — prvo izaberi grupu.",
+    "AD_LIMIT_REACHED": "To su svi videi za danas. Vrati se sutra!",
+    "FEATURE_DISABLED": "Ovo trenutno nije dostupno.",
+    "USER_BANNED": "Ovaj nalog je blokiran.",
+    "INVALID_STATE": "To trenutno nije moguće — osvježi i pokušaj ponovo.",
+    "PACK_ALREADY_OWNED": "Vaša grupa već ima ovaj paket.",
+    "QUICK_GAME_ACTIVE": "U ovoj grupi je brza igra već u toku.",
+    "QUICK_NOT_PLAYABLE": "Ovaj paket se trenutno ne može igrati u brzoj igri.",
+    "QUICK_NOT_ENOUGH_PLAYERS": "Treba da se pridruži još igrača prije početka.",
+    "QUICK_QUESTION_OPEN": "Prvo otkrij rezultate.",
+    "CANNOT_KICK_SELF": "Ne možeš izbaciti sebe — napusti grupu.",
+    "QUICK_HOT_SEAT_UNAVAILABLE": "Ovaj paket nema dovoljno pitanja za rundu „na vrućoj stolici“.",
+    "QUICK_GUESTS_OFF": "Gosti ne mogu ući u ovu igru.",
+    "QUICK_GAME_FULL": "Ova igra je puna.",
+    "NICKNAME_TAKEN": "Neko u ovoj igri već koristi taj nadimak.",
+    "PHOTO_CLOSED": "Ovaj foto izazov je zatvoren.",
+    "PHOTO_SUBMIT_FIRST": "Prvo pošalji svoju fotku, pa glasaj.",
+    "PHOTO_OWN_VOTE": "Ne možeš glasati za svoju fotku."
+  },
+  "time": {
+    "justNow": "upravo",
+    "minutesAgo_one": "prije {{count}} min",
+    "minutesAgo_few": "prije {{count}} min",
+    "minutesAgo_other": "prije {{count}} min",
+    "hoursAgo_one": "prije {{count}} h",
+    "hoursAgo_few": "prije {{count}} h",
+    "hoursAgo_other": "prije {{count}} h",
+    "daysAgo_one": "jučer",
+    "daysAgo_few": "prije {{count}} dana",
+    "daysAgo_other": "prije {{count}} dana"
+  },
+  "onboarding": {
+    "title": "Brza provjera prije nego što krene ćaskanje",
+    "body": "Neki paketi pitanja su samo za punoljetne. Tvoj odgovor određuje šta ćeš vidjeti.",
+    "adult": "Imam 18+",
+    "minor": "Imam manje od 18",
+    "note": "Ovo pitamo samo jednom."
+  },
+  "home": {
+    "title": "Tvoje grupe",
+    "emptyTitle": "Još nemaš grupu",
+    "emptyBody": "Napravi grupu s ekipom i svaki dan dobijte novo pitanje „ko bi najvjerovatnije…“.",
+    "createGroup": "+ Napravi grupu",
+    "joinGroup": "ili se pridruži grupi",
+    "status": {
+      "pending_one": "🔔 Novo pitanje!",
+      "pending_few": "🔔 {{count}} nova pitanja",
+      "pending_other": "🔔 {{count}} novih pitanja",
+      "waitingMembers": "Čeka članove ({{count}}/{{min}})",
+      "waitingMembersShort": "Čeka članove",
+      "answered": "✅ Odgovoreno danas",
+      "idle": "Sljedeće pitanje stiže uskoro"
+    }
+  },
+  "invite": {
+    "title": "Pozovi ekipu",
+    "shareMessage": "Uđi u „{{name}}“ na Spillitu — jedno sočno pitanje dnevno, svi glasaju 👀 {{url}}",
+    "copyHint": "Kopira u međuspremnik",
+    "groupCode": "ID grupe",
+    "share": "Podijeli link za poziv"
+  },
+  "create": {
+    "title": "Nova grupa",
+    "submit": "Napravi grupu",
+    "name": {
+      "title": "Kako se zove grupa?",
+      "hint": "Najbolje je jedna grupa po krugu prijatelja. Emoji su dobrodošli.",
+      "placeholder": "npr. Dev ekipa 🧑‍💻"
+    },
+    "nickname": {
+      "title": "Kako da te zovu?",
+      "hint": "Tvoj nadimak u ovoj grupi.",
+      "placeholder": "Tvoj nadimak"
+    },
+    "time": {
+      "title": "Kad stiže pitanje?",
+      "hint": "Svi dobiju pitanje u isto vrijeme, svaki dan.",
+      "customTitle": "Izaberi vrijeme",
+      "custom": "⏰ Svoje vrijeme",
+      "note_one": "Admin ovo može promijeniti jednom dnevno.",
+      "note_few": "Admin ovo može promijeniti jednom u {{count}} dana.",
+      "note_other": "Admin ovo može promijeniti jednom u {{count}} dana.",
+      "presets": {
+        "morning": "☀️ Jutro",
+        "lunch": "🥪 Pauza za ručak",
+        "afterWork": "🌆 Poslije posla",
+        "evening": "🌙 Navečer",
+        "lateNight": "🦉 Kasno u noć"
+      }
+    },
+    "ready": {
+      "title": "Grupa je spremna!",
+      "body_one": "Pitanja kreću čim uđe {{count}} osoba. Pošalji link ekipi.",
+      "body_few": "Pitanja kreću čim uđu {{count}} osobe. Pošalji link ekipi.",
+      "body_other": "Pitanja kreću čim uđe {{count}} osoba. Pošalji link ekipi."
+    }
+  },
+  "push": {
+    "title": "Da ne propustiš pitanje",
+    "body": "Javit ćemo ti kad stigne pitanje — i kad ekipa čeka tvoj glas.",
+    "previewText": "🔔 Novo pitanje čeka tvoju grupu",
+    "allow": "Uključi notifikacije",
+    "later": "Ne sada"
+  },
+  "join": {
+    "title": "Pridruži se grupi",
+    "invitedTo": "Pozvan/a si u",
+    "memberCount_one": "{{count}} od {{max}} članova",
+    "memberCount_few": "{{count}} od {{max}} članova",
+    "memberCount_other": "{{count}} od {{max}} članova",
+    "needsApproval": "Admin odobrava nove članove.",
+    "nicknameLabel": "Tvoj nadimak u ovoj grupi",
+    "sendRequest": "Pošalji zahtjev",
+    "join": "Uđi u grupu",
+    "requested": {
+      "title": "Zahtjev poslan",
+      "body": "Admin će te uskoro pustiti. Grupa će se pojaviti na početnom ekranu kad te prihvati.",
+      "bodyNamed": "Admin grupe „{{name}}“ će te uskoro pustiti. Grupa će se pojaviti na početnom ekranu kad te prihvati.",
+      "home": "Nazad na moje grupe"
+    },
+    "manual": {
+      "title": "Imaš ID grupe?",
+      "hint": "Upiši ID grupe iz Info taba te grupe ili zalijepi link za poziv.",
+      "codeLabel": "ID grupe ili link za poziv",
+      "codePlaceholder": "npr. K7QM2X",
+      "inviteDetected": "To je link za poziv — ulaziš bez čekanja na odobrenje.",
+      "openInvite": "Otvori poziv"
+    }
+  },
+  "group": {
+    "title": "Grupa",
+    "questionOfTheDay": "Pitanje dana",
+    "customQuestion": "Pitanje iz grupe",
+    "unlockPack": "+ Otključaj paket",
+    "askGroup": "+ Pitaj grupu",
+    "tabs": {
+      "voting": "Glasanje",
+      "info": "Info"
+    },
+    "slotState": {
+      "READY": "🔔 Novo pitanje!",
+      "OPEN": "Glasaj · {{answered}}/{{total}} odgovorilo",
+      "ANSWERED": "✅ Rezultati · {{answered}}/{{total}}",
+      "UPCOMING": "Sljedeće za {{hours}}h {{minutes}}min",
+      "UPCOMING_DAY": "Sljedeće: {{day}} u {{time}}",
+      "EXHAUSTED": "Potrošeno · Kupi ponovo",
+      "DAILY_EXHAUSTED": "🎉 Osnovni paket završen · Uskoro novi paketi",
+      "LOCKED_one": "🔒 Treba još {{count}} član",
+      "LOCKED_few": "🔒 Trebaju još {{count}} člana",
+      "LOCKED_other": "🔒 Treba još {{count}} članova"
+    },
+    "inactive": {
+      "title_one": "Dodaj još {{count}} osobu za start",
+      "title_few": "Dodaj još {{count}} osobe za start",
+      "title_other": "Dodaj još {{count}} osoba za start",
+      "body": "Spillit je za tebe i ekipu: dnevna pitanja kreću od {{min}} člana. Zasad vas je {{count}}.",
+      "alreadyIn": "Već su tu"
+    },
+    "dailyPackLeft_one": "Osnovni paket: još {{count}} pitanje od {{total}}",
+    "dailyPackLeft_few": "Osnovni paket: još {{count}} pitanja od {{total}}",
+    "dailyPackLeft_other": "Osnovni paket: još {{count}} pitanja od {{total}}",
+    "bonusQuestion": "Bonus pitanje",
+    "customQuestionFrom": "Pitanje od: {{name}}",
+    "streakSave": {
+      "title_one": "Tvoj streak od {{count}} dan je prekinut 💔",
+      "title_few": "Tvoj streak od {{count}} dana je prekinut 💔",
+      "title_other": "Tvoj streak od {{count}} dana je prekinut 💔",
+      "hint": "Još ga možeš spasiti — ostalo je {{hours}}h {{minutes}}min",
+      "ctaPrice": "Spasi ga · {{price}} 🪙",
+      "ctaFree": "Spasi besplatno ✨",
+      "cta": "Spasi streak",
+      "confirmTitle_one": "Spasiti streak od {{count}} dan?",
+      "confirmTitle_few": "Spasiti streak od {{count}} dana?",
+      "confirmTitle_other": "Spasiti streak od {{count}} dana?",
+      "confirmBody": "Košta {{price}} coina.",
+      "confirmFree": "Premium: ovomjesečno spašavanje je besplatno.",
+      "saved_one": "Streak spašen — {{count}} dan 🔥",
+      "saved_few": "Streak spašen — {{count}} dana 🔥",
+      "saved_other": "Streak spašen — {{count}} dana 🔥",
+      "noCoinsTitle": "Nemaš dovoljno coina",
+      "noCoinsBody": "Nabavi coine i spasi svoj streak.",
+      "getCoins": "Nabavi coine"
+    },
+    "noSlots": "Trenutno nema šta da se odgovori",
+    "noSlotsBody": "Sljedeće pitanje stiže u dnevno vrijeme grupe. Povuci nadolje za osvježavanje."
+  },
+  "question": {
+    "waiting": {
+      "title": "Pitanje za danas je stiglo 👀",
+      "subtitle": "{{name}}, jeste li spremni?",
+      "reveal": "Otkrij pitanje"
+    },
+    "tags": {
+      "anonymous": "ANONIMNO",
+      "multi": "IZABERI SVE",
+      "closed": "ZATVORENO",
+      "duel": "1 NA 1",
+      "team2v2": "2 NA 2",
+      "teams": "TIMOVI",
+      "bonus": "⭐ BONUS"
+    },
+    "revealedBy": "Otkrio/la: {{name}} · {{ago}}",
+    "vote": {
+      "pickOne": "Klikni na svoj izbor",
+      "pickMany": "Izaberi sve koji se uklapaju",
+      "confirm": "Potvrdi ({{count}})",
+      "pickDuo": "Izaberi duo",
+      "vs": "VS",
+      "teamsHint": "Rasporedi svakoga u neki tim",
+      "teamsPlaced": "Raspoređeno {{placed}}/{{total}}",
+      "teamsConfirm": "Zaključaj timove"
+    },
+    "results": {
+      "answered": "{{answered}} od {{total}} odgovorilo",
+      "closed": "Glasanje zatvoreno",
+      "hidden_one": "Rezultati se vide kad glasa najmanje {{count}} osoba",
+      "hidden_few": "Rezultati se vide kad glasaju najmanje {{count}} osobe",
+      "hidden_other": "Rezultati se vide kad glasa najmanje {{count}} osoba",
+      "anonymousNote": "Anonimno — niko ne vidi ko je za koga glasao.",
+      "notAnsweredTitle": "Još razmišljaju…",
+      "nudge": "Gurni ih 👉",
+      "nudged_one": "Gurnuo/la si {{count}} osobu 👉",
+      "nudged_few": "Gurnuo/la si {{count}} osobe 👉",
+      "nudged_other": "Gurnuo/la si {{count}} osoba 👉",
+      "nudgeDone": "Gurnuto ✓",
+      "rateTitle": "Dobro pitanje?",
+      "rateUp": "Dobro pitanje",
+      "rateDown": "Nije za mene",
+      "teamsBasedOn_one": "Kako vas je ekipa podijelila, na osnovu {{count}} glasa",
+      "teamsBasedOn_few": "Kako vas je ekipa podijelila, na osnovu {{count}} glasa",
+      "teamsBasedOn_other": "Kako vas je ekipa podijelila, na osnovu {{count}} glasova",
+      "teamsAgree": "{{percent}}% se slaže",
+      "teamsEmpty": "Niko ovdje"
+    },
+    "streak_one": "Niz od {{count}} dan",
+    "streak_few": "Niz od {{count}} dana",
+    "streak_other": "Niz od {{count}} dana",
+    "menu": "Opcije pitanja",
+    "report": "Prijavi pitanje",
+    "askedBy": "Pitao/la: {{name}}",
+    "coinsEarned_one": "+{{count}} coin 🪙",
+    "coinsEarned_few": "+{{count}} coina 🪙",
+    "coinsEarned_other": "+{{count}} coina 🪙"
+  },
+  "history": {
+    "title": "Historija",
+    "today": "Danas",
+    "empty": "Taj dan nije bilo pitanja.",
+    "notRevealed": "Još nije otkriveno",
+    "answered_one": "✅ Glasao/la si · {{count}} glas",
+    "answered_few": "✅ Glasao/la si · {{count}} glasa",
+    "answered_other": "✅ Glasao/la si · {{count}} glasova",
+    "missed_one": "Ovo si propustio/la · {{count}} glas",
+    "missed_few": "Ovo si propustio/la · {{count}} glasa",
+    "missed_other": "Ovo si propustio/la · {{count}} glasova",
+    "open_one": "Čeka tvoj glas · {{count}} glas",
+    "open_few": "Čeka tvoj glas · {{count}} glasa",
+    "open_other": "Čeka tvoj glas · {{count}} glasova",
+    "emptyAll": "Još nema pitanja",
+    "emptyAllBody": "Prošla pitanja i njihovi rezultati pojavit će se ovdje."
+  },
+  "info": {
+    "roles": {
+      "ADMIN": "Admin",
+      "MEMBER": "Član"
+    },
+    "memberCount_one": "{{count}} od {{max}} članova",
+    "memberCount_few": "{{count}} od {{max}} članova",
+    "memberCount_other": "{{count}} od {{max}} članova",
+    "addPerson": "+ Dodaj osobu",
+    "rename": "Preimenuj",
+    "renameTitle": "Preimenuj grupu",
+    "editAvatar": "Promijeni profilnu sliku",
+    "edit": "Uredi",
+    "changeNickname": "Promijeni nadimak",
+    "streak_one": "🔥 {{count}} dan zaredom",
+    "streak_few": "🔥 {{count}} dana zaredom",
+    "streak_other": "🔥 {{count}} dana zaredom",
+    "more": "Više",
+    "mySettings": "Moje postavke za ovu grupu",
+    "notify": {
+      "daily": "Pitanje dana",
+      "dailyHint": "Kad stigne novo pitanje",
+      "chat": "Chat",
+      "chatHint": "Nove poruke i odgovori",
+      "reminders": "Podsjetnici",
+      "remindersHint": "Kad još nisi glasao/la"
+    },
+    "leave": {
+      "title": "Napustiti „{{name}}“?",
+      "body": "Možeš se vratiti preko linka za poziv.",
+      "adminBody": "Ti si admin — kad odeš, preuzima neko drugi iz grupe.",
+      "confirm": "Napusti",
+      "button": "Napusti grupu"
+    },
+    "members": {
+      "title": "Članovi ({{count}})",
+      "makeAdmin": "Postavi za admina",
+      "makeAdminTitle": "Postaviti {{name}} za admina?",
+      "makeAdminBody": "Grupa ima jednog admina. Ti postaješ običan član.",
+      "remove": "Izbaci iz grupe",
+      "removeTitle": "Izbaciti {{name}} iz grupe?",
+      "report": "🚩 Prijavi",
+      "you": "To si ti 👋"
+    },
+    "requests": {
+      "title": "Zahtjevi za ulazak ({{count}})",
+      "accept": "Prihvati",
+      "reject": "Odbij"
+    },
+    "settings": {
+      "title": "Postavke grupe",
+      "time": "Vrijeme pitanja",
+      "timeLocked": "Ponovo ga možeš promijeniti {{date}}.",
+      "requireApproval": "Odobravanje novih članova",
+      "requireApprovalHint": "Važi i za ulazak preko linka",
+      "allowAdult": "Dozvoli 18+ pakete",
+      "allowAdultHint": "Moguće samo ako su svi članovi 18+",
+      "resetInvite": "Resetuj link za poziv",
+      "resetInviteTitle": "Resetovati link za poziv?",
+      "resetInviteBody": "Stari link i QR kod odmah prestaju raditi.",
+      "delete": "Obriši grupu",
+      "deleteTitle": "Obrisati „{{name}}“?",
+      "deleteBody": "Sva pitanja, glasovi i historija ove grupe nestaju za sve.",
+      "deleteConfirmTitle": "Baš si siguran/na?",
+      "deleteConfirmBody": "Ovo se ne može vratiti.",
+      "deleteForever": "Obriši zauvijek"
+    },
+    "adminRule": "Svaka grupa ima jednog admina. Admin može preimenovati grupu, mijenjati vrijeme pitanja i upravljati članovima."
+  },
+  "settings": {
+    "title": "Postavke",
+    "noName": "Još bez imena",
+    "changePhoto": "Promijeni sliku",
+    "changeName": "Promijeni ime",
+    "namePlaceholder": "Tvoje ime",
+    "theme": "Tema",
+    "themes": {
+      "system": "Sistemska",
+      "light": "Svijetla",
+      "dark": "Tamna"
+    },
+    "language": "Jezik",
+    "languages": {
+      "en": "English",
+      "bs": "Bosanski"
+    },
+    "account": "Nalog",
+    "userId": "ID korisnika",
+    "version": "Spillit {{version}}",
+    "support": "Podrška",
+    "supportReport": "Prijavi problem",
+    "supportIdea": "Pošalji ideju / pitanje",
+    "supportTickets": "Moji tiketi",
+    "supportUnread_one": "{{count}} nepročitan odgovor",
+    "supportUnread_few": "{{count}} nepročitana odgovora",
+    "supportUnread_other": "{{count}} nepročitanih odgovora"
+  },
+  "chat": {
+    "title": "Chat",
+    "empty": "Još nema poruka — prolij prvi komentar 🫖",
+    "placeholder": "Napiši nešto…",
+    "send": "Pošalji",
+    "gif": "GIF",
+    "loadEarlier": "Učitaj starije poruke",
+    "deleted": "Poruka je obrisana",
+    "formerMember": "Bivši član",
+    "you": "Ti",
+    "replyingTo": "Odgovaraš: {{name}}",
+    "cancelReply": "Otkaži odgovor",
+    "gifPreview": "🎞️ GIF",
+    "actions": {
+      "reply": "↩️ Odgovori",
+      "copy": "📋 Kopiraj tekst",
+      "delete": "🗑️ Obriši",
+      "report": "🚩 Prijavi"
+    },
+    "deleteTitle": "Obrisati ovu poruku?",
+    "deleteBody": "Nestaće za sve.",
+    "deleteConfirm": "Obriši",
+    "gifs": {
+      "title": "GIF-ovi",
+      "search": "Traži GIF-ove",
+      "empty": "Nema GIF-ova 🤷"
+    },
+    "sending": "Šalje se…"
+  },
+  "report": {
+    "titleUser": "Prijavi: {{name}}",
+    "titleMessage": "Prijavi poruku",
+    "titleQuestion": "Prijavi pitanje",
+
+    "titlePhoto": "Prijavi sliku",
+    "reasonLabel": "Šta nije u redu?",
+    "reasons": {
+      "SPAM": "Spam",
+      "HARASSMENT": "Maltretiranje ili uznemiravanje",
+      "HATE": "Govor mržnje",
+      "SEXUAL": "Seksualni sadržaj",
+      "VIOLENCE": "Nasilje ili prijetnje",
+      "SELF_HARM": "Samopovređivanje",
+      "OTHER": "Nešto drugo"
+    },
+    "detailsLabel": "Još nešto što trebamo znati? (nije obavezno)",
+    "detailsPlaceholder": "Par riječi nam pomogne da brže odlučimo",
+    "submit": "Pošalji prijavu",
+    "thanks": "Hvala — pogledaćemo 🙏",
+    "note": "Prijave su anonimne. Osoba neće znati da si to bio/la ti."
+  },
+  "questionDays": {
+    "title": "Kojim danima?",
+    "everyDay": {
+      "label": "Svaki dan",
+      "hint": "I vikendom"
+    },
+    "weekdays": {
+      "label": "Radnim danima",
+      "hint": "Pon–pet · idealno za kolege"
+    }
+  },
+  "ask": {
+    "title": "Pitaj grupu",
+    "typeTitle": "Kakvo pitanje?",
+    "kinds": {
+      "MEMBERS": "Ko od nas…?",
+      "YES_NO": "Da ili ne?",
+      "OPTIONS": "Svoji odgovori"
+    },
+    "placeholders": {
+      "MEMBERS": "Ko od nas bi preživio sedmicu bez telefona?",
+      "YES_NO": "Da li da ovog ljeta zajedno odemo na put?",
+      "OPTIONS": "Gdje idemo na sljedeću zajedničku večeru?"
+    },
+    "textLabel": "Tvoje pitanje",
+    "optionLabel": "Odgovor {{n}}",
+    "addOption": "+ Dodaj odgovor",
+    "anonymous": "Anonimno glasanje",
+    "anonymousHint": "Niko ne vidi ko je za šta glasao",
+    "previewTitle": "Pregled",
+    "preview": {
+      "from": "🤔 Pitanje od tebe",
+      "yes": "Da",
+      "no": "Ne",
+      "members": "Svako bira člana"
+    },
+    "cost": "Košta {{price}} 🪙 · imaš {{balance}}",
+    "costOnly": "Košta {{price}} 🪙",
+    "submit": "Pitaj grupu",
+    "confirmTitle": "Postaviti pitanje grupi?",
+    "confirmBody": "Košta {{price}} coina (imaš {{balance}}). Svi dobiju notifikaciju.",
+    "sent": "Tvoje pitanje je postavljeno 🤔",
+    "noCoinsTitle": "Nemaš dovoljno coina",
+    "noCoinsBody": "Svoje pitanje košta {{price}} coina.",
+    "getCoins": "Nabavi coine"
+  },
+  "packs": {
+    "tab": "Paketi",
+    "title": "Paketi",
+    "bannerTitle": "Više pitanja, svaki dan",
+    "bannerBody": "Paketi donose dodatna pitanja svaki dan — jedan kupi, svi igraju.",
+    "playedTitle": "Već igrano / aktivno",
+    "emptyCatalog": "Ovdje još nema paketa — novi stižu uskoro.",
+    "priceFree": "Besplatno",
+    "priceCoins": "{{amount}} 🪙",
+    "unlocked": "{{name}} otključan — prvo pitanje te čeka! 🎉",
+    "tags": {
+      "owned": "Kupljeno",
+      "left_one": "Još {{count}}",
+      "left_few": "Još {{count}}",
+      "left_other": "Još {{count}}",
+      "free": "Besplatno",
+      "offer": "Ponuda",
+      "new": "Novo",
+      "age18": "18+",
+      "age16": "16+"
+    },
+    "lock": {
+      "AGE": "18+ paketi su isključeni u ovoj grupi — admin ih može dozvoliti u Info tabu.",
+      "MEMBERS_one": "Treba najmanje {{count}} član u grupi",
+      "MEMBERS_few": "Trebaju najmanje {{count}} člana u grupi",
+      "MEMBERS_other": "Treba najmanje {{count}} članova u grupi",
+      "INACTIVE": "Otključava se kad grupa postane aktivna"
+    },
+    "played": {
+      "free": "Besplatni uvodni paket",
+      "promo": "Iz promo koda",
+      "boughtByMe": "Kupio/la si ti",
+      "boughtBy": "Kupio/la {{name}}",
+      "boughtByUnknown": "Kupio/la bivši član",
+      "usedUp": "Potrošeno · kupi ponovo",
+      "left_one": "Još {{count}}/{{total}}",
+      "left_few": "Još {{count}}/{{total}}",
+      "left_other": "Još {{count}}/{{total}}"
+    },
+    "notEnough": {
+      "title": "Nemaš dovoljno coina",
+      "body": "Za ovaj paket ti treba više coina. Uzmi ih u prodavnici ili ih zaradi igrajući.",
+      "getCoins": "Nabavi coine"
+    },
+    "confirm": {
+      "title": "Otključati {{name}}?",
+      "body": "Za sve u grupi {{group}}. Košta {{price}} 🪙 — imaš {{balance}} 🪙.",
+      "freeBody": "Tvoj besplatni uvodni paket za grupu {{group}} — svaka grupa dobija jedan.",
+      "unlock": "Otključaj",
+      "free": "Uzmi"
+    },
+    "detail": {
+      "perUnlock_one": "{{count}} pitanje po otključavanju · 1 dnevno",
+      "perUnlock_few": "{{count}} pitanja po otključavanju · 1 dnevno",
+      "perUnlock_other": "{{count}} pitanja po otključavanju · 1 dnevno",
+      "whatIsIt": "Šta je ovo?",
+      "examples": "Primjeri",
+      "howTitle": "Kako paketi rade?",
+      "how1": "Jedna osoba otključa paket, a cijela grupa ga igra — niko drugi ne plaća.",
+      "how2_one": "Dobijate {{count}} pitanje, odmah, kao zasebno dugme na Voting tabu.",
+      "how2_few": "Dobijate {{count}} pitanja: prvo odmah, a zatim po jedno svaki dan u vrijeme pitanja vaše grupe — svaki paket je zasebno dugme na Voting tabu.",
+      "how2_other": "Dobijate {{count}} pitanja: prvo odmah, a zatim po jedno svaki dan u vrijeme pitanja vaše grupe — svaki paket je zasebno dugme na Voting tabu.",
+      "how3": "Kad se potroši, možete ga otključati ponovo — prvo dolaze pitanja koja još niste imali.",
+      "pool_one": "{{count}} pitanje u ovom paketu",
+      "pool_few": "{{count}} pitanja u ovom paketu",
+      "pool_other": "{{count}} pitanja u ovom paketu",
+      "lockedTitle": "Zasad zaključano",
+      "activeTitle": "Već aktivno u vašoj grupi",
+      "activeBody_one": "Ostalo je još {{count}} pitanje — igraj ga na Voting tabu.",
+      "activeBody_few": "Ostala su još {{count}} pitanja — igraj ih na Voting tabu.",
+      "activeBody_other": "Ostalo je još {{count}} pitanja — igraj ih na Voting tabu.",
+      "playNow": "Idi na glasanje",
+      "processingBody": "Uplata je primljena — paket se za koji trenutak pojavljuje svima.",
+      "priceLabel": "Cijena za cijelu grupu",
+      "getFree": "Uzmi besplatno",
+      "unlockFor": "Otključaj za grupu · {{amount}} 🪙",
+      "youHave": "Imaš {{amount}} 🪙",
+      "buyFor": "Ili kupi za {{price}}",
+      "forEveryone": "Paketi se dijele: svi u grupi dobijaju pitanja.",
+      "reportProblem": "Prijavi problem s ovim paketom"
+    }
+  },
+  "coins": {
+    "title": "Coini",
+    "glyph": "🪙",
+    "chipLabel_one": "{{count}} coin — otvori coine",
+    "chipLabel_few": "{{count}} coina — otvori coine",
+    "chipLabel_other": "{{count}} coina — otvori coine",
+    "balanceLabel": "Tvoji coini",
+    "plus": "+{{amount}}",
+    "price": "{{amount}} 🪙",
+    "priceFrom": "od {{amount}} 🪙",
+    "noGroups": "Još nisi ni u jednoj grupi.",
+    "earn": {
+      "title": "Zaradi",
+      "firstAnswer": "Prvi odgovor dana",
+      "firstAnswerHint": "Pitanje dana, jednom dnevno",
+      "answer": "Svaki odgovor",
+      "answerHint": "Bilo koje pitanje, i iz paketa",
+      "answerPremium": "Premium: ×{{multiplier}} za svaki odgovor",
+      "video": "Pogledaj video",
+      "videoHint_one": "Do {{count}}× dnevno",
+      "videoHint_few": "Do {{count}}× dnevno",
+      "videoHint_other": "Do {{count}}× dnevno",
+      "invite": "Pozovi prijatelja",
+      "inviteHint_one": "Kad prvi put glasa · do {{count}} mjesečno",
+      "inviteHint_few": "Kad prvi put glasa · do {{count}} mjesečno",
+      "inviteHint_other": "Kad prvi put glasa · do {{count}} mjesečno",
+      "streak7": "Niz od 7 dana",
+      "streak30": "Niz od 30 dana"
+    },
+    "spend": {
+      "title": "Potroši",
+      "ask": "Postavi grupi svoje pitanje",
+      "askHint": "Pojavljuje se odmah kao zasebno dugme",
+      "pack": "Otključaj paket",
+      "packHint": "Dodatna pitanja za cijelu grupu",
+      "streak": "Spasi niz",
+      "streakHint": "Propustio/la si dan? Sačuvaj svoj 🔥"
+    },
+    "promo": {
+      "title": "Promo kod",
+      "placeholder": "UNESI KOD",
+      "redeem": "Iskoristi",
+      "pickGroup": "Koja grupa dobija paket?",
+      "gotCoins": "+{{amount}} 🪙",
+      "gotPack": "{{name}} otključan",
+      "gotPremium": "Premium otključan ✨",
+      "redeemed": "Kod iskorišten 🎉"
+    },
+    "history": {
+      "title": "Historija",
+      "empty": "Još nema coina — odgovori na pitanje i zaradi prve.",
+      "more": "Učitaj još"
+    },
+    "reasons": {
+      "FIRST_ANSWER_OF_DAY": "Prvi odgovor dana",
+      "ANSWER": "Odgovor",
+      "REWARDED_AD": "Pogledan video",
+      "REFERRAL": "Pozvan prijatelj",
+      "STREAK_BONUS": "Bonus za niz",
+      "PROMO_CODE": "Promo kod",
+      "IAP_PURCHASE": "Kupljeni coini",
+      "IAP_REFUND": "Kupovina refundirana",
+      "CUSTOM_QUESTION": "Svoje pitanje",
+      "PACK_UNLOCK": "Otključan paket",
+      "STREAK_SAVE": "Spašen niz",
+      "ADMIN_ADJUSTMENT": "Korekcija od Spillita",
+      "PREDICTION": "Pogođen ishod",
+      "PHOTO_WIN": "Pobjeda u foto izazovu",
+      "OTHER": "Coini"
+    }
+  },
+  "store": {
+    "title": "Prodavnica coina",
+    "notAvailable": "Prodavnica nije dostupna u ovoj test verziji.",
+    "disabled": "Kupovina coina je trenutno pauzirana.",
+    "loadFailed": "Cijene iz prodavnice se nisu učitale. Pokušaj kasnije.",
+    "processingCoins": "Kupovina se obrađuje — coini stižu za koji trenutak.",
+    "processingTitle": "Obrađuje se…",
+    "productLabel": "{{amount}} coina za {{price}}",
+    "priceUnavailable": "—",
+    "badges": {
+      "bestForPacks": "Idealno za paket",
+      "popular": "Popularno",
+      "bestValue": "Najisplativije"
+    },
+    "failedTitle": "Kupovina nije uspjela",
+    "failedBody": "Prodavnica nije mogla završiti kupovinu. Pokušaj ponovo za koji trenutak.",
+    "restore": "Obnovi kupovine",
+    "restoredTitle": "Kupovine obnovljene",
+    "restoredBody": "Sve što si već kupio/la vraća se za koji trenutak."
+  },
+  "premium": {
+    "title": "Premium",
+    "badge": "✨ Premium",
+    "perkBullet": "✓ {{perk}}",
+    "buyFor": "Uzmi · {{price}}",
+    "profile": {
+      "title": "Premium profil",
+      "body": "Jednokratna kupovina, tvoj zauvijek.",
+      "perkNoAds": "Bez reklama",
+      "perkCoins": "×{{multiplier}} coina za svaki odgovor",
+      "perkStreak_one": "{{count}} besplatno spašavanje niza mjesečno",
+      "perkStreak_few": "{{count}} besplatna spašavanja niza mjesečno",
+      "perkStreak_other": "{{count}} besplatnih spašavanja niza mjesečno",
+      "perkBadge": "Premium oznaka na tvom avataru",
+      "owned": "Ti si premium ✨"
+    },
+    "group": {
+      "title": "Premium grupa",
+      "body": "Jedan član kupi, cijela grupa dobija.",
+      "bodyFor": "Za grupu {{name}} — jedan član kupi, cijela grupa dobija.",
+      "perkNoAds": "Bez reklama za sve u grupi",
+      "perkQuestions_one": "+{{count}} dodatno pitanje svaki dan",
+      "perkQuestions_few": "+{{count}} dodatna pitanja svaki dan",
+      "perkQuestions_other": "+{{count}} dodatnih pitanja svaki dan",
+      "perkRecap": "Prošireni mjesečni recap",
+      "owned": "Ova grupa je premium ✨",
+      "pickGroup": "Koja grupa postaje premium?"
+    }
+  },
+  "ads": {
+    "watch": "Pogledaj video · +{{amount}} 🪙",
+    "noneLeft": "Danas nema više videa",
+    "leftToday_one": "Danas još {{count}} video",
+    "leftToday_few": "Danas još {{count}} videa",
+    "leftToday_other": "Danas još {{count}} videa",
+    "comeBackTomorrow": "Vrati se sutra po još",
+    "dismissed": "Pogledaj do kraja da dobiješ coine",
+    "rewarded_one": "+{{count}} coin! 🎉",
+    "rewarded_few": "+{{count}} coina! 🎉",
+    "rewarded_other": "+{{count}} coina! 🎉",
+    "rewardOnTheWay": "Super! Coini stižu za koji trenutak 🪙",
+    "unavailableTitle": "Trenutno nema videa",
+    "unavailableBody": "Trenutno nema dostupnog videa. Pokušaj kasnije.",
+    "failedBody": "Video se nije učitao. Pokušaj malo kasnije."
+  },
+  "referral": {
+    "title": "Pozovi prijatelje 💌",
+    "body_one": "Dobij +{{amount}} 🪙 za svakog prijatelja koji uđe i glasa. Pozovi {{count}} i Premium profil je tvoj besplatno.",
+    "body_few": "Dobij +{{amount}} 🪙 za svakog prijatelja koji uđe i glasa. Pozovi {{count}} i Premium profil je tvoj besplatno.",
+    "body_other": "Dobij +{{amount}} 🪙 za svakog prijatelja koji uđe i glasa. Pozovi {{count}} i Premium profil je tvoj besplatno.",
+    "progress_one": "{{count}} od {{total}} prijatelja",
+    "progress_few": "{{count}} od {{total}} prijatelja",
+    "progress_other": "{{count}} od {{total}} prijatelja",
+    "pending_one": "{{count}} još treba glasati",
+    "pending_few": "{{count}} još trebaju glasati",
+    "pending_other": "{{count}} još treba glasati",
+    "unlocked": "Besplatni Premium profil otključan ✨",
+    "code": "Tvoj kod za poziv: {{code}}",
+    "share": "Podijeli link za poziv",
+    "howItCounts": "Linkovi za poziv u tvoje grupe nose tvoj kod. Prijatelj se računa kad je nov na Spillitu i prvi put glasa.",
+    "pickGroup": "Link koje grupe želiš podijeliti?"
+  },
+  "devServer": {
+    "title": "Adresa servera (test verzija)",
+    "change": "Server: {{url}} · promijeni",
+    "current": "Test server: {{url}} · promijeni",
+    "saved": "Adresa servera sačuvana",
+    "invalid": "Upiši adresu kao http://192.168.1.20:4000",
+    "restart": "Sačuvano — restartuj aplikaciju za live ažuriranja"
+  },
+  "support": {
+    "title": "Moji tiketi",
+    "newTicket": "Novi tiket",
+    "supportName": "Spillit podrška",
+    "categories": {
+      "BUG": "Prijavi problem",
+      "FEEDBACK": "Ideja / pitanje",
+      "CONTACT": "Kontakt",
+      "PACK_PROBLEM": "Problem s paketom",
+      "REPORT_USER": "Prijava člana",
+      "REPORT_QUESTION": "Prijava pitanja",
+      "PAYMENT": "Problem s plaćanjem",
+      "DELETE_ACCOUNT": "Obriši moj nalog"
+    },
+    "categoryHints": {
+      "BUG": "Nešto ne radi kako treba",
+      "FEEDBACK": "Predloži nešto ili nas pitaj bilo šta",
+      "CONTACT": "Sve ostalo što nam želiš reći",
+      "PACK_PROBLEM": "Pogrešna, neispravna ili uvredljiva pitanja u ovom paketu",
+      "REPORT_USER": "Neko se u grupi ponaša neprimjereno",
+      "REPORT_QUESTION": "Pitanje je uvredljivo ili neprimjereno",
+      "PAYMENT": "Kupovina, coini ili Premium nisu stigli",
+      "DELETE_ACCOUNT": "Zatraži brisanje profila i podataka"
+    },
+    "status": {
+      "OPEN": "Čeka podršku",
+      "PENDING_USER": "Čeka tebe",
+      "RESOLVED": "Riješeno",
+      "CLOSED": "Zatvoreno"
+    },
+    "list": {
+      "emptyTitle": "Još nemaš tiketa",
+      "emptyBody": "Nešto ne radi ili imaš ideju? Piši nam — svaku poruku čita stvarna osoba.",
+      "lastFromSupport": "Podrška: {{text}}",
+      "lastFromYou": "Ti: {{text}}",
+      "unread_one": "{{count}} novi odgovor",
+      "unread_few": "{{count}} nova odgovora",
+      "unread_other": "{{count}} novih odgovora"
+    },
+    "new": {
+      "title": "Novi tiket",
+      "categoryTitle": "O čemu se radi?",
+      "subject": "Naslov",
+      "subjectPlaceholder": "Ukratko",
+      "message": "Poruka",
+      "messagePlaceholder": "Opiši šta se desilo i kako to možemo i sami vidjeti.",
+      "email": "Email (nije obavezno)",
+      "emailPlaceholder": "ti@primjer.com",
+      "emailHint": "Odgovorit ćemo ti ovdje u aplikaciji. Email dodaj samo ako želiš odgovor i tamo.",
+      "emailInvalid": "Email ne izgleda ispravno.",
+      "deviceNote": "Uz poruku šaljemo verziju aplikacije, model telefona i verziju sistema da bismo brže pomogli.",
+      "packAbout": "Paket: {{name}}",
+      "deleteNote": "Prije bilo kakvog brisanja zahtjev ćemo potvrditi s tobom ovdje.",
+      "send": "Pošalji",
+      "sent": "Poslano — odgovorit ćemo ti ovdje."
+    },
+    "thread": {
+      "title": "Tiket",
+      "placeholder": "Napiši odgovor…",
+      "send": "Pošalji",
+      "opened": "Otvoren {{date}}",
+      "closedError": "Tiket je zatvoren — otvori novi ako ti još treba pomoć.",
+      "banner": {
+        "OPEN": "Primili smo tvoju poruku. Dobit ćeš notifikaciju kad podrška odgovori.",
+        "PENDING_USER": "Podrška je odgovorila — odgovori ovdje ako ti još treba pomoć.",
+        "RESOLVED": "Riješeno — odgovori da ponovo otvoriš tiket.",
+        "CLOSED": "Ovaj tiket je zatvoren. Otvori novi ako ti treba još pomoći."
+      }
+    }
+  },
+  "offline": {
+    "banner": "Nema konekcije",
+    "hint": "Prikazujemo ono što je već učitano. Sve se osvježi čim se vratiš na mrežu.",
+    "back": "Ponovo si na mreži",
+    "message": "Nisi na mreži. Provjeri konekciju pa pokušaj ponovo.",
+    "waiting": "Čekamo konekciju…"
+  },
+  "update": {
+    "title": "Vrijeme je za ažuriranje",
+    "body": "Ova verzija Spillita je prestara za dalje igranje. Ažuriraj aplikaciju i vrati se svojim grupama — ništa se ne gubi.",
+    "openPlayStore": "Ažuriraj na Google Playu",
+    "openAppStore": "Ažuriraj na App Storeu",
+    "manual": "Ažuriraj Spillit iz prodavnice.",
+    "installed": "Instalirana verzija {{version}}"
+  },
+  "deleteAccount": {
+    "dangerZone": "Opasna zona",
+    "row": "Obriši nalog",
+    "rowHint": "Otvara stranicu koja objašnjava šta se briše",
+    "title": "Brisanje naloga",
+    "heading": "Obrisati tvoj Spillit nalog?",
+    "intro": "Nalog se briše odmah. Ovo se ne može poništiti.",
+    "groups": "Izlaziš iz svih grupa. Gdje si admin, ulogu preuzima član koji je najduže u grupi.",
+    "messages": "Tvoje ime i slika se uklanjaju. Poruke u chatu ostaju, ali kao poruke obrisanog korisnika.",
+    "coins": "Coini i lični premium se trajno gube. Paketi i premium grupe koje si kupio/la ostaju grupi.",
+    "fresh": "Ako ponovo otvoriš Spillit, krećeš ispočetka s potpuno novim, praznim nalogom.",
+    "subscriptionTitle": "Imaš pretplatu?",
+    "subscriptionBody": "Brisanje naloga ne otkazuje pretplatu u App Storeu ili na Google Playu. Prvo je otkaži tamo da ti se ne bi ponovo naplatila.",
+    "manageSubscriptions": "Upravljaj pretplatama",
+    "confirmWord": "OBRIŠI",
+    "confirmLabel": "Upiši {{word}} za potvrdu",
+    "submit": "Obriši moj nalog",
+    "done": "Tvoj nalog je obrisan."
+  },
+  "recap": {
+    "formerMember": "Bivši član",
+    "duration": {
+      "seconds_one": "{{count}} sekunde",
+      "seconds_few": "{{count}} sekunde",
+      "seconds_other": "{{count}} sekundi",
+      "minutes_one": "{{count}} minute",
+      "minutes_few": "{{count}} minute",
+      "minutes_other": "{{count}} minuta",
+      "hours_one": "{{count}} sata",
+      "hours_few": "{{count}} sata",
+      "hours_other": "{{count}} sati"
+    },
+    "intro": {
+      "eyebrow": "MJESEČNI RECAP",
+      "tagline": "30 dana glasanja, chata i obrta. Da vidimo šta je ekipa prosula.",
+      "a11y": "Mjesečni recap grupe {{group}}, {{period}}"
+    },
+    "numbers": {
+      "eyebrow": "U brojkama",
+      "title": "Kakav mjesec",
+      "questions_one": "odgovoreno pitanje",
+      "questions_few": "odgovorena pitanja",
+      "questions_other": "odgovorenih pitanja",
+      "votes_one": "glas",
+      "votes_few": "glasa",
+      "votes_other": "glasova",
+      "messages_one": "poruka u chatu",
+      "messages_few": "poruke u chatu",
+      "messages_other": "poruka u chatu",
+      "participation": "učešće",
+      "a11y": "Odgovorenih pitanja: {{questions}}, glasova: {{votes}}, poruka u chatu: {{messages}}, učešće {{pct}}%"
+    },
+    "mostPicked": {
+      "eyebrow": "Ekipa je rekla svoje",
+      "title": "Najčešće biran/a",
+      "stat_one": "Izabran/a {{count}} put",
+      "stat_few": "Izabran/a {{count}} puta",
+      "stat_other": "Izabran/a {{count}} puta"
+    },
+    "mostWins": {
+      "eyebrow": "Kolekcionar kruna",
+      "title": "Najčešće #1",
+      "stat_one": "Na vrhu {{count}} put",
+      "stat_few": "Na vrhu {{count}} puta",
+      "stat_other": "Na vrhu {{count}} puta"
+    },
+    "fastest": {
+      "eyebrow": "Brži od svjetlosti",
+      "title": "Najbrži glasač",
+      "stat": "Obično glasa unutar {{time}}"
+    },
+    "streak": {
+      "eyebrow": "Ne propušta nijedan dan",
+      "title": "Najduži streak",
+      "stat_one": "{{count}} dan zaredom",
+      "stat_few": "{{count}} dana zaredom",
+      "stat_other": "{{count}} dana zaredom"
+    },
+    "chat": {
+      "eyebrow": "Zvijezde chata",
+      "title": "Najglasniji u chatu",
+      "chattiest": "Najpričljiviji",
+      "reactions": "Najviše reakcija",
+      "messages_one": "{{count}} poruka",
+      "messages_few": "{{count}} poruke",
+      "messages_other": "{{count}} poruka",
+      "reactionsCount_one": "{{count}} reakcija",
+      "reactionsCount_few": "{{count}} reakcije",
+      "reactionsCount_other": "{{count}} reakcija"
+    },
+    "top": {
+      "eyebrow": "Favoriti ekipe",
+      "title": "Top pitanja",
+      "winner": "Pobjednik: {{name}}"
+    },
+    "outro": {
+      "title": "To je to!",
+      "body": "Nastavite glasati — recap za sljedeći mjesec se već kuha."
+    },
+    "progress": "Slajd {{current}} od {{total}}",
+    "previous": "Prethodni slajd",
+    "next": "Sljedeći slajd",
+    "hint": "Dodirni za dalje · drži za pauzu",
+    "card": {
+      "title": "Vaš mjesečni recap je spreman",
+      "cta": "Pogledaj recap"
+    },
+    "section": {
+      "title": "Recapovi",
+      "empty": "Prvi recap stiže 30 dana nakon što je grupa napravljena.",
+      "error": "Recapovi se nisu učitali.",
+      "open": "Otvori recap za {{period}}",
+      "new": "NOVO"
+    }
+  },
+  "predictions": {
+    "title": "Pogodi ishod",
+    "hint": "Prije glasa pogodi ko pobjeđuje",
+    "reward": "+{{count}}",
+    "pickTitle": "Šta pobjeđuje kad se glasanje zatvori?",
+    "yours": "Tvoja prognoza: {{option}}",
+    "clear": "Ukloni prognozu",
+    "note": "Nije obavezno. Šalje se uz tvoj glas i poslije se ne može mijenjati.",
+    "stats": "Pogodilo {{correct}} od {{total}}",
+    "result": {
+      "title": "Tvoja prognoza",
+      "unknownOption": "Odgovor kojeg više nema",
+      "pending": "Znat ćemo kad se glasanje zatvori",
+      "settling": "Brojimo glasove…",
+      "hit": "Pogodak!",
+      "miss": "Ovaj put ništa",
+      "void": "Bez rezultata — ova se ne računa"
+    }
+  },
+  "awards": {
+    "title": "Nagrade sedmice",
+    "hero": "A nagrade idu…",
+    "heroWinner": "Među pobjednicima si!",
+    "you": "Ti",
+    "share": "Podijeli nagrade",
+    "shareTitle": "{{group}} — nagrade sedmice",
+    "card": {
+      "title": "Nagrade sedmice su stigle",
+      "cta": "Otvara nagrade"
+    },
+    "section": {
+      "title": "Nagrade sedmice",
+      "empty": "Nagrade stižu nedjeljom navečer — za svaku sedmicu s bar 3 pitanja na koja se glasalo.",
+      "error": "Nagrade se nisu učitale.",
+      "open": "Otvori nagrade za {{period}}",
+      "new": "NOVO"
+    },
+    "empty": {
+      "title": "Ove sedmice nema nagrada",
+      "body": "Ovaj put se niko nije dovoljno istakao. Sljedeća sedmica je nova prilika."
+    },
+    "totals": {
+      "questions_one": "pitanje",
+      "questions_few": "pitanja",
+      "questions_other": "pitanja",
+      "answers_one": "odgovor",
+      "answers_few": "odgovora",
+      "answers_other": "odgovora",
+      "participation": "učešće"
+    },
+    "names": {
+      "star": "Zvijezda sedmice",
+      "inSync": "U skladu s ekipom",
+      "oracle": "Prorok",
+      "alwaysThere": "Uvijek tu",
+      "chatterbox": "Pričalica",
+      "photo": "Foto sedmice"
+    },
+    "value": {
+      "star_one": "{{count}} dobijen glas",
+      "star_few": "{{count}} dobijena glasa",
+      "star_other": "{{count}} dobijenih glasova",
+      "inSync_one": "{{count}} put uz većinu",
+      "inSync_few": "{{count}} puta uz većinu",
+      "inSync_other": "{{count}} puta uz većinu",
+      "oracle_one": "{{count}} pogođen ishod",
+      "oracle_few": "{{count}} pogođena ishoda",
+      "oracle_other": "{{count}} pogođenih ishoda",
+      "alwaysThere_one": "{{count}} odgovor",
+      "alwaysThere_few": "{{count}} odgovora",
+      "alwaysThere_other": "{{count}} odgovora",
+      "chatterbox_one": "{{count}} poruka",
+      "chatterbox_few": "{{count}} poruke",
+      "chatterbox_other": "{{count}} poruka",
+      "photo_one": "{{count}} glas za fotku",
+      "photo_few": "{{count}} glasa za fotku",
+      "photo_other": "{{count}} glasova za fotku"
+    }
+  },
+  "memberCard": {
+    "title": "Kartica člana",
+    "mine": "Moja kartica",
+    "open": "Pogledaj karticu",
+    "since": "U grupi od: {{date}}",
+    "share": "Podijeli karticu",
+    "shareTitle": "{{name}} — kartica člana",
+    "noTitles": "Još nema titula — svaku nosi najbolji u grupi.",
+    "titles": {
+      "star": {
+        "name": "Zvijezda",
+        "desc": "Dobija najviše glasova u grupi"
+      },
+      "oracle": {
+        "name": "Prorok",
+        "desc": "Najbolje pogađa ishode"
+      },
+      "loyal": {
+        "name": "Vjerni član",
+        "desc": "Najduži niz odgovora u grupi"
+      },
+      "inSync": {
+        "name": "U skladu s ekipom",
+        "desc": "Najčešće glasa kao većina"
+      },
+      "chatterbox": {
+        "name": "Pričalica",
+        "desc": "Piše najviše poruka"
+      },
+      "photographer": {
+        "name": "Fotograf",
+        "desc": "Najviše pobjeda u foto izazovu"
+      },
+      "weeklyChamp": {
+        "name": "Šampion sedmice",
+        "desc": "Najviše sedmičnih nagrada"
+      }
+    },
+    "stats": {
+      "votesReceived": "Dobijenih glasova",
+      "wins": "Pobijeđenih pitanja",
+      "answers": "Datih odgovora",
+      "predictions": "Pogođenih ishoda",
+      "predictionsValue": "{{hits}}/{{total}}",
+      "streak": "Trenutni niz",
+      "bestStreak": "Najbolji niz",
+      "weeklyAwards": "Sedmičnih nagrada",
+      "photoWins": "Foto pobjeda"
+    },
+    "hits": {
+      "heading": "Najveći hitovi",
+      "empty": "Još nema pobjeda — pojave se ovdje kad grupa najviše glasa baš za ovog člana.",
+      "percent": "{{percent}}%",
+      "open": "Otvara pitanje"
+    }
+  },
+  "tone": {
+    "title": "Ton grupe",
+    "MILD": {
+      "label": "Blago",
+      "desc": "Lijepo i bezazleno — niko neće biti prozvan."
+    },
+    "NORMAL": {
+      "label": "Normalno",
+      "desc": "Malo zadirkivanja, kao u svakoj dobroj ekipi."
+    },
+    "SPICY": {
+      "label": "Ljuto",
+      "desc": "Prozivke i neugodna pitanja stižu češće."
+    },
+    "note": "Važi samo za pitanje dana — ne za pakete, svoja pitanja ni brzu igru."
+  },
+  "share": {
+    "cta": "Podijeli",
+    "action": "Podijeli rezultate kao sliku",
+    "resultsTitle": "Podijeli rezultate",
+    "recapTitle": "Recap: {{group}}",
+    "slideHint": "Dijeli ovaj slajd kao sliku",
+    "unavailable": "Dijeljenje nije dostupno na ovom uređaju",
+    "failed": "Slika nije napravljena. Pokušaj ponovo.",
+    "moreOptions_one": "+{{count}} odgovor više",
+    "moreOptions_few": "+{{count}} odgovora više",
+    "moreOptions_other": "+{{count}} odgovora više",
+    "votes_one": "{{count}} glas",
+    "votes_few": "{{count}} glasa",
+    "votes_other": "{{count}} glasova"
+  },
+  "avatar": {
+    "title": "Slika profila",
+    "hint": "Ekipa je vidi u svakoj grupi, pored tvojih glasova i poruka.",
+    "camera": "Uslikaj se",
+    "library": "Izaberi iz galerije",
+    "remove": "Ukloni sliku",
+    "removeTitle": "Ukloniti sliku?",
+    "removeBody": "Umjesto nje prikazivaće se tvoje početno slovo.",
+    "removed": "Slika uklonjena",
+    "updated": "Super! Slika je promijenjena",
+    "cameraDeniedTitle": "Nema pristupa kameri",
+    "cameraDeniedBody": "Dozvoli Spillitu kameru u postavkama telefona ili izaberi sliku iz galerije.",
+    "openSettings": "Otvori postavke",
+    "nudgeTitle": "Dodaj sliku profila",
+    "nudgeBody": "Da ekipa u rezultatima zna ko je ko.",
+    "nudgeAction": "Dodaj sliku",
+    "nudgeDismiss": "Ne sada"
+  },
+  "photo": {
+    "title": "Foto izazov",
+    "timeLeft": "još {{hours}}h {{minutes}}min",
+    "closing": "Zatvara se…",
+    "closingTitle": "Vrijeme je isteklo",
+    "closingBody": "Izazov se zatvara — rezultati stižu za koji trenutak.",
+    "closedOn": "Zatvoreno · {{date}}",
+    "progress": "Poslalo {{sent}} od {{total}}",
+    "photoBy": "Slika: {{name}}",
+    "yours": "Tvoja",
+    "yoursLabel": "Tvoja slika",
+    "yourVote": "Tvoj glas",
+    "winnerTag": "Pobjednik",
+    "rank": "{{rank}}. mjesto",
+    "rankShort": "#{{rank}}",
+    "votes_one": "{{count}} glas",
+    "votes_few": "{{count}} glasa",
+    "votes_other": "{{count}} glasova",
+    "openHint": "Otvara sliku preko cijelog ekrana",
+    "backToGroup": "Nazad u grupu",
+    "card": {
+      "kicker": "Foto izazov ove sedmice",
+      "add": "Dodaj svoju sliku",
+      "vote": "Glasaj",
+      "see": "Pogledaj slike",
+      "results": "Pogledaj rezultate",
+      "closedKicker": "Foto izazov · rezultati",
+      "winner": "Pobjeda ide: {{name}}",
+      "noWinner": "Ovaj put bez pobjednika"
+    },
+    "submit": {
+      "title": "Fali još tvoja slika",
+      "body": "Tuđe slike se otključaju kad dodaš svoju. Uslikaj nešto sada ili izaberi iz galerije — možeš je zamijeniti dok se izazov ne zatvori.",
+      "beFirst": "Još niko nije poslao sliku. Budi prvi/a!"
+    },
+    "source": {
+      "title": "Dodaj svoju sliku",
+      "hint": "Jedna slika po osobi. Možeš je zamijeniti dok je izazov otvoren.",
+      "camera": "Uslikaj",
+      "library": "Izaberi iz galerije"
+    },
+    "preview": {
+      "title": "Šaljemo ovu?",
+      "imageLabel": "Slika koju si izabrao/la",
+      "confirm": "Pošalji sliku",
+      "confirmReplace": "Zamijeni moju sliku",
+      "replaceNote": "Ovo mijenja tvoju trenutnu sliku. Glasovi koje je već dobila kreću od nule.",
+      "pickAgain": "Izaberi drugu",
+      "uploading": "Šaljemo tvoju sliku…",
+      "prepareFailed": "Ovu sliku nismo uspjeli pripremiti. Probaj neku drugu."
+    },
+    "cameraDenied": {
+      "title": "Nema pristupa kameri",
+      "body": "Dozvoli Spillitu kameru u postavkama telefona ili izaberi sliku iz galerije.",
+      "openSettings": "Otvori postavke"
+    },
+    "locked": {
+      "title_one": "{{count}} slika te čeka",
+      "title_few": "{{count}} slike te čekaju",
+      "title_other": "{{count}} slika te čeka",
+      "label_one": "{{count}} skrivena slika. Dodaj svoju da je vidiš.",
+      "label_few": "{{count}} skrivene slike. Dodaj svoju da ih vidiš.",
+      "label_other": "{{count}} skrivenih slika. Dodaj svoju da ih vidiš."
+    },
+    "members": {
+      "sent": "Već poslali",
+      "waiting": "Još nisu poslali"
+    },
+    "vote": {
+      "hint": "Dodirni sliku i glasaj za omiljenu. Imaš jedan glas — možeš ga promijeniti dok se izazov ne zatvori.",
+      "done": "Glasao/la si. Glas možeš premjestiti dok se izazov ne zatvori.",
+      "waiting": "Prvi/a si! Ostale slike će se pojaviti ovdje čim stignu.",
+      "closing": "Glasanje se zatvara — rezultati stižu za koji trenutak."
+    },
+    "viewer": {
+      "counter": "{{current}} / {{total}}",
+      "vote": "Glasaj za ovu sliku",
+      "changeVote": "Premjesti moj glas ovdje",
+      "voted": "Tvoj glas",
+      "votedHint": "Predomislio/la si se? Prevuci na drugu sliku i glasaj tamo.",
+      "replace": "Zamijeni",
+      "delete": "Obriši",
+      "report": "Prijavi ovu sliku"
+    },
+    "delete": {
+      "title": "Obrisati tvoju sliku?",
+      "body": "Brišu se i glasovi koje je dobila. Novu možeš dodati dok je izazov otvoren.",
+      "confirm": "Obriši sliku"
+    },
+    "toast": {
+      "sent": "Slika je poslana!",
+      "removed": "Slika je obrisana",
+      "closed": "Ovaj izazov se upravo zatvorio"
+    },
+    "results": {
+      "winnerKicker": "Pobjednik",
+      "youWon": "Pobjeda je tvoja!",
+      "coins_one": "+{{count}} coin za pobjednika",
+      "coins_few": "+{{count}} coina za pobjednika",
+      "coins_other": "+{{count}} coina za pobjednika",
+      "noWinnerTitle": "Ovaj put bez pobjednika",
+      "noWinnerFewPhotos": "Za pobjednika trebaju bar dvije slike. Vidimo se sljedeće sedmice!",
+      "noWinnerNoVotes": "Ovaj put niko nije glasao. Vidimo se sljedeće sedmice!",
+      "all": "Sve slike · {{count}}",
+      "emptyTitle": "Ovaj put bez slika",
+      "emptyBody": "Niko nije poslao sliku za ovaj izazov."
+    },
+    "share": {
+      "title": "Podijeli pobjedničku sliku"
+    },
+    "recent": {
+      "title": "Foto izazovi",
+      "winner": "Pobjednik: {{name}}",
+      "noWinner": "Bez pobjednika",
+      "openHint": "Otvara rezultate"
+    }
+  },
+  "quick": {
+    "title": "Brza igra",
+    "card": {
+      "lobbyTitle": "{{name}} pokreće brzu igru",
+      "liveTitle": "Brza igra je u toku",
+      "players_one": "{{count}} igrač u lobiju",
+      "players_few": "{{count}} igrača u lobiju",
+      "players_other": "{{count}} igrača u lobiju",
+      "progress_one": "Pitanje {{current}}/{{total}} · {{count}} igrač",
+      "progress_few": "Pitanje {{current}}/{{total}} · {{count}} igrača",
+      "progress_other": "Pitanje {{current}}/{{total}} · {{count}} igrača",
+      "open": "Otvori",
+      "join": "Pridruži se",
+      "startTitle": "Pokreni brzu igru",
+      "startBody": "Ekipa je na okupu? Pitanja jedno za drugim, rezultati čim svi glasaju.",
+      "memberBody": "Kad ste svi zajedno, admin može pokrenuti rundu: pitanja jedno za drugim, rezultati čim svi glasaju."
+    },
+    "setup": {
+      "title": "Nova brza igra",
+      "subtitle": "Izaberi paket i dužinu runde. Svi u grupi dobiju obavještenje da se pridruže.",
+      "activeTitle": "Igra je već u toku",
+      "activeBody": "Upravo se igra {{name}} — jedna igra u isto vrijeme.",
+      "openActive": "Otvori igru",
+      "adminOnly": "Samo admin grupe može pokrenuti brzu igru. Pridružiš se čim je otvori.",
+      "partyPacks": "Party paketi",
+      "noPartyPacks": "Još nema party paketa — novi stižu uskoro.",
+      "replay": "Ponovo igraj",
+      "replayBody": "Paketi koje je vaša grupa potrošila. Pitanja se mogu ponoviti — i to je dio zabave.",
+      "length": "Dužina runde",
+      "summary_one": "{{name}} · {{count}} pitanje",
+      "summary_few": "{{name}} · {{count}} pitanja",
+      "summary_other": "{{name}} · {{count}} pitanja",
+      "pickPack": "Izaberi paket za igru",
+      "start": "Pokreni",
+      "unplayed_one": "{{count}} novo od {{total}}",
+      "unplayed_few": "{{count}} nova od {{total}}",
+      "unplayed_other": "{{count}} novih od {{total}}",
+      "allPlayed": "Svih {{total}} odigrano — pitanja će se ponavljati",
+      "noQuestions": "U ovom paketu nema pitanja za vašu grupu",
+      "unlock": "Otključaj",
+      "unlockHint": "Otvara paket da ga otključaš za grupu",
+      "countOption_one": "{{count}} pitanje",
+      "countOption_few": "{{count}} pitanja",
+      "countOption_other": "{{count}} pitanja",
+      "questionsUnit_one": "pitanje",
+      "questionsUnit_few": "pitanja",
+      "questionsUnit_other": "pitanja"
+    },
+    "recent": {
+      "title": "Nedavne igre",
+      "questions_one": "{{count}} pitanje",
+      "questions_few": "{{count}} pitanja",
+      "questions_other": "{{count}} pitanja",
+      "players_one": "{{count}} igrač",
+      "players_few": "{{count}} igrača",
+      "players_other": "{{count}} igrača"
+    },
+    "lobby": {
+      "subtitle_one": "Brza igra · {{count}} pitanje",
+      "subtitle_few": "Brza igra · {{count}} pitanja",
+      "subtitle_other": "Brza igra · {{count}} pitanja",
+      "host": "Pokreće: {{name}}",
+      "players_one": "U igri je {{count}} igrač",
+      "players_few": "U igri su {{count}} igrača",
+      "players_other": "U igri je {{count}} igrača",
+      "empty": "Još nikoga nema.",
+      "join": "Pridruži se igri",
+      "start": "Kreni",
+      "needPlayers_one": "Za početak treba još {{count}} igrač",
+      "needPlayers_few": "Za početak trebaju još {{count}} igrača",
+      "needPlayers_other": "Za početak treba još {{count}} igrača",
+      "cancel": "Otkaži igru",
+      "waitingAdmin": "Čekamo da admin pokrene…"
+    },
+    "play": {
+      "progress": "Pitanje {{current}} / {{total}}",
+      "voted": "Glasalo {{answered}}/{{total}}",
+      "notJoined": "Glasaj i već si u igri.",
+      "reveal": "Otkrij rezultate",
+      "next": "Sljedeće pitanje",
+      "finish": "Završi i vidi sažetak",
+      "waitingOthers": "Glas je tu! Čekamo ostale…",
+      "waitingNext": "Čekamo admina za sljedeće pitanje…",
+      "waitingSummary": "Bilo je zadnje! Čekamo admina da završi…",
+      "hasVoted": "glasao/la",
+      "notVoted": "još nije glasao/la"
+    },
+    "summary": {
+      "title": "Runda je gotova",
+      "mostPicked": "Najizabraniji/a",
+      "mostInSync": "U skladu s ekipom",
+      "votes_one": "{{count}} glas",
+      "votes_few": "{{count}} glasa",
+      "votes_other": "{{count}} glasova",
+      "matches_one": "Pogodio/la pobjednika {{count}} put",
+      "matches_few": "Pogodio/la pobjednika {{count}} puta",
+      "matches_other": "Pogodio/la pobjednika {{count}} puta",
+      "questions": "Pitanja",
+      "answers": "Odgovori po igraču",
+      "answered": "{{answered}}/{{total}}",
+      "noVotes": "Niko nije glasao",
+      "winner": "Pobjednik: {{name}}",
+      "tie": "Nema jasnog pobjednika",
+      "share": "Podijeli",
+      "shareSheetTitle": "Podijeli rundu",
+      "shareTitle_one": "Brza igra · {{count}} pitanje",
+      "shareTitle_few": "Brza igra · {{count}} pitanja",
+      "shareTitle_other": "Brza igra · {{count}} pitanja",
+      "moreQuestions_one": "+ još {{count}} pitanje",
+      "moreQuestions_few": "+ još {{count}} pitanja",
+      "moreQuestions_other": "+ još {{count}} pitanja",
+      "newRound": "Nova runda",
+      "backToGroup": "Nazad u grupu"
+    },
+    "end": {
+      "menu": "Završi igru",
+      "title": "Završiti igru sada?",
+      "body": "Runda staje ovdje, a svi vide sažetak dosad odigranih pitanja.",
+      "confirm": "Završi igru",
+      "cancelTitle": "Otkazati igru?",
+      "cancelBody": "Još ništa nije odigrano, pa se lobi samo zatvara.",
+      "cancelConfirm": "Otkaži igru"
+    },
+    "cancelled": {
+      "title": "Igra je otkazana",
+      "body": "Završila je prije prvog pitanja. Admin može pokrenuti novu kad god hoće."
+    },
+    "pack": {
+      "unlocked": "{{name}} je vaš — igrajte ga u brzoj igri! 🎉",
+      "heroLabel": "Paket za brzu igru · igrajte ga koliko hoćete",
+      "howTitle": "Kako radi ovaj paket?",
+      "how1": "Ovaj paket se igra u brzoj igri — kupiš jednom i igrate ga koliko hoćete.",
+      "how2": "Admin pokrene rundu od 5, 10 ili 15 pitanja, svi glasaju na svom telefonu, a rezultati se pokažu čim svi glasaju.",
+      "how3": "Prvo dolaze pitanja koja još niste imali; kad odigrate sva, kreću ispočetka.",
+      "ownedTitle": "Paket je vaš",
+      "ownedBody": "Igrajte ga u brzoj igri kad god ste zajedno.",
+      "adminStarts": "Brzu igru pokreće admin grupe.",
+      "confirmFreeBody": "Besplatno za grupu {{group}} — otključate jednom i igrate ga u brzoj igri koliko hoćete."
+    },
+    "hotSeat": {
+      "modeLabel": "Način igre",
+      "modeClassic": "Klasika",
+      "modeHotSeat": "Vruća stolica",
+      "explain": "Jedno od vas sjeda na vruću stolicu i odgovara iskreno, a svi ostali pogađaju šta će reći.",
+      "pickTarget": "Ko sjeda na vruću stolicu?",
+      "random": "Nasumično",
+      "randomHint": "Izvlačimo nekoga kad igra krene",
+      "me": "Ja",
+      "loadingMembers": "Učitavamo članove…",
+      "questions_one": "{{count}} pitanje za vruću stolicu",
+      "questions_few": "{{count}} pitanja za vruću stolicu",
+      "questions_other": "{{count}} pitanja za vruću stolicu",
+      "tooFew_one": "Treba najmanje {{count}} pitanje za vruću stolicu",
+      "tooFew_few": "Treba najmanje {{count}} pitanja za vruću stolicu",
+      "tooFew_other": "Treba najmanje {{count}} pitanja za vruću stolicu",
+      "noSourcesTitle": "Još nemate paket za vruću stolicu",
+      "noSourcesBody": "Nijedan vaš paket trenutno nema dovoljno pitanja za vruću stolicu.",
+      "freePackBody": "Otključajte besplatni paket za vruću stolicu i možete odmah igrati.",
+      "freePackCta": "Otvori {{name}}",
+      "pickTargetFirst": "Izaberi ko sjeda na vruću stolicu",
+      "summary_one": "{{name}} · {{count}} pitanje · {{target}}",
+      "summary_few": "{{name}} · {{count}} pitanja · {{target}}",
+      "summary_other": "{{name}} · {{count}} pitanja · {{target}}",
+      "inSeat": "Na vrućoj stolici: {{name}}",
+      "meInSeat": "Ti si na vrućoj stolici — odgovaraj iskreno",
+      "guess": "Pogodi šta će {{name}} reći",
+      "lobbyMe": "Sva pitanja su o tebi. Odgovaraj iskreno — ostali pokušavaju pogoditi šta ćeš reći.",
+      "lobbyOthers": "Sva pitanja su o članu {{name}}. Ta osoba odgovara iskreno, a ti pogađaš šta će reći.",
+      "voteHintMe": "Odgovori iskreno",
+      "voteHintGuess": "Šta će {{name}} reći?",
+      "answerBadge": "Odgovor: {{name}}",
+      "myAnswerBadge": "Tvoj odgovor",
+      "verdictRight": "Pogodak!",
+      "verdictRightBody": "Isti odgovor kao {{name}}.",
+      "verdictWrong": "Ovaj put ne",
+      "said": "{{name}} kaže: {{answer}}",
+      "verdictMe": "Tvoj odgovor: {{answer}}",
+      "verdictMeBody": "Da vidimo ko te stvarno poznaje.",
+      "verdictNoAnswer": "{{name}} nema odgovor na ovo pitanje",
+      "verdictNoAnswerBody": "Ovo pitanje se ne računa u rezultat.",
+      "knowsBestTitle": "{{name}}: ko te najbolje poznaje?",
+      "knowsBestMeTitle": "Ko te najbolje poznaje",
+      "knowsBestGenericTitle": "Ko najbolje poznaje osobu na stolici",
+      "knowsBestEmpty": "U ovoj rundi nije bilo koga rangirati.",
+      "score": "{{matches}} od {{total}}",
+      "place": "{{rank}}. mjesto",
+      "shareTitle": "Vruća stolica: {{name}}"
+    },
+    "guests": {
+      "title": "Pozovi goste",
+      "toggle": "Dozvoli goste",
+      "toggleHint": "Svako ko ima link ili QR kod može ući u ovu igru.",
+      "note_one": "Gosti igraju u browseru — bez aplikacije. Najviše {{count}} gost.",
+      "note_few": "Gosti igraju u browseru — bez aplikacije. Najviše {{count}} gosta.",
+      "note_other": "Gosti igraju u browseru — bez aplikacije. Najviše {{count}} gostiju.",
+      "noteNoLimit": "Gosti igraju u browseru — bez aplikacije.",
+      "linkLabel": "Link za ulazak",
+      "share": "Podijeli link",
+      "shareMessage": "Uđi u našu Spillit brzu igru — igra se u browseru, bez aplikacije: {{url}}",
+      "qrLabel": "QR kod za ulazak u igru",
+      "adultPack": "Gosti nisu dostupni za 18+ pakete.",
+      "allowed": "Gosti mogu ući u ovu igru",
+      "allowedBody": "Admin dijeli link ili QR kod — gosti igraju u browseru, bez aplikacije.",
+      "chip": "Gost",
+      "removeLabel": "Ukloni gosta {{name}}",
+      "removeTitle": "Ukloniti gosta {{name}}?",
+      "removeBody": "Odmah izlazi iz ove igre.",
+      "removeConfirm": "Ukloni",
+      "removed": "{{name}} više nije u igri.",
+      "joined": "Gosti u igri: {{joined}}/{{max}}",
+      "menuTitle": "Opcije igre"
+    }
+  }
+}

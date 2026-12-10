@@ -1,0 +1,2 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><g transform="translate(512 512) scale(0.64) translate(-520 -578)"><defs><mask id="m"><rect width="1024" height="1024" fill="#fff"/><g fill="#000"><ellipse cx="500" cy="452" rx="42" ry="62"/><ellipse cx="642" cy="452" rx="42" ry="62"/></g></mask></defs>
+<g mask="url(#m)" fill="#FFFFFF"><path d="M552 179a283 283 0 1 1-168 511c-25 52-66 96-118 122 22-48 50-110 64-172A283 283 0 0 1 552 179Z"/><path d="M252 834c26 38 46 66 46 96a46 46 0 0 1-92 0c0-30 20-58 46-96Z"/></g></g></svg>

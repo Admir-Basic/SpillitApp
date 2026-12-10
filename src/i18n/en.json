@@ -1,0 +1,1385 @@
+{
+  "common": {
+    "appName": "Spillit",
+    "retry": "Try again",
+    "save": "Save",
+    "cancel": "Cancel",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "confirm": "Confirm",
+    "continue": "Continue",
+    "next": "Next",
+    "back": "Back",
+    "goHome": "Back to my groups",
+    "comingSoon": "Coming soon ✨",
+    "close": "Close",
+    "more": "More"
+  },
+  "errors": {
+    "title": "Oops",
+    "generic": "Something went wrong. Please try again.",
+    "network": "Can't reach Spillit. Check your connection and try again.",
+    "UNAUTHORIZED": "Your session expired. Please try again.",
+    "INVALID_REFRESH_TOKEN": "Your session expired. Please try again.",
+    "NOT_FOUND": "We couldn't find that.",
+    "NOT_A_MEMBER": "You're not a member of this group (anymore).",
+    "ADMIN_ONLY": "Only the group admin can do that.",
+    "GROUP_FULL": "This group is full.",
+    "ALREADY_MEMBER": "You're already in this group.",
+    "REQUEST_PENDING": "Your request is already waiting for the admin.",
+    "INVALID_INVITE": "This invite link doesn't work anymore. Ask for a new one.",
+    "INVALID_TIMEZONE": "Your device's time zone isn't supported.",
+    "DAILY_TIME_COOLDOWN": "The question time was changed recently. Try again later.",
+    "ADULT_NOT_ALLOWED": "18+ packs can only be allowed when every member has confirmed they're 18 or older.",
+    "QUESTION_NOT_OPEN": "This question isn't open yet.",
+    "QUESTION_CLOSED": "Voting on this question is closed.",
+    "ALREADY_ANSWERED": "You've already voted on this one.",
+    "INVALID_CHOICE": "That choice isn't valid. Pick again.",
+    "INVALID_FILE": "That picture didn't work. Try a different one.",
+    "STORAGE_DISABLED": "Uploading pictures isn't available right now.",
+    "RATE_LIMITED": "Whoa, slow down a little and try again in a moment.",
+    "ALREADY_NUDGED": "You already nudged them for this question.",
+    "NOTHING_TO_NUDGE": "Everyone has voted already 🎉",
+    "CHAT_LOCKED": "Vote first to join the chat.",
+    "MESSAGE_EMPTY": "Write something or pick a GIF.",
+    "INVALID_GIF": "That GIF can't be sent. Try another one.",
+    "NOT_YOURS": "You can only delete your own messages.",
+    "INVALID_REPORT_TARGET": "That can't be reported anymore.",
+    "INSUFFICIENT_COINS": "You don't have enough coins for that.",
+    "GROUP_INACTIVE": "Your group needs more members before you can do that.",
+    "PACK_NOT_AVAILABLE": "This pack isn't available right now.",
+    "PACK_ACTIVE": "This pack is already active in your group — play it first.",
+    "PACK_ALREADY_CLAIMED": "Your group already got its free pack.",
+    "PACK_AGE_LOCKED": "18+ packs are off in this group.",
+    "PACK_NEEDS_MEMBERS": "Your group needs more members for this pack.",
+    "TEXT_NOT_ALLOWED": "That text isn't allowed. Try different words.",
+    "STREAK_NOT_SAVABLE": "This streak can't be saved anymore.",
+    "PROMO_INVALID": "That code doesn't exist or has expired.",
+    "PROMO_USED": "You've already used this code.",
+    "PROMO_NEEDS_GROUP": "This code unlocks a pack — pick a group first.",
+    "AD_LIMIT_REACHED": "That's all the videos for today. Come back tomorrow!",
+    "FEATURE_DISABLED": "This isn't available right now.",
+    "USER_BANNED": "This account has been blocked.",
+    "INVALID_STATE": "That's not possible right now — refresh and try again.",
+    "PACK_ALREADY_OWNED": "Your group already owns this pack.",
+    "QUICK_GAME_ACTIVE": "A quick game is already running in this group.",
+    "QUICK_NOT_PLAYABLE": "This pack can't be played in a quick game right now.",
+    "QUICK_NOT_ENOUGH_PLAYERS": "More players need to join before you can start.",
+    "QUICK_QUESTION_OPEN": "Reveal the results first.",
+    "CANNOT_KICK_SELF": "You can't remove yourself — leave the group instead.",
+    "QUICK_HOT_SEAT_UNAVAILABLE": "This pack doesn't have enough questions for a hot seat round.",
+    "QUICK_GUESTS_OFF": "Guests can't join this game.",
+    "QUICK_GAME_FULL": "This game is full.",
+    "NICKNAME_TAKEN": "Someone in this game already uses that nickname.",
+    "PHOTO_CLOSED": "This photo challenge is closed.",
+    "PHOTO_SUBMIT_FIRST": "Send your photo first, then vote.",
+    "PHOTO_OWN_VOTE": "You can't vote for your own photo."
+  },
+  "time": {
+    "justNow": "just now",
+    "minutesAgo_one": "{{count}} min ago",
+    "minutesAgo_other": "{{count}} min ago",
+    "hoursAgo_one": "{{count}} h ago",
+    "hoursAgo_other": "{{count}} h ago",
+    "daysAgo_one": "yesterday",
+    "daysAgo_other": "{{count}} days ago"
+  },
+  "onboarding": {
+    "title": "Quick check before the tea gets spilled",
+    "body": "Some question packs are only for adults. Your answer decides what you can see.",
+    "adult": "I'm 18+",
+    "minor": "I'm under 18",
+    "note": "We only ask this once."
+  },
+  "home": {
+    "title": "Your groups",
+    "emptyTitle": "No groups yet",
+    "emptyBody": "Start a group with your crew and get a fresh “who's most likely to…” question every day.",
+    "createGroup": "+ Create group",
+    "joinGroup": "or join a group",
+    "status": {
+      "pending_one": "🔔 New question!",
+      "pending_other": "🔔 {{count}} new questions",
+      "waitingMembers": "Waiting for members ({{count}}/{{min}})",
+      "waitingMembersShort": "Waiting for members",
+      "answered": "✅ Answered today",
+      "idle": "Next question coming up"
+    }
+  },
+  "invite": {
+    "title": "Invite your crew",
+    "shareMessage": "Join “{{name}}” on Spillit — one juicy question a day, everyone votes 👀 {{url}}",
+    "copyHint": "Copies to the clipboard",
+    "groupCode": "Group ID",
+    "share": "Share invite link"
+  },
+  "create": {
+    "title": "New group",
+    "submit": "Create group",
+    "name": {
+      "title": "Name your group",
+      "hint": "One group per friend circle works best. Emojis welcome.",
+      "placeholder": "e.g. Dev team 🧑‍💻"
+    },
+    "nickname": {
+      "title": "What should they call you?",
+      "hint": "Your nickname in this group.",
+      "placeholder": "Your nickname"
+    },
+    "time": {
+      "title": "When does the question drop?",
+      "hint": "Everyone gets the question at the same time every day.",
+      "customTitle": "Pick a time",
+      "custom": "⏰ Custom time",
+      "note_one": "The admin can change this once a day.",
+      "note_other": "The admin can change this once every {{count}} days.",
+      "presets": {
+        "morning": "☀️ Morning",
+        "lunch": "🥪 Lunch break",
+        "afterWork": "🌆 After work",
+        "evening": "🌙 Evening",
+        "lateNight": "🦉 Late night"
+      }
+    },
+    "ready": {
+      "title": "Your group is ready!",
+      "body_one": "Questions start as soon as {{count}} person is in. Send the link to your crew.",
+      "body_other": "Questions start as soon as {{count}} people are in. Send the link to your crew."
+    }
+  },
+  "push": {
+    "title": "Don't miss the drop",
+    "body": "We'll tell you when the question arrives — and when your crew is waiting for your vote.",
+    "previewText": "🔔 A new question is waiting for your group",
+    "allow": "Turn on notifications",
+    "later": "Not now"
+  },
+  "join": {
+    "title": "Join a group",
+    "invitedTo": "You're invited to",
+    "memberCount_one": "{{count}} of {{max}} member",
+    "memberCount_other": "{{count}} of {{max}} members",
+    "needsApproval": "The admin approves new members.",
+    "nicknameLabel": "Your nickname in this group",
+    "sendRequest": "Send request",
+    "join": "Join group",
+    "requested": {
+      "title": "Request sent",
+      "body": "The admin will let you in soon. We'll show the group on your home screen once you're accepted.",
+      "bodyNamed": "The admin of “{{name}}” will let you in soon. The group shows up on your home screen once you're accepted.",
+      "home": "Back to my groups"
+    },
+    "manual": {
+      "title": "Got a group ID?",
+      "hint": "Type the group ID from the group's Info tab, or paste an invite link.",
+      "codeLabel": "Group ID or invite link",
+      "codePlaceholder": "e.g. K7QM2X",
+      "inviteDetected": "That's an invite link — you'll join without waiting for approval.",
+      "openInvite": "Open invite"
+    }
+  },
+  "group": {
+    "title": "Group",
+    "questionOfTheDay": "Question of the day",
+    "customQuestion": "Question from the group",
+    "unlockPack": "+ Unlock a pack",
+    "askGroup": "+ Ask the group",
+    "tabs": {
+      "voting": "Voting",
+      "info": "Info"
+    },
+    "slotState": {
+      "READY": "🔔 New question!",
+      "OPEN": "Vote · {{answered}}/{{total}} answered",
+      "ANSWERED": "✅ Results · {{answered}}/{{total}}",
+      "UPCOMING": "Next in {{hours}}h {{minutes}}min",
+      "UPCOMING_DAY": "Next: {{day}} {{time}}",
+      "EXHAUSTED": "Used up · Buy again",
+      "DAILY_EXHAUSTED": "🎉 Base pack done · More packs soon",
+      "LOCKED_one": "🔒 Needs {{count}} more member",
+      "LOCKED_other": "🔒 Needs {{count}} more members"
+    },
+    "inactive": {
+      "title_one": "Add {{count}} more person to start",
+      "title_other": "Add {{count}} more people to start",
+      "body": "Spillit is for you and your crew: daily questions start at {{min}} members. You're {{count}} so far.",
+      "alreadyIn": "Already here"
+    },
+    "dailyPackLeft_one": "Base pack: {{count}} of {{total}} questions left",
+    "dailyPackLeft_other": "Base pack: {{count}} of {{total}} questions left",
+    "bonusQuestion": "Bonus question",
+    "customQuestionFrom": "Question from {{name}}",
+    "streakSave": {
+      "title_one": "Your {{count}}-day streak broke 💔",
+      "title_other": "Your {{count}}-day streak broke 💔",
+      "hint": "You can still save it — {{hours}}h {{minutes}}min left",
+      "ctaPrice": "Save it · {{price}} 🪙",
+      "ctaFree": "Save it for free ✨",
+      "cta": "Save streak",
+      "confirmTitle_one": "Save your {{count}}-day streak?",
+      "confirmTitle_other": "Save your {{count}}-day streak?",
+      "confirmBody": "It costs {{price}} coins.",
+      "confirmFree": "Premium: this month’s save is free.",
+      "saved_one": "Streak saved — {{count}} day 🔥",
+      "saved_other": "Streak saved — {{count}} days 🔥",
+      "noCoinsTitle": "Not enough coins",
+      "noCoinsBody": "Get some coins and save your streak.",
+      "getCoins": "Get coins"
+    },
+    "noSlots": "Nothing to answer right now",
+    "noSlotsBody": "The next question arrives at the group’s daily time. Pull down to refresh."
+  },
+  "question": {
+    "waiting": {
+      "title": "Today's question is here 👀",
+      "subtitle": "{{name}}, are you ready?",
+      "reveal": "Reveal question"
+    },
+    "tags": {
+      "anonymous": "ANONYMOUS",
+      "multi": "PICK ALL",
+      "closed": "CLOSED",
+      "duel": "1v1",
+      "team2v2": "2v2",
+      "teams": "TEAMS",
+      "bonus": "⭐ BONUS"
+    },
+    "revealedBy": "Revealed by {{name}} · {{ago}}",
+    "vote": {
+      "pickOne": "Tap your pick",
+      "pickMany": "Pick everyone who fits",
+      "confirm": "Confirm ({{count}})",
+      "pickDuo": "Tap the duo",
+      "vs": "VS",
+      "teamsHint": "Put everyone in a team",
+      "teamsPlaced": "{{placed}}/{{total}} placed",
+      "teamsConfirm": "Lock in teams"
+    },
+    "results": {
+      "answered": "{{answered}} of {{total}} answered",
+      "closed": "Voting closed",
+      "hidden_one": "Results appear once at least {{count}} person voted",
+      "hidden_other": "Results appear once at least {{count}} people voted",
+      "anonymousNote": "Anonymous — nobody sees who voted for what.",
+      "notAnsweredTitle": "Still thinking…",
+      "nudge": "Nudge them 👉",
+      "nudged_one": "Nudged {{count}} person 👉",
+      "nudged_other": "Nudged {{count}} people 👉",
+      "nudgeDone": "Nudge sent ✓",
+      "rateTitle": "Good question?",
+      "rateUp": "Good question",
+      "rateDown": "Not my thing",
+      "teamsBasedOn_one": "The crew's split, based on {{count}} vote",
+      "teamsBasedOn_other": "The crew's split, based on {{count}} votes",
+      "teamsAgree": "{{percent}}% agree",
+      "teamsEmpty": "Nobody here"
+    },
+    "streak_one": "{{count}}-day streak",
+    "streak_other": "{{count}}-day streak",
+    "menu": "Question options",
+    "report": "Report question",
+    "askedBy": "Asked by {{name}}",
+    "coinsEarned_one": "+{{count}} coin 🪙",
+    "coinsEarned_other": "+{{count}} coins 🪙"
+  },
+  "history": {
+    "title": "History",
+    "today": "Today",
+    "empty": "No question on this day.",
+    "notRevealed": "Not revealed yet",
+    "answered_one": "✅ You voted · {{count}} vote",
+    "answered_other": "✅ You voted · {{count}} votes",
+    "missed_one": "You missed this one · {{count}} vote",
+    "missed_other": "You missed this one · {{count}} votes",
+    "open_one": "Waiting for your vote · {{count}} vote",
+    "open_other": "Waiting for your vote · {{count}} votes",
+    "emptyAll": "No questions yet",
+    "emptyAllBody": "Past questions and their results show up here."
+  },
+  "info": {
+    "roles": {
+      "ADMIN": "Admin",
+      "MEMBER": "Member"
+    },
+    "memberCount_one": "{{count}} of {{max}} member",
+    "memberCount_other": "{{count}} of {{max}} members",
+    "addPerson": "+ Add person",
+    "rename": "Rename",
+    "renameTitle": "Rename group",
+    "editAvatar": "Change profile picture",
+    "edit": "Edit",
+    "changeNickname": "Change nickname",
+    "streak_one": "🔥 {{count}} day streak",
+    "streak_other": "🔥 {{count}} day streak",
+    "more": "More",
+    "mySettings": "My settings for this group",
+    "notify": {
+      "daily": "Question of the day",
+      "dailyHint": "When the new question drops",
+      "chat": "Chat",
+      "chatHint": "New messages and replies",
+      "reminders": "Reminders",
+      "remindersHint": "When you haven't voted yet"
+    },
+    "leave": {
+      "title": "Leave “{{name}}”?",
+      "body": "You can come back with an invite link.",
+      "adminBody": "You're the admin — another member takes over when you leave.",
+      "confirm": "Leave",
+      "button": "Leave group"
+    },
+    "members": {
+      "title": "Members ({{count}})",
+      "makeAdmin": "Make admin",
+      "makeAdminTitle": "Make {{name}} the admin?",
+      "makeAdminBody": "A group has one admin. You'll become a regular member.",
+      "remove": "Remove from group",
+      "removeTitle": "Remove {{name}} from the group?",
+      "report": "🚩 Report",
+      "you": "That's you 👋"
+    },
+    "requests": {
+      "title": "Join requests ({{count}})",
+      "accept": "Accept",
+      "reject": "Reject"
+    },
+    "settings": {
+      "title": "Group settings",
+      "time": "Question time",
+      "timeLocked": "You can change it again on {{date}}.",
+      "requireApproval": "Approve new members",
+      "requireApprovalHint": "Also for people joining with the invite link",
+      "allowAdult": "Allow 18+ packs",
+      "allowAdultHint": "Only possible when every member is 18+",
+      "resetInvite": "Reset invite link",
+      "resetInviteTitle": "Reset the invite link?",
+      "resetInviteBody": "The old link and QR code stop working right away.",
+      "delete": "Delete group",
+      "deleteTitle": "Delete “{{name}}”?",
+      "deleteBody": "All questions, votes and history of this group will be gone for everyone.",
+      "deleteConfirmTitle": "Are you really sure?",
+      "deleteConfirmBody": "This can't be undone.",
+      "deleteForever": "Delete forever"
+    },
+    "adminRule": "Every group has one admin. The admin can rename the group, change the question time and manage members."
+  },
+  "settings": {
+    "title": "Settings",
+    "noName": "No name yet",
+    "changePhoto": "Change photo",
+    "changeName": "Change name",
+    "namePlaceholder": "Your name",
+    "theme": "Theme",
+    "themes": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "language": "Language",
+    "languages": {
+      "en": "English",
+      "bs": "Bosanski"
+    },
+    "account": "Account",
+    "userId": "User ID",
+    "version": "Spillit {{version}}",
+    "support": "Support",
+    "supportReport": "Report a problem",
+    "supportIdea": "Send an idea / question",
+    "supportTickets": "My tickets",
+    "supportUnread_one": "{{count}} unread reply",
+    "supportUnread_other": "{{count}} unread replies"
+  },
+  "chat": {
+    "title": "Chat",
+    "empty": "No messages yet — spill the first take 🫖",
+    "placeholder": "Say something…",
+    "send": "Send",
+    "gif": "GIF",
+    "loadEarlier": "Load earlier messages",
+    "deleted": "Message deleted",
+    "formerMember": "Former member",
+    "you": "You",
+    "replyingTo": "Replying to {{name}}",
+    "cancelReply": "Cancel reply",
+    "gifPreview": "🎞️ GIF",
+    "actions": {
+      "reply": "↩️ Reply",
+      "copy": "📋 Copy text",
+      "delete": "🗑️ Delete",
+      "report": "🚩 Report"
+    },
+    "deleteTitle": "Delete this message?",
+    "deleteBody": "It disappears for everyone.",
+    "deleteConfirm": "Delete",
+    "gifs": {
+      "title": "GIFs",
+      "search": "Search GIFs",
+      "empty": "No GIFs found 🤷"
+    },
+    "sending": "Sending…"
+  },
+  "report": {
+    "titleUser": "Report {{name}}",
+    "titleMessage": "Report message",
+    "titleQuestion": "Report question",
+
+    "titlePhoto": "Report photo",
+    "reasonLabel": "What's wrong?",
+    "reasons": {
+      "SPAM": "Spam",
+      "HARASSMENT": "Bullying or harassment",
+      "HATE": "Hate speech",
+      "SEXUAL": "Sexual content",
+      "VIOLENCE": "Violence or threats",
+      "SELF_HARM": "Self-harm",
+      "OTHER": "Something else"
+    },
+    "detailsLabel": "Anything else we should know? (optional)",
+    "detailsPlaceholder": "A few words help us decide faster",
+    "submit": "Send report",
+    "thanks": "Thanks — we'll take a look 🙏",
+    "note": "Reports are anonymous. The person won't know it was you."
+  },
+  "questionDays": {
+    "title": "Which days?",
+    "everyDay": {
+      "label": "Every day",
+      "hint": "Weekends too"
+    },
+    "weekdays": {
+      "label": "Workdays",
+      "hint": "Mon–Fri · great for coworkers"
+    }
+  },
+  "ask": {
+    "title": "Ask the group",
+    "typeTitle": "What kind of question?",
+    "kinds": {
+      "MEMBERS": "Who of us…?",
+      "YES_NO": "Yes or no?",
+      "OPTIONS": "Own answers"
+    },
+    "placeholders": {
+      "MEMBERS": "Who of us would survive a week without a phone?",
+      "YES_NO": "Should we go on a trip together this summer?",
+      "OPTIONS": "Where do we go for the next team dinner?"
+    },
+    "textLabel": "Your question",
+    "optionLabel": "Answer {{n}}",
+    "addOption": "+ Add an answer",
+    "anonymous": "Anonymous voting",
+    "anonymousHint": "Nobody sees who voted for what",
+    "previewTitle": "Preview",
+    "preview": {
+      "from": "🤔 Question from you",
+      "yes": "Yes",
+      "no": "No",
+      "members": "Everyone picks a member"
+    },
+    "cost": "Costs {{price}} 🪙 · you have {{balance}}",
+    "costOnly": "Costs {{price}} 🪙",
+    "submit": "Ask the group",
+    "confirmTitle": "Ask the group?",
+    "confirmBody": "It costs {{price}} coins (you have {{balance}}). Everyone gets a notification.",
+    "sent": "Your question is live 🤔",
+    "noCoinsTitle": "Not enough coins",
+    "noCoinsBody": "An own question costs {{price}} coins.",
+    "getCoins": "Get coins"
+  },
+  "packs": {
+    "tab": "Packs",
+    "title": "Packs",
+    "bannerTitle": "More questions, every day",
+    "bannerBody": "Packs add extra questions every day — one buys, everyone plays.",
+    "playedTitle": "Already played / active",
+    "emptyCatalog": "No packs here yet — new ones are on the way.",
+    "priceFree": "Free",
+    "priceCoins": "{{amount}} 🪙",
+    "unlocked": "{{name}} unlocked — the first question is ready! 🎉",
+    "tags": {
+      "owned": "Owned",
+      "left_one": "{{count}} left",
+      "left_other": "{{count}} left",
+      "free": "Free",
+      "offer": "Offer",
+      "new": "New",
+      "age18": "18+",
+      "age16": "16+"
+    },
+    "lock": {
+      "AGE": "18+ packs are off in this group — the admin can allow them in Info.",
+      "MEMBERS_one": "Needs at least {{count}} member in the group",
+      "MEMBERS_other": "Needs at least {{count}} members in the group",
+      "INACTIVE": "Unlocks once the group is active"
+    },
+    "played": {
+      "free": "Free starter pack",
+      "promo": "From a promo code",
+      "boughtByMe": "Bought by you",
+      "boughtBy": "Bought by {{name}}",
+      "boughtByUnknown": "Bought by a former member",
+      "usedUp": "Used up · buy again",
+      "left_one": "{{count}}/{{total}} left",
+      "left_other": "{{count}}/{{total}} left"
+    },
+    "notEnough": {
+      "title": "Not enough coins",
+      "body": "You need more coins for this pack. Grab some in the coin shop or earn them by playing.",
+      "getCoins": "Get coins"
+    },
+    "confirm": {
+      "title": "Unlock {{name}}?",
+      "body": "It's for everyone in {{group}}. Costs {{price}} 🪙 — you have {{balance}} 🪙.",
+      "freeBody": "Your free starter pack for {{group}} — every group gets one.",
+      "unlock": "Unlock",
+      "free": "Get it"
+    },
+    "detail": {
+      "perUnlock_one": "{{count}} question per unlock · 1 per day",
+      "perUnlock_other": "{{count}} questions per unlock · 1 per day",
+      "whatIsIt": "What is this?",
+      "examples": "Examples",
+      "howTitle": "How do packs work?",
+      "how1": "One person unlocks a pack and the whole group plays it — nobody else pays.",
+      "how2_one": "You get {{count}} question, right away, as its own button on the Voting tab.",
+      "how2_other": "You get {{count}} questions: the first one right away, then one more every day at your group's question time — each pack is its own button on the Voting tab.",
+      "how3": "When it's used up you can unlock it again — questions you haven't had yet come first.",
+      "pool_one": "{{count}} question in this pack",
+      "pool_other": "{{count}} questions in this pack",
+      "lockedTitle": "Locked for now",
+      "activeTitle": "Already active in your group",
+      "activeBody_one": "{{count}} question left — play it on the Voting tab.",
+      "activeBody_other": "{{count}} questions left — play them on the Voting tab.",
+      "playNow": "Go to voting",
+      "processingBody": "Payment received — the pack shows up for everyone in a moment.",
+      "priceLabel": "Price for the whole group",
+      "getFree": "Get it free",
+      "unlockFor": "Unlock for the group · {{amount}} 🪙",
+      "youHave": "You have {{amount}} 🪙",
+      "buyFor": "Or buy it for {{price}}",
+      "forEveryone": "Packs are shared: everyone in the group gets the questions.",
+      "reportProblem": "Report a problem with this pack"
+    }
+  },
+  "coins": {
+    "title": "Coins",
+    "glyph": "🪙",
+    "chipLabel_one": "{{count}} coin — open coins",
+    "chipLabel_other": "{{count}} coins — open coins",
+    "balanceLabel": "Your coins",
+    "plus": "+{{amount}}",
+    "price": "{{amount}} 🪙",
+    "priceFrom": "from {{amount}} 🪙",
+    "noGroups": "You're not in a group yet.",
+    "earn": {
+      "title": "Earn",
+      "firstAnswer": "First answer of the day",
+      "firstAnswerHint": "Question of the day, once a day",
+      "answer": "Every answer",
+      "answerHint": "Any question, packs included",
+      "answerPremium": "Premium: ×{{multiplier}} for every answer",
+      "video": "Watch a video",
+      "videoHint_one": "Up to {{count}}× a day",
+      "videoHint_other": "Up to {{count}}× a day",
+      "invite": "Invite a friend",
+      "inviteHint_one": "When they vote for the first time · up to {{count}} a month",
+      "inviteHint_other": "When they vote for the first time · up to {{count}} a month",
+      "streak7": "7-day streak",
+      "streak30": "30-day streak"
+    },
+    "spend": {
+      "title": "Spend",
+      "ask": "Ask the group your own question",
+      "askHint": "Shows up right away as its own button",
+      "pack": "Unlock a pack",
+      "packHint": "Extra questions for the whole group",
+      "streak": "Save a streak",
+      "streakHint": "Missed a day? Keep your 🔥"
+    },
+    "promo": {
+      "title": "Promo code",
+      "placeholder": "ENTER CODE",
+      "redeem": "Redeem",
+      "pickGroup": "Which group gets the pack?",
+      "gotCoins": "+{{amount}} 🪙",
+      "gotPack": "{{name}} unlocked",
+      "gotPremium": "Premium unlocked ✨",
+      "redeemed": "Code redeemed 🎉"
+    },
+    "history": {
+      "title": "History",
+      "empty": "No coins yet — answer a question to earn your first ones.",
+      "more": "Load more"
+    },
+    "reasons": {
+      "FIRST_ANSWER_OF_DAY": "First answer of the day",
+      "ANSWER": "Answer",
+      "REWARDED_AD": "Video watched",
+      "REFERRAL": "Friend invited",
+      "STREAK_BONUS": "Streak bonus",
+      "PROMO_CODE": "Promo code",
+      "IAP_PURCHASE": "Coins bought",
+      "IAP_REFUND": "Purchase refunded",
+      "CUSTOM_QUESTION": "Own question",
+      "PACK_UNLOCK": "Pack unlocked",
+      "STREAK_SAVE": "Streak saved",
+      "ADMIN_ADJUSTMENT": "Adjustment by Spillit",
+      "PREDICTION": "Outcome predicted",
+      "PHOTO_WIN": "Photo challenge won",
+      "OTHER": "Coins"
+    }
+  },
+  "store": {
+    "title": "Coin shop",
+    "notAvailable": "Store not available in this test build.",
+    "disabled": "Buying coins is paused right now.",
+    "loadFailed": "Couldn't load prices from the store. Try again later.",
+    "processingCoins": "Processing your purchase — your coins arrive in a moment.",
+    "processingTitle": "Processing…",
+    "productLabel": "{{amount}} coins for {{price}}",
+    "priceUnavailable": "—",
+    "badges": {
+      "bestForPacks": "Best for packs",
+      "popular": "Popular",
+      "bestValue": "Best value"
+    },
+    "failedTitle": "Purchase didn't go through",
+    "failedBody": "The store couldn't complete the purchase. Please try again in a moment.",
+    "restore": "Restore purchases",
+    "restoredTitle": "Purchases restored",
+    "restoredBody": "Anything you've already bought comes back in a moment."
+  },
+  "premium": {
+    "title": "Premium",
+    "badge": "✨ Premium",
+    "perkBullet": "✓ {{perk}}",
+    "buyFor": "Get it · {{price}}",
+    "profile": {
+      "title": "Premium profile",
+      "body": "One-time purchase, yours forever.",
+      "perkNoAds": "No ads",
+      "perkCoins": "×{{multiplier}} coins for every answer",
+      "perkStreak_one": "{{count}} free streak save every month",
+      "perkStreak_other": "{{count}} free streak saves every month",
+      "perkBadge": "Premium badge on your avatar",
+      "owned": "You're premium ✨"
+    },
+    "group": {
+      "title": "Premium group",
+      "body": "One member buys it, the whole group gets it.",
+      "bodyFor": "For {{name}} — one member buys it, the whole group gets it.",
+      "perkNoAds": "No ads for anyone in the group",
+      "perkQuestions_one": "+{{count}} extra question every day",
+      "perkQuestions_other": "+{{count}} extra questions every day",
+      "perkRecap": "Bigger monthly recap",
+      "owned": "This group is premium ✨",
+      "pickGroup": "Which group goes premium?"
+    }
+  },
+  "ads": {
+    "watch": "Watch a video · +{{amount}} 🪙",
+    "noneLeft": "No more videos today",
+    "leftToday_one": "{{count}} video left today",
+    "leftToday_other": "{{count}} videos left today",
+    "comeBackTomorrow": "Come back tomorrow for more",
+    "dismissed": "Watch to the end to get the coins",
+    "rewarded_one": "+{{count}} coin! 🎉",
+    "rewarded_other": "+{{count}} coins! 🎉",
+    "rewardOnTheWay": "Nice! Your coins arrive in a moment 🪙",
+    "unavailableTitle": "No video right now",
+    "unavailableBody": "There's no video available at the moment. Try again later.",
+    "failedBody": "The video couldn't load. Try again in a bit."
+  },
+  "referral": {
+    "title": "Invite friends 💌",
+    "body_one": "Get +{{amount}} 🪙 for every friend who joins and votes. Invite {{count}} and Premium profile is yours for free.",
+    "body_other": "Get +{{amount}} 🪙 for every friend who joins and votes. Invite {{count}} and Premium profile is yours for free.",
+    "progress_one": "{{count}} of {{total}} friends",
+    "progress_other": "{{count}} of {{total}} friends",
+    "pending_one": "{{count}} still has to vote",
+    "pending_other": "{{count}} still have to vote",
+    "unlocked": "Free Premium profile unlocked ✨",
+    "code": "Your invite code: {{code}}",
+    "share": "Share invite link",
+    "howItCounts": "Your group invite links carry your code. A friend counts when they're new to Spillit and vote for the first time.",
+    "pickGroup": "Which group's link do you want to share?"
+  },
+  "devServer": {
+    "title": "Server address (test build)",
+    "change": "Server: {{url}} · change",
+    "current": "Test server: {{url}} · change",
+    "saved": "Server address saved",
+    "invalid": "Use an address like http://192.168.1.20:4000",
+    "restart": "Saved — restart the app to reconnect live updates"
+  },
+  "support": {
+    "title": "My tickets",
+    "newTicket": "New ticket",
+    "supportName": "Spillit support",
+    "categories": {
+      "BUG": "Report a problem",
+      "FEEDBACK": "Idea / question",
+      "CONTACT": "Contact",
+      "PACK_PROBLEM": "Problem with a pack",
+      "REPORT_USER": "Report a member",
+      "REPORT_QUESTION": "Report a question",
+      "PAYMENT": "Payment problem",
+      "DELETE_ACCOUNT": "Delete my account"
+    },
+    "categoryHints": {
+      "BUG": "Something isn't working as it should",
+      "FEEDBACK": "Suggest something or ask us anything",
+      "CONTACT": "Anything else you want to tell us",
+      "PACK_PROBLEM": "Wrong, broken or offensive questions in this pack",
+      "REPORT_USER": "Someone in a group is behaving badly",
+      "REPORT_QUESTION": "A question is offensive or inappropriate",
+      "PAYMENT": "A purchase, coins or Premium didn't arrive",
+      "DELETE_ACCOUNT": "Ask us to delete your profile and data"
+    },
+    "status": {
+      "OPEN": "Waiting for support",
+      "PENDING_USER": "Waiting for you",
+      "RESOLVED": "Resolved",
+      "CLOSED": "Closed"
+    },
+    "list": {
+      "emptyTitle": "No tickets yet",
+      "emptyBody": "Something not working, or got an idea? Write to us — a real person reads every message.",
+      "lastFromSupport": "Support: {{text}}",
+      "lastFromYou": "You: {{text}}",
+      "unread_one": "{{count}} new reply",
+      "unread_other": "{{count}} new replies"
+    },
+    "new": {
+      "title": "New ticket",
+      "categoryTitle": "What's it about?",
+      "subject": "Subject",
+      "subjectPlaceholder": "A short summary",
+      "message": "Message",
+      "messagePlaceholder": "Tell us what happened and how we can see it ourselves.",
+      "email": "Email (optional)",
+      "emailPlaceholder": "you@example.com",
+      "emailHint": "We'll reply here in the app. Add an email only if you'd like an answer there too.",
+      "emailInvalid": "That email doesn't look right.",
+      "deviceNote": "We'll attach your app version, phone model and system version so we can help faster.",
+      "packAbout": "Pack: {{name}}",
+      "deleteNote": "We'll confirm the request with you here before anything is deleted.",
+      "send": "Send",
+      "sent": "Sent — we'll reply here."
+    },
+    "thread": {
+      "title": "Ticket",
+      "placeholder": "Write a reply…",
+      "send": "Send",
+      "opened": "Opened {{date}}",
+      "closedError": "This ticket is closed — open a new one if you still need help.",
+      "banner": {
+        "OPEN": "We've got your message. You'll get a notification when support replies.",
+        "PENDING_USER": "Support replied — answer here if you still need help.",
+        "RESOLVED": "Resolved — reply to reopen.",
+        "CLOSED": "This ticket is closed. Open a new one if you need more help."
+      }
+    }
+  },
+  "offline": {
+    "banner": "No connection",
+    "hint": "Showing what was loaded before. Everything updates when you’re back online.",
+    "back": "Back online",
+    "message": "You’re offline. Check your connection and try again.",
+    "waiting": "Waiting for a connection…"
+  },
+  "update": {
+    "title": "Time for an update",
+    "body": "This version of Spillit is too old to keep playing. Update the app to get back to your groups — nothing is lost.",
+    "openPlayStore": "Update on Google Play",
+    "openAppStore": "Update on the App Store",
+    "manual": "Please update Spillit from the store.",
+    "installed": "Installed version {{version}}"
+  },
+  "deleteAccount": {
+    "dangerZone": "Danger zone",
+    "row": "Delete account",
+    "rowHint": "Opens a page that explains what gets deleted",
+    "title": "Delete account",
+    "heading": "Delete your Spillit account?",
+    "intro": "Your account is deleted immediately. This can’t be undone.",
+    "groups": "You leave all your groups. Where you’re the admin, the longest-standing member takes over.",
+    "messages": "Your name and photo are removed. Your chat messages stay, shown as from a deleted user.",
+    "coins": "Your coins and personal premium are lost for good. Packs and group premium you bought stay with the group.",
+    "fresh": "If you open Spillit again, you start over with a brand-new, empty account.",
+    "subscriptionTitle": "Have a subscription?",
+    "subscriptionBody": "Deleting your account doesn’t cancel a subscription in the App Store or Google Play. Cancel it there first so you aren’t charged again.",
+    "manageSubscriptions": "Manage subscriptions",
+    "confirmWord": "DELETE",
+    "confirmLabel": "Type {{word}} to confirm",
+    "submit": "Delete my account",
+    "done": "Your account has been deleted."
+  },
+  "recap": {
+    "formerMember": "Former member",
+    "duration": {
+      "seconds_one": "{{count}} second",
+      "seconds_other": "{{count}} seconds",
+      "minutes_one": "{{count}} minute",
+      "minutes_other": "{{count}} minutes",
+      "hours_one": "{{count}} hour",
+      "hours_other": "{{count}} hours"
+    },
+    "intro": {
+      "eyebrow": "MONTHLY RECAP",
+      "tagline": "30 days of votes, chats and plot twists. Let's see what the crew spilled.",
+      "a11y": "Monthly recap of {{group}}, {{period}}"
+    },
+    "numbers": {
+      "eyebrow": "By the numbers",
+      "title": "What a month",
+      "questions_one": "question answered",
+      "questions_other": "questions answered",
+      "votes_one": "vote",
+      "votes_other": "votes",
+      "messages_one": "chat message",
+      "messages_other": "chat messages",
+      "participation": "participation",
+      "a11y": "{{questions}} questions answered, {{votes}} votes, {{messages}} chat messages, {{pct}}% participation"
+    },
+    "mostPicked": {
+      "eyebrow": "The crew has spoken",
+      "title": "Most picked",
+      "stat_one": "Picked {{count}} time",
+      "stat_other": "Picked {{count}} times"
+    },
+    "mostWins": {
+      "eyebrow": "Crown collector",
+      "title": "#1 most often",
+      "stat_one": "On top {{count}} time",
+      "stat_other": "On top {{count}} times"
+    },
+    "fastest": {
+      "eyebrow": "Quick on the draw",
+      "title": "Fastest voter",
+      "stat": "Usually votes within {{time}}"
+    },
+    "streak": {
+      "eyebrow": "Never misses a day",
+      "title": "Longest streak",
+      "stat_one": "{{count}} day in a row",
+      "stat_other": "{{count}} days in a row"
+    },
+    "chat": {
+      "eyebrow": "Chat MVPs",
+      "title": "Loudest in the chat",
+      "chattiest": "Chattiest",
+      "reactions": "Most reactions",
+      "messages_one": "{{count}} message",
+      "messages_other": "{{count}} messages",
+      "reactionsCount_one": "{{count}} reaction",
+      "reactionsCount_other": "{{count}} reactions"
+    },
+    "top": {
+      "eyebrow": "Crowd favourites",
+      "title": "Top questions",
+      "winner": "Winner: {{name}}"
+    },
+    "outro": {
+      "title": "That's a wrap!",
+      "body": "Keep voting — next month's recap is already brewing."
+    },
+    "progress": "Slide {{current}} of {{total}}",
+    "previous": "Previous slide",
+    "next": "Next slide",
+    "hint": "Tap to skip · hold to pause",
+    "card": {
+      "title": "Your monthly recap is ready",
+      "cta": "Watch the recap"
+    },
+    "section": {
+      "title": "Recaps",
+      "empty": "The first recap arrives 30 days after the group was created.",
+      "error": "Couldn't load the recaps.",
+      "open": "Open the recap for {{period}}",
+      "new": "NEW"
+    }
+  },
+  "predictions": {
+    "title": "Predict the outcome",
+    "hint": "Guess the winner before you vote",
+    "reward": "+{{count}}",
+    "pickTitle": "What wins when voting closes?",
+    "yours": "Your prediction: {{option}}",
+    "clear": "Remove prediction",
+    "note": "Optional. It's sent with your vote and can't be changed afterwards.",
+    "stats": "{{correct}} of {{total}} predicted it",
+    "result": {
+      "title": "Your prediction",
+      "unknownOption": "An answer that's gone",
+      "pending": "We'll know when voting closes",
+      "settling": "Counting the votes…",
+      "hit": "Nailed it!",
+      "miss": "Not this time",
+      "void": "No result — this one doesn't count"
+    }
+  },
+  "awards": {
+    "title": "Weekly awards",
+    "hero": "And the awards go to…",
+    "heroWinner": "You're among the winners!",
+    "you": "You",
+    "share": "Share awards",
+    "shareTitle": "{{group}} — weekly awards",
+    "card": {
+      "title": "This week's awards are in",
+      "cta": "Opens the awards"
+    },
+    "section": {
+      "title": "Weekly awards",
+      "empty": "Awards arrive on Sunday evening — for every week with at least 3 questions that got votes.",
+      "error": "Couldn't load the awards.",
+      "open": "Open the awards for {{period}}",
+      "new": "NEW"
+    },
+    "empty": {
+      "title": "No awards this week",
+      "body": "Nobody stood out enough this time. Next week is a new chance."
+    },
+    "totals": {
+      "questions_one": "question",
+      "questions_other": "questions",
+      "answers_one": "answer",
+      "answers_other": "answers",
+      "participation": "took part"
+    },
+    "names": {
+      "star": "Star of the week",
+      "inSync": "In sync with the crew",
+      "oracle": "Oracle",
+      "alwaysThere": "Always there",
+      "chatterbox": "Chatterbox",
+      "photo": "Photo of the week"
+    },
+    "value": {
+      "star_one": "{{count}} vote received",
+      "star_other": "{{count}} votes received",
+      "inSync_one": "{{count}} match with the group",
+      "inSync_other": "{{count}} matches with the group",
+      "oracle_one": "{{count}} correct prediction",
+      "oracle_other": "{{count}} correct predictions",
+      "alwaysThere_one": "{{count}} answer",
+      "alwaysThere_other": "{{count}} answers",
+      "chatterbox_one": "{{count}} message",
+      "chatterbox_other": "{{count}} messages",
+      "photo_one": "{{count}} vote for the photo",
+      "photo_other": "{{count}} votes for the photo"
+    }
+  },
+  "memberCard": {
+    "title": "Member card",
+    "mine": "My card",
+    "open": "View card",
+    "since": "Member since {{date}}",
+    "share": "Share card",
+    "shareTitle": "{{name}} — member card",
+    "noTitles": "No titles yet — each one goes to the best in the group.",
+    "titles": {
+      "star": {
+        "name": "The star",
+        "desc": "Gets the most votes in the group"
+      },
+      "oracle": {
+        "name": "The oracle",
+        "desc": "Best at predicting the outcome"
+      },
+      "loyal": {
+        "name": "The loyal one",
+        "desc": "Longest answer streak in the group"
+      },
+      "inSync": {
+        "name": "In sync",
+        "desc": "Votes with the majority most often"
+      },
+      "chatterbox": {
+        "name": "The chatterbox",
+        "desc": "Writes the most messages"
+      },
+      "photographer": {
+        "name": "The photographer",
+        "desc": "Most photo challenge wins"
+      },
+      "weeklyChamp": {
+        "name": "Weekly champ",
+        "desc": "Most weekly awards"
+      }
+    },
+    "stats": {
+      "votesReceived": "Votes received",
+      "wins": "Questions won",
+      "answers": "Answers given",
+      "predictions": "Outcomes predicted",
+      "predictionsValue": "{{hits}}/{{total}}",
+      "streak": "Current streak",
+      "bestStreak": "Best streak",
+      "weeklyAwards": "Weekly awards",
+      "photoWins": "Photo wins"
+    },
+    "hits": {
+      "heading": "Greatest hits",
+      "empty": "No wins yet — they show up here once the group picks them the most.",
+      "percent": "{{percent}}%",
+      "open": "Opens the question"
+    }
+  },
+  "tone": {
+    "title": "Group tone",
+    "MILD": {
+      "label": "Mild",
+      "desc": "Kind and harmless — nobody gets called out."
+    },
+    "NORMAL": {
+      "label": "Normal",
+      "desc": "A bit of teasing, like in any good crew."
+    },
+    "SPICY": {
+      "label": "Spicy",
+      "desc": "Roasts and awkward questions come up more often."
+    },
+    "note": "Only applies to the question of the day — not to packs, your own questions or quick games."
+  },
+  "share": {
+    "cta": "Share",
+    "action": "Share results as an image",
+    "resultsTitle": "Share results",
+    "recapTitle": "{{group}} recap",
+    "slideHint": "Shares this slide as an image",
+    "unavailable": "Sharing isn't available on this device",
+    "failed": "Couldn't create the image. Try again.",
+    "moreOptions_one": "+{{count}} more option",
+    "moreOptions_other": "+{{count}} more options",
+    "votes_one": "{{count}} vote",
+    "votes_other": "{{count}} votes"
+  },
+  "avatar": {
+    "title": "Profile photo",
+    "hint": "Your friends see it in every group, next to your votes and messages.",
+    "camera": "Take a photo",
+    "library": "Choose from gallery",
+    "remove": "Remove photo",
+    "removeTitle": "Remove your photo?",
+    "removeBody": "Your initial will be shown instead.",
+    "removed": "Photo removed",
+    "updated": "Looking good! Photo updated",
+    "cameraDeniedTitle": "No camera access",
+    "cameraDeniedBody": "Allow Spillit to use the camera in your phone settings, or pick a photo from the gallery.",
+    "openSettings": "Open settings",
+    "nudgeTitle": "Add a profile photo",
+    "nudgeBody": "So the group knows who is who in the results.",
+    "nudgeAction": "Add photo",
+    "nudgeDismiss": "Not now"
+  },
+  "photo": {
+    "title": "Photo challenge",
+    "timeLeft": "{{hours}}h {{minutes}}min left",
+    "closing": "Closing…",
+    "closingTitle": "Time's up",
+    "closingBody": "The challenge is closing — results will be here in a moment.",
+    "closedOn": "Closed · {{date}}",
+    "progress": "{{sent}} of {{total}} sent",
+    "photoBy": "Photo by {{name}}",
+    "yours": "Yours",
+    "yoursLabel": "Your photo",
+    "yourVote": "Your vote",
+    "winnerTag": "Winner",
+    "rank": "Place {{rank}}",
+    "rankShort": "#{{rank}}",
+    "votes_one": "{{count}} vote",
+    "votes_other": "{{count}} votes",
+    "openHint": "Opens the photo full screen",
+    "backToGroup": "Back to the group",
+    "card": {
+      "kicker": "This week's photo challenge",
+      "add": "Add your photo",
+      "vote": "Vote",
+      "see": "See photos",
+      "results": "See the results",
+      "closedKicker": "Photo challenge · results",
+      "winner": "{{name}} took the win",
+      "noWinner": "No winner this time"
+    },
+    "submit": {
+      "title": "Your photo is missing",
+      "body": "Photos unlock once you add yours. Take one now or pick one from your gallery — you can swap it until the challenge closes.",
+      "beFirst": "Nobody has sent a photo yet. Be the first!"
+    },
+    "source": {
+      "title": "Add your photo",
+      "hint": "One photo per person. You can replace it while the challenge is open.",
+      "camera": "Take a photo",
+      "library": "Choose from gallery"
+    },
+    "preview": {
+      "title": "Send this one?",
+      "imageLabel": "The photo you picked",
+      "confirm": "Send photo",
+      "confirmReplace": "Replace my photo",
+      "replaceNote": "This replaces your current photo. Votes it already got start from zero.",
+      "pickAgain": "Pick another",
+      "uploading": "Sending your photo…",
+      "prepareFailed": "Couldn't prepare this photo. Try another one."
+    },
+    "cameraDenied": {
+      "title": "No camera access",
+      "body": "Allow Spillit to use the camera in your phone settings, or pick a photo from the gallery.",
+      "openSettings": "Open settings"
+    },
+    "locked": {
+      "title_one": "{{count}} photo is waiting for you",
+      "title_other": "{{count}} photos are waiting for you",
+      "label_one": "{{count}} hidden photo. Add yours to see it.",
+      "label_other": "{{count}} hidden photos. Add yours to see them."
+    },
+    "members": {
+      "sent": "Already sent",
+      "waiting": "Still to send"
+    },
+    "vote": {
+      "hint": "Tap a photo and vote for your favourite. One vote — you can change it until the challenge closes.",
+      "done": "You voted. You can move your vote until the challenge closes.",
+      "waiting": "You're the first one in. The other photos show up here as they arrive.",
+      "closing": "Voting is closing — results will be here in a moment."
+    },
+    "viewer": {
+      "counter": "{{current}} / {{total}}",
+      "vote": "Vote for this photo",
+      "changeVote": "Move my vote here",
+      "voted": "Your vote",
+      "votedHint": "Changed your mind? Swipe to another photo and vote there.",
+      "replace": "Replace",
+      "delete": "Delete",
+      "report": "Report this photo"
+    },
+    "delete": {
+      "title": "Delete your photo?",
+      "body": "The votes it got are removed too. You can add a new one while the challenge is open.",
+      "confirm": "Delete photo"
+    },
+    "toast": {
+      "sent": "Photo sent!",
+      "removed": "Photo deleted",
+      "closed": "This challenge just closed"
+    },
+    "results": {
+      "winnerKicker": "Winner",
+      "youWon": "You won!",
+      "coins_one": "+{{count}} coin for the winner",
+      "coins_other": "+{{count}} coins for the winner",
+      "noWinnerTitle": "No winner this time",
+      "noWinnerFewPhotos": "It takes at least two photos to pick a winner. See you next week!",
+      "noWinnerNoVotes": "Nobody voted this time. See you next week!",
+      "all": "All photos · {{count}}",
+      "emptyTitle": "No photos this time",
+      "emptyBody": "Nobody sent a photo for this challenge."
+    },
+    "share": {
+      "title": "Share the winning photo"
+    },
+    "recent": {
+      "title": "Photo challenges",
+      "winner": "Winner: {{name}}",
+      "noWinner": "No winner",
+      "openHint": "Opens the results"
+    }
+  },
+  "quick": {
+    "title": "Quick game",
+    "card": {
+      "lobbyTitle": "{{name}} is starting a quick game",
+      "liveTitle": "Quick game in progress",
+      "players_one": "{{count}} player in the lobby",
+      "players_other": "{{count}} players in the lobby",
+      "progress_one": "Question {{current}}/{{total}} · {{count}} player",
+      "progress_other": "Question {{current}}/{{total}} · {{count}} players",
+      "open": "Open",
+      "join": "Join",
+      "startTitle": "Start a quick game",
+      "startBody": "Together right now? Questions back to back, results as soon as everyone votes.",
+      "memberBody": "When you are all together, the admin can start a round: questions back to back, results as soon as everyone votes."
+    },
+    "setup": {
+      "title": "New quick game",
+      "subtitle": "Pick a pack and how long the round is. Everyone in the group gets a ping to join.",
+      "activeTitle": "A game is already running",
+      "activeBody": "{{name}} is being played right now — one game at a time.",
+      "openActive": "Open the game",
+      "adminOnly": "Only the group admin can start a quick game. You can join as soon as it opens.",
+      "partyPacks": "Party packs",
+      "noPartyPacks": "No party packs yet — new ones are on the way.",
+      "replay": "Play again",
+      "replayBody": "Packs your group has used up. Questions may repeat — that's part of the fun.",
+      "length": "Round length",
+      "summary_one": "{{name}} · {{count}} question",
+      "summary_other": "{{name}} · {{count}} questions",
+      "pickPack": "Pick a pack to play",
+      "start": "Start",
+      "unplayed_one": "{{count}} new of {{total}}",
+      "unplayed_other": "{{count}} new of {{total}}",
+      "allPlayed": "All {{total}} played — questions will repeat",
+      "noQuestions": "No questions for your group in this pack",
+      "unlock": "Unlock",
+      "unlockHint": "Opens the pack to unlock it for the group",
+      "countOption_one": "{{count}} question",
+      "countOption_other": "{{count}} questions",
+      "questionsUnit_one": "question",
+      "questionsUnit_other": "questions"
+    },
+    "recent": {
+      "title": "Recent games",
+      "questions_one": "{{count}} question",
+      "questions_other": "{{count}} questions",
+      "players_one": "{{count}} player",
+      "players_other": "{{count}} players"
+    },
+    "lobby": {
+      "subtitle_one": "Quick game · {{count}} question",
+      "subtitle_other": "Quick game · {{count}} questions",
+      "host": "Started by {{name}}",
+      "players_one": "{{count}} player in",
+      "players_other": "{{count}} players in",
+      "empty": "Nobody here yet.",
+      "join": "Join the game",
+      "start": "Let's go",
+      "needPlayers_one": "Waiting for {{count}} more player to start",
+      "needPlayers_other": "Waiting for {{count}} more players to start",
+      "cancel": "Cancel the game",
+      "waitingAdmin": "Waiting for the admin to start…"
+    },
+    "play": {
+      "progress": "Question {{current}} / {{total}}",
+      "voted": "{{answered}}/{{total}} voted",
+      "notJoined": "Vote and you're in the game.",
+      "reveal": "Reveal the results",
+      "next": "Next question",
+      "finish": "Finish and see the summary",
+      "waitingOthers": "Vote is in! Waiting for the others…",
+      "waitingNext": "Waiting for the admin to move on…",
+      "waitingSummary": "That was the last one! Waiting for the admin to wrap up…",
+      "hasVoted": "voted",
+      "notVoted": "not voted yet"
+    },
+    "summary": {
+      "title": "Round over",
+      "mostPicked": "Most picked",
+      "mostInSync": "In sync with the group",
+      "votes_one": "{{count}} vote",
+      "votes_other": "{{count}} votes",
+      "matches_one": "Picked the winner {{count}} time",
+      "matches_other": "Picked the winner {{count}} times",
+      "questions": "Questions",
+      "answers": "Answers per player",
+      "answered": "{{answered}}/{{total}}",
+      "noVotes": "Nobody voted",
+      "winner": "Winner: {{name}}",
+      "tie": "No clear winner",
+      "share": "Share",
+      "shareSheetTitle": "Share the round",
+      "shareTitle_one": "Quick game · {{count}} question",
+      "shareTitle_other": "Quick game · {{count}} questions",
+      "moreQuestions_one": "+{{count}} more question",
+      "moreQuestions_other": "+{{count}} more questions",
+      "newRound": "New round",
+      "backToGroup": "Back to the group"
+    },
+    "end": {
+      "menu": "End the game",
+      "title": "End the game now?",
+      "body": "The round stops here and everyone sees the summary of the questions played so far.",
+      "confirm": "End game",
+      "cancelTitle": "Cancel the game?",
+      "cancelBody": "Nothing has been played yet, so the lobby just closes.",
+      "cancelConfirm": "Cancel game"
+    },
+    "cancelled": {
+      "title": "This game was cancelled",
+      "body": "It ended before the first question. The admin can start a new one anytime."
+    },
+    "pack": {
+      "unlocked": "{{name}} is yours — play it in a quick game! 🎉",
+      "heroLabel": "Quick game pack · play it as often as you like",
+      "howTitle": "How does this pack work?",
+      "how1": "This pack is played in the quick game — buy it once and play it as often as you like.",
+      "how2": "The admin starts a round of 5, 10 or 15 questions, everyone votes on their own phone and the results show as soon as everyone has voted.",
+      "how3": "Questions you haven't had come first; once you've played them all, they start repeating.",
+      "ownedTitle": "Your group owns this pack",
+      "ownedBody": "Play it in a quick game whenever you're together.",
+      "adminStarts": "The group admin starts quick games.",
+      "confirmFreeBody": "Free for {{group}} — unlock it once and play it in quick games as often as you like."
+    },
+    "hotSeat": {
+      "modeLabel": "Game mode",
+      "modeClassic": "Classic",
+      "modeHotSeat": "Hot seat",
+      "explain": "One of you is in the hot seat. They answer honestly, everyone else guesses what they'll say.",
+      "pickTarget": "Who's in the hot seat?",
+      "random": "Random",
+      "randomHint": "Someone is drawn when the game starts",
+      "me": "Me",
+      "loadingMembers": "Loading members…",
+      "questions_one": "{{count}} hot-seat question",
+      "questions_other": "{{count}} hot-seat questions",
+      "tooFew_one": "Needs at least {{count}} hot-seat question",
+      "tooFew_other": "Needs at least {{count}} hot-seat questions",
+      "noSourcesTitle": "No pack for the hot seat yet",
+      "noSourcesBody": "None of your packs has enough hot-seat questions right now.",
+      "freePackBody": "Unlock the free hot-seat pack and you can play right away.",
+      "freePackCta": "Open {{name}}",
+      "pickTargetFirst": "Pick who's in the hot seat",
+      "summary_one": "{{name}} · {{count}} question · {{target}}",
+      "summary_other": "{{name}} · {{count}} questions · {{target}}",
+      "inSeat": "In the hot seat: {{name}}",
+      "meInSeat": "You're in the hot seat — answer honestly",
+      "guess": "Guess what {{name}} will say",
+      "lobbyMe": "Every question is about you. Answer honestly — the others try to guess what you'll say.",
+      "lobbyOthers": "Every question is about {{name}}. They answer honestly, you guess what they'll say.",
+      "voteHintMe": "Answer honestly",
+      "voteHintGuess": "What will {{name}} say?",
+      "answerBadge": "{{name}}'s answer",
+      "myAnswerBadge": "Your answer",
+      "verdictRight": "You got it!",
+      "verdictRightBody": "You picked the same as {{name}}.",
+      "verdictWrong": "Not this time",
+      "said": "{{name}} said: {{answer}}",
+      "verdictMe": "Your answer: {{answer}}",
+      "verdictMeBody": "Now see who really knows you.",
+      "verdictNoAnswer": "{{name}} didn't answer this one",
+      "verdictNoAnswerBody": "This question doesn't count towards the score.",
+      "knowsBestTitle": "Who knows {{name}} best",
+      "knowsBestMeTitle": "Who knows you best",
+      "knowsBestGenericTitle": "Who knows them best",
+      "knowsBestEmpty": "Nobody could be ranked in this round.",
+      "score": "{{matches}} of {{total}}",
+      "place": "Place {{rank}}",
+      "shareTitle": "How well do you know {{name}}?"
+    },
+    "guests": {
+      "title": "Invite guests",
+      "toggle": "Allow guests",
+      "toggleHint": "Anyone with the link or QR code can join this game.",
+      "note_one": "Guests play in the browser — no app needed. Up to {{count}} guest.",
+      "note_other": "Guests play in the browser — no app needed. Up to {{count}} guests.",
+      "noteNoLimit": "Guests play in the browser — no app needed.",
+      "linkLabel": "Join link",
+      "share": "Share the link",
+      "shareMessage": "Join our Spillit quick game — it runs in your browser, no app needed: {{url}}",
+      "qrLabel": "QR code to join the game",
+      "adultPack": "Guests aren't available for 18+ packs.",
+      "allowed": "Guests can join this game",
+      "allowedBody": "The admin shares a link or QR code — guests play in the browser, no app needed.",
+      "chip": "Guest",
+      "removeLabel": "Remove guest {{name}}",
+      "removeTitle": "Remove {{name}}?",
+      "removeBody": "They leave this game right away.",
+      "removeConfirm": "Remove",
+      "removed": "{{name}} was removed from the game.",
+      "joined": "Guests in the game: {{joined}}/{{max}}",
+      "menuTitle": "Game options"
+    }
+  }
+}

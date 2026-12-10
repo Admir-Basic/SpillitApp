@@ -1,0 +1,6 @@
+# Single-package repo: this file only holds pnpm settings (pnpm >= 11 no longer
+# reads them from .npmrc). It is NOT a multi-package workspace.
+nodeLinker: hoisted
+
+allowBuilds:
+  esbuild: true
