@@ -43,6 +43,7 @@ import { invalidateGroupViews, invalidateQuestionViews } from '@/features/group/
 import { invalidatePackViews } from '@/features/packs/invalidate';
 import { invalidatePhoto } from '@/features/photo/photo';
 import { clearPendingPurchase } from '@/features/purchases/usePurchases';
+import { syncWidget } from '@/features/widget/sync';
 import { useSessionStore } from '@/stores/session';
 
 const myUserId = () => useSessionStore.getState().user?.id;
@@ -81,10 +82,13 @@ function invalidateWholeGroup(qc: QueryClient, groupId: string): void {
 export function attachRealtimeHandlers(socket: AppSocket, qc: QueryClient): () => void {
   socket.on('question:waiting', (e) => {
     invalidateQuestionViews(qc, e.groupId);
+    void syncWidget();
   });
 
   socket.on('question:revealed', (e) => {
     invalidateQuestionViews(qc, e.groupId);
+    // Home-screen widget (PLAN §3.18): a new question of the day (throttled; no-op when the feature is off).
+    void syncWidget();
     void qc.invalidateQueries({ queryKey: getGetQuestionQueryKey(e.groupId, e.questionId) });
   });
 

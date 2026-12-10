@@ -18,7 +18,7 @@ export const createReportBodyDetailsMax = 500;
 
 
 export const CreateReportBody = zod.object({
-  "targetType": zod.enum(['USER', 'MESSAGE', 'QUESTION', 'GROUP', 'PHOTO']),
+  "targetType": zod.enum(['USER', 'MESSAGE', 'QUESTION', 'GROUP', 'PHOTO', 'ANSWER']),
   "targetId": zod.uuid().regex(createReportBodyTargetIdRegExp),
   "groupId": zod.uuid().regex(createReportBodyGroupIdRegExp),
   "reason": zod.enum(['SPAM', 'HARASSMENT', 'HATE', 'SEXUAL', 'VIOLENCE', 'SELF_HARM', 'OTHER']),

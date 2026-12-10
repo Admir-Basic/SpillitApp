@@ -166,7 +166,7 @@ export const GetGroupRecapResponse = zod.object({
   "topQuestions": zod.array(zod.object({
   "questionId": zod.uuid().regex(getGroupRecapResponseTopQuestionsItemQuestionIdRegExp),
   "forDate": zod.string().regex(getGroupRecapResponseTopQuestionsItemForDateRegExp),
-  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM']),
+  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM', 'WRITE']),
   "isAnonymous": zod.boolean(),
   "text": zod.string(),
   "rating": zod.int().min(getGroupRecapResponseTopQuestionsItemRatingMin).max(getGroupRecapResponseTopQuestionsItemRatingMax),
@@ -182,6 +182,220 @@ export const GetGroupRecapResponse = zod.object({
   "avatarUrl": zod.string().nullable()
 }))
 }))
+}))
+})
+
+/**
+ * @summary Year-in-review recaps of the group, newest first
+ */
+export const listGroupYearRecapsPathIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+
+
+export const ListGroupYearRecapsParams = zod.object({
+  "id": zod.uuid().regex(listGroupYearRecapsPathIdRegExp)
+})
+
+export const listGroupYearRecapsResponseItemsItemIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const listGroupYearRecapsResponseItemsItemYearMin = -9007199254740991;
+export const listGroupYearRecapsResponseItemsItemYearMax = 9007199254740991;
+
+export const listGroupYearRecapsResponseItemsItemPeriodStartRegExp = new RegExp('^\\d{4}-\\d{2}-\\d{2}$');
+export const listGroupYearRecapsResponseItemsItemPeriodEndRegExp = new RegExp('^\\d{4}-\\d{2}-\\d{2}$');
+export const listGroupYearRecapsResponseItemsItemCreatedAtRegExp = new RegExp('^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$');
+
+
+export const ListGroupYearRecapsResponse = zod.object({
+  "items": zod.array(zod.object({
+  "id": zod.uuid().regex(listGroupYearRecapsResponseItemsItemIdRegExp),
+  "kind": zod.enum(['YEAR']),
+  "year": zod.int().min(listGroupYearRecapsResponseItemsItemYearMin).max(listGroupYearRecapsResponseItemsItemYearMax),
+  "periodStart": zod.string().regex(listGroupYearRecapsResponseItemsItemPeriodStartRegExp),
+  "periodEnd": zod.string().regex(listGroupYearRecapsResponseItemsItemPeriodEndRegExp),
+  "createdAt": zod.iso.datetime({"offset":true}).regex(listGroupYearRecapsResponseItemsItemCreatedAtRegExp)
+}))
+})
+
+/**
+ * @summary One year recap with members resolved (former members → nickname null)
+ */
+export const getGroupYearRecapPathIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const getGroupYearRecapPathRecapIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+
+
+export const GetGroupYearRecapParams = zod.object({
+  "id": zod.uuid().regex(getGroupYearRecapPathIdRegExp),
+  "recapId": zod.uuid().regex(getGroupYearRecapPathRecapIdRegExp)
+})
+
+export const getGroupYearRecapResponseIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const getGroupYearRecapResponseGroupIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const getGroupYearRecapResponseYearMin = -9007199254740991;
+export const getGroupYearRecapResponseYearMax = 9007199254740991;
+
+export const getGroupYearRecapResponsePeriodStartRegExp = new RegExp('^\\d{4}-\\d{2}-\\d{2}$');
+export const getGroupYearRecapResponsePeriodEndRegExp = new RegExp('^\\d{4}-\\d{2}-\\d{2}$');
+export const getGroupYearRecapResponseCreatedAtRegExp = new RegExp('^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$');
+export const getGroupYearRecapResponseQuestionsMin = -9007199254740991;
+export const getGroupYearRecapResponseQuestionsMax = 9007199254740991;
+
+export const getGroupYearRecapResponseTotalVotesMin = -9007199254740991;
+export const getGroupYearRecapResponseTotalVotesMax = 9007199254740991;
+
+export const getGroupYearRecapResponseMessagesMin = -9007199254740991;
+export const getGroupYearRecapResponseMessagesMax = 9007199254740991;
+
+export const getGroupYearRecapResponseMostPickedOneMemberUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const getGroupYearRecapResponseMostPickedOneCountMin = -9007199254740991;
+export const getGroupYearRecapResponseMostPickedOneCountMax = 9007199254740991;
+
+export const getGroupYearRecapResponseMostActiveOneMemberUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const getGroupYearRecapResponseMostActiveOneCountMin = -9007199254740991;
+export const getGroupYearRecapResponseMostActiveOneCountMax = 9007199254740991;
+
+export const getGroupYearRecapResponseLongestStreakMemberUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const getGroupYearRecapResponseLongestStreakDaysMin = -9007199254740991;
+export const getGroupYearRecapResponseLongestStreakDaysMax = 9007199254740991;
+
+export const getGroupYearRecapResponseBusiestMonthMonthMin = 1;
+export const getGroupYearRecapResponseBusiestMonthMonthMax = 12;
+
+export const getGroupYearRecapResponseBusiestMonthVotesMin = -9007199254740991;
+export const getGroupYearRecapResponseBusiestMonthVotesMax = 9007199254740991;
+
+export const getGroupYearRecapResponseClosestQuestionOneQuestionIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const getGroupYearRecapResponseClosestQuestionOneForDateRegExp = new RegExp('^\\d{4}-\\d{2}-\\d{2}$');
+export const getGroupYearRecapResponseClosestQuestionOneTotalVotesMin = -9007199254740991;
+export const getGroupYearRecapResponseClosestQuestionOneTotalVotesMax = 9007199254740991;
+
+export const getGroupYearRecapResponseClosestQuestionOneTopPctMin = -9007199254740991;
+export const getGroupYearRecapResponseClosestQuestionOneTopPctMax = 9007199254740991;
+
+export const getGroupYearRecapResponseClosestQuestionOneMarginPctMin = -9007199254740991;
+export const getGroupYearRecapResponseClosestQuestionOneMarginPctMax = 9007199254740991;
+
+export const getGroupYearRecapResponseClosestQuestionOneWinnersItemMembersItemUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const getGroupYearRecapResponseMostOneSidedOneQuestionIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const getGroupYearRecapResponseMostOneSidedOneForDateRegExp = new RegExp('^\\d{4}-\\d{2}-\\d{2}$');
+export const getGroupYearRecapResponseMostOneSidedOneTotalVotesMin = -9007199254740991;
+export const getGroupYearRecapResponseMostOneSidedOneTotalVotesMax = 9007199254740991;
+
+export const getGroupYearRecapResponseMostOneSidedOneTopPctMin = -9007199254740991;
+export const getGroupYearRecapResponseMostOneSidedOneTopPctMax = 9007199254740991;
+
+export const getGroupYearRecapResponseMostOneSidedOneMarginPctMin = -9007199254740991;
+export const getGroupYearRecapResponseMostOneSidedOneMarginPctMax = 9007199254740991;
+
+export const getGroupYearRecapResponseMostOneSidedOneWinnersItemMembersItemUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const getGroupYearRecapResponseBestPairMembersItemUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const getGroupYearRecapResponseBestPairMembersMin = 2;
+export const getGroupYearRecapResponseBestPairMembersMax = 2;
+
+export const getGroupYearRecapResponseBestPairMatchesMin = -9007199254740991;
+export const getGroupYearRecapResponseBestPairMatchesMax = 9007199254740991;
+
+export const getGroupYearRecapResponseBestPairSharedMin = -9007199254740991;
+export const getGroupYearRecapResponseBestPairSharedMax = 9007199254740991;
+
+export const getGroupYearRecapResponsePhotoWinnersItemMemberUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const getGroupYearRecapResponsePhotoWinnersItemCountMin = -9007199254740991;
+export const getGroupYearRecapResponsePhotoWinnersItemCountMax = 9007199254740991;
+
+
+
+export const GetGroupYearRecapResponse = zod.object({
+  "id": zod.uuid().regex(getGroupYearRecapResponseIdRegExp),
+  "groupId": zod.uuid().regex(getGroupYearRecapResponseGroupIdRegExp),
+  "groupName": zod.string(),
+  "kind": zod.enum(['YEAR']),
+  "year": zod.int().min(getGroupYearRecapResponseYearMin).max(getGroupYearRecapResponseYearMax),
+  "periodStart": zod.string().regex(getGroupYearRecapResponsePeriodStartRegExp),
+  "periodEnd": zod.string().regex(getGroupYearRecapResponsePeriodEndRegExp),
+  "createdAt": zod.iso.datetime({"offset":true}).regex(getGroupYearRecapResponseCreatedAtRegExp),
+  "questions": zod.int().min(getGroupYearRecapResponseQuestionsMin).max(getGroupYearRecapResponseQuestionsMax),
+  "totalVotes": zod.int().min(getGroupYearRecapResponseTotalVotesMin).max(getGroupYearRecapResponseTotalVotesMax),
+  "messages": zod.int().min(getGroupYearRecapResponseMessagesMin).max(getGroupYearRecapResponseMessagesMax),
+  "mostPicked": zod.union([zod.object({
+  "member": zod.object({
+  "userId": zod.uuid().regex(getGroupYearRecapResponseMostPickedOneMemberUserIdRegExp),
+  "nickname": zod.string().nullable(),
+  "avatarUrl": zod.string().nullable()
+}),
+  "count": zod.int().min(getGroupYearRecapResponseMostPickedOneCountMin).max(getGroupYearRecapResponseMostPickedOneCountMax)
+}),zod.null()]),
+  "mostActive": zod.union([zod.object({
+  "member": zod.object({
+  "userId": zod.uuid().regex(getGroupYearRecapResponseMostActiveOneMemberUserIdRegExp),
+  "nickname": zod.string().nullable(),
+  "avatarUrl": zod.string().nullable()
+}),
+  "count": zod.int().min(getGroupYearRecapResponseMostActiveOneCountMin).max(getGroupYearRecapResponseMostActiveOneCountMax)
+}),zod.null()]),
+  "longestStreak": zod.object({
+  "member": zod.object({
+  "userId": zod.uuid().regex(getGroupYearRecapResponseLongestStreakMemberUserIdRegExp),
+  "nickname": zod.string().nullable(),
+  "avatarUrl": zod.string().nullable()
+}),
+  "days": zod.int().min(getGroupYearRecapResponseLongestStreakDaysMin).max(getGroupYearRecapResponseLongestStreakDaysMax)
+}).nullable(),
+  "busiestMonth": zod.object({
+  "month": zod.int().min(getGroupYearRecapResponseBusiestMonthMonthMin).max(getGroupYearRecapResponseBusiestMonthMonthMax),
+  "votes": zod.int().min(getGroupYearRecapResponseBusiestMonthVotesMin).max(getGroupYearRecapResponseBusiestMonthVotesMax)
+}).nullable(),
+  "closestQuestion": zod.union([zod.object({
+  "questionId": zod.uuid().regex(getGroupYearRecapResponseClosestQuestionOneQuestionIdRegExp),
+  "forDate": zod.string().regex(getGroupYearRecapResponseClosestQuestionOneForDateRegExp),
+  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM', 'WRITE']),
+  "text": zod.string(),
+  "totalVotes": zod.int().min(getGroupYearRecapResponseClosestQuestionOneTotalVotesMin).max(getGroupYearRecapResponseClosestQuestionOneTotalVotesMax),
+  "topPct": zod.int().min(getGroupYearRecapResponseClosestQuestionOneTopPctMin).max(getGroupYearRecapResponseClosestQuestionOneTopPctMax),
+  "marginPct": zod.int().min(getGroupYearRecapResponseClosestQuestionOneMarginPctMin).max(getGroupYearRecapResponseClosestQuestionOneMarginPctMax),
+  "winners": zod.array(zod.object({
+  "kind": zod.enum(['member', 'option', 'team']),
+  "label": zod.string().nullable(),
+  "emoji": zod.string().nullable(),
+  "members": zod.array(zod.object({
+  "userId": zod.uuid().regex(getGroupYearRecapResponseClosestQuestionOneWinnersItemMembersItemUserIdRegExp),
+  "nickname": zod.string().nullable(),
+  "avatarUrl": zod.string().nullable()
+}))
+}))
+}),zod.null()]),
+  "mostOneSided": zod.union([zod.object({
+  "questionId": zod.uuid().regex(getGroupYearRecapResponseMostOneSidedOneQuestionIdRegExp),
+  "forDate": zod.string().regex(getGroupYearRecapResponseMostOneSidedOneForDateRegExp),
+  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM', 'WRITE']),
+  "text": zod.string(),
+  "totalVotes": zod.int().min(getGroupYearRecapResponseMostOneSidedOneTotalVotesMin).max(getGroupYearRecapResponseMostOneSidedOneTotalVotesMax),
+  "topPct": zod.int().min(getGroupYearRecapResponseMostOneSidedOneTopPctMin).max(getGroupYearRecapResponseMostOneSidedOneTopPctMax),
+  "marginPct": zod.int().min(getGroupYearRecapResponseMostOneSidedOneMarginPctMin).max(getGroupYearRecapResponseMostOneSidedOneMarginPctMax),
+  "winners": zod.array(zod.object({
+  "kind": zod.enum(['member', 'option', 'team']),
+  "label": zod.string().nullable(),
+  "emoji": zod.string().nullable(),
+  "members": zod.array(zod.object({
+  "userId": zod.uuid().regex(getGroupYearRecapResponseMostOneSidedOneWinnersItemMembersItemUserIdRegExp),
+  "nickname": zod.string().nullable(),
+  "avatarUrl": zod.string().nullable()
+}))
+}))
+}),zod.null()]),
+  "bestPair": zod.object({
+  "members": zod.array(zod.object({
+  "userId": zod.uuid().regex(getGroupYearRecapResponseBestPairMembersItemUserIdRegExp),
+  "nickname": zod.string().nullable(),
+  "avatarUrl": zod.string().nullable()
+})).min(getGroupYearRecapResponseBestPairMembersMin).max(getGroupYearRecapResponseBestPairMembersMax),
+  "matches": zod.int().min(getGroupYearRecapResponseBestPairMatchesMin).max(getGroupYearRecapResponseBestPairMatchesMax),
+  "shared": zod.int().min(getGroupYearRecapResponseBestPairSharedMin).max(getGroupYearRecapResponseBestPairSharedMax)
+}).nullable(),
+  "photoWinners": zod.array(zod.object({
+  "member": zod.object({
+  "userId": zod.uuid().regex(getGroupYearRecapResponsePhotoWinnersItemMemberUserIdRegExp),
+  "nickname": zod.string().nullable(),
+  "avatarUrl": zod.string().nullable()
+}),
+  "count": zod.int().min(getGroupYearRecapResponsePhotoWinnersItemCountMin).max(getGroupYearRecapResponsePhotoWinnersItemCountMax)
 }))
 })
 

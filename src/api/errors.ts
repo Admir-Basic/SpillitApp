@@ -60,6 +60,10 @@ export const apiErrorCodes = [
   'PHOTO_CLOSED',
   'PHOTO_SUBMIT_FIRST',
   'PHOTO_OWN_VOTE',
+  'AI_LIMIT_REACHED',
+  'AI_GENERATION_FAILED',
+  'AI_GENERATION_REJECTED',
+  'AI_DRAFT_EXPIRED',
 ] as const;
 
 export type ApiErrorCode = (typeof apiErrorCodes)[number];

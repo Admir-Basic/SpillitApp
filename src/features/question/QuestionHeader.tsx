@@ -1,3 +1,4 @@
+import { Sparkles } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -16,6 +17,7 @@ const TYPE_TAGS = {
   DUEL_1V1: 'question.tags.duel',
   TEAM_2V2: 'question.tags.team2v2',
   TEAMS: 'question.tags.teams',
+  WRITE: 'write.tag',
 } as const;
 
 /**
@@ -30,7 +32,7 @@ export function QuestionHeader({ question, now }: Props) {
   const fg = onGradient(gradients.primary);
   const closed = question.status === 'CLOSED';
   const isBonus = question.slotKey.startsWith('BONUS:');
-  const hasTags = !!typeTag || question.isAnonymous || question.multiSelect || !!question.pack || closed || isBonus;
+  const hasTags = !!question.ai || !!typeTag || question.isAnonymous || question.multiSelect || !!question.pack || closed || isBonus;
 
   return (
     <View style={styles.wrap}>
@@ -48,6 +50,8 @@ export function QuestionHeader({ question, now }: Props) {
         {hasTags ? (
           <View style={styles.tags}>
             {isBonus ? <Chip label={t('question.tags.bonus')} hue="sun" tone="solid" /> : null}
+            {/* AI-written question about the crew (PLAN §3.15): no author, just the tag. */}
+            {question.ai ? <Chip label={t('aiQuestions.tag')} icon={Sparkles} hue="pink" tone="solid" /> : null}
             {typeTag ? <Chip label={t(typeTag)} hue="accent" tone="solid" /> : null}
             {question.isAnonymous ? <Chip label={t('question.tags.anonymous')} hue="sky" tone="solid" /> : null}
             {question.multiSelect ? <Chip label={t('question.tags.multi')} hue="sun" tone="solid" /> : null}
@@ -67,7 +71,11 @@ export function QuestionHeader({ question, now }: Props) {
           {question.text}
         </AppText>
       </View>
-      {question.author ? (
+      {question.ai ? (
+        <AppText variant="caption" color="textMuted" center>
+          {t('aiQuestions.writtenBy')}
+        </AppText>
+      ) : question.author ? (
         <AppText variant="caption" color="textMuted" center>
           🤔 {t('question.askedBy', { name: question.author.nickname })}
         </AppText>

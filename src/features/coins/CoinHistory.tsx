@@ -31,6 +31,7 @@ function useReasonLabel(): (reason: CoinReason) => string {
     ADMIN_ADJUSTMENT: t('coins.reasons.ADMIN_ADJUSTMENT'),
     PREDICTION: t('coins.reasons.PREDICTION'),
     PHOTO_WIN: t('coins.reasons.PHOTO_WIN'),
+    AI_QUESTIONS: t('coins.reasons.AI_QUESTIONS'),
   };
   return (reason) => labels[reason] ?? t('coins.reasons.OTHER');
 }

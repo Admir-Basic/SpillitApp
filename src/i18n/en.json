@@ -73,7 +73,11 @@
     "NICKNAME_TAKEN": "Someone in this game already uses that nickname.",
     "PHOTO_CLOSED": "This photo challenge is closed.",
     "PHOTO_SUBMIT_FIRST": "Send your photo first, then vote.",
-    "PHOTO_OWN_VOTE": "You can't vote for your own photo."
+    "PHOTO_OWN_VOTE": "You can't vote for your own photo.",
+    "AI_LIMIT_REACHED": "Your group has used all of this week's AI question batches. Try again next week.",
+    "AI_GENERATION_FAILED": "The AI couldn't write questions this time. Nothing was charged — try again.",
+    "AI_GENERATION_REJECTED": "The AI's questions didn't pass our checks. Nothing was charged — try again.",
+    "AI_DRAFT_EXPIRED": "These questions expired after 30 minutes. Generate a new batch."
   },
   "time": {
     "justNow": "just now",
@@ -627,6 +631,7 @@
       "ADMIN_ADJUSTMENT": "Adjustment by Spillit",
       "PREDICTION": "Outcome predicted",
       "PHOTO_WIN": "Photo challenge won",
+      "AI_QUESTIONS": "Questions about your crew",
       "OTHER": "Coins"
     }
   },
@@ -900,6 +905,94 @@
       "open": "Open the recap for {{period}}",
       "new": "NEW"
     }
+  },
+  "yearRecap": {
+    "intro": {
+      "eyebrow": "YEAR IN REVIEW",
+      "title": "{{group}} in {{year}}",
+      "tagline": "A whole year of votes, chats and plot twists. Here's how it went."
+    },
+    "numbers": {
+      "eyebrow": "The year in numbers",
+      "title": "What a year",
+      "questions_one": "question",
+      "questions_other": "questions",
+      "a11y": "{{questions}} questions, {{votes}} votes, {{messages}} chat messages"
+    },
+    "votes_one": "{{count}} vote",
+    "votes_other": "{{count}} votes",
+    "mostPicked": {
+      "eyebrow": "The crew's go-to",
+      "title": "Most picked of the year"
+    },
+    "mostActive": {
+      "eyebrow": "Never sat one out",
+      "title": "Most active",
+      "stat_one": "{{count}} answer",
+      "stat_other": "{{count}} answers"
+    },
+    "busiestMonth": {
+      "eyebrow": "Peak season",
+      "title": "Busiest month",
+      "stat_one": "{{count}} vote",
+      "stat_other": "{{count}} votes"
+    },
+    "closest": {
+      "eyebrow": "Photo finish",
+      "title": "Closest call",
+      "stat": "Decided by {{margin}}%"
+    },
+    "oneSided": {
+      "eyebrow": "No contest",
+      "title": "Most one-sided",
+      "stat": "{{pct}}% picked the same"
+    },
+    "bestPair": {
+      "eyebrow": "Two minds, one vote",
+      "title": "Duo of the year"
+    },
+    "photo": {
+      "eyebrow": "Photo challenge",
+      "title": "Sharpest eye",
+      "stat_one": "{{count}} win",
+      "stat_other": "{{count}} wins"
+    },
+    "outro": {
+      "title": "See you in {{year}}!",
+      "body": "Thanks for a year of spilling. The next one starts now."
+    },
+    "shareTitle": "{{group}} — {{year}} in review",
+    "card": {
+      "title": "Your {{year}} in review is here",
+      "body": "The crew's whole year in a few slides.",
+      "cta": "Watch it"
+    },
+    "section": {
+      "row": "{{year}} in review",
+      "open": "Open {{year}} in review"
+    }
+  },
+  "rivals": {
+    "heading": "Pairs of the week",
+    "names": {
+      "duo": "Duo of the week",
+      "fan": "Biggest fan",
+      "rivals": "Rivals"
+    },
+    "agreed": "Agreed on {{matches}} of {{shared}} questions",
+    "fanLine_one": "{{a}} picked {{b}} {{count}} time",
+    "fanLine_other": "{{a}} picked {{b}} {{count}} times",
+    "agreesWith": {
+      "heading": "You agree most with",
+      "empty": "Vote on a few more questions to see who you agree with."
+    }
+  },
+  "tv": {
+    "title": "Show on a TV",
+    "hint": "Open this link in a browser on a TV or laptop.",
+    "linkLabel": "TV link",
+    "share": "Share TV link",
+    "shareMessage": "Spillit on the big screen: {{url}}"
   },
   "predictions": {
     "title": "Predict the outcome",
@@ -1380,6 +1473,185 @@
       "removed": "{{name}} was removed from the game.",
       "joined": "Guests in the game: {{joined}}/{{max}}",
       "menuTitle": "Game options"
+    }
+  },
+  "widget": {
+    "title": "Question of the day",
+    "state": {
+      "NEW": "New question",
+      "ANSWERED": "Answered",
+      "NONE": "No question right now"
+    },
+    "waiting": "A new question is waiting",
+    "streak_one": "{{count}}-day streak",
+    "streak_other": "{{count}}-day streak",
+    "openTitle": "Open Spillit",
+    "openBody": "Your question of the day will show up here.",
+    "picker": {
+      "smallName": "Question of the day",
+      "smallDescription": "Today's question from one of your groups, and your streak.",
+      "mediumName": "My groups",
+      "mediumDescription": "Up to three groups with today's question."
+    },
+    "hint": {
+      "title": "Add the widget",
+      "body": "See the question of the day right on your home screen.",
+      "add": "Add to home screen",
+      "requested": "Confirm it on your home screen.",
+      "manual": "Long-press your home screen, tap Widgets and pick Spillit."
+    }
+  },
+  "write": {
+    "tag": "Write it",
+    "anonymous": "Anonymous",
+    "formerMember": "Former member",
+    "reportTitle": "Report answer",
+    "vote": {
+      "label": "Your answer",
+      "placeholder": "Write something only your group would get…",
+      "hint": "Everyone's answers show up once you send yours. You can't edit it afterwards.",
+      "hintAnonymous": "Anonymous: nobody sees who wrote what. Answers show up once you send yours, and you can't edit it afterwards.",
+      "invalid": "Write an answer that fits the character limit.",
+      "send": "Send answer"
+    },
+    "results": {
+      "pickBest": "Tap the heart on the answer you like best",
+      "best": "Best answer",
+      "mine": "You",
+      "removed": "Removed by moderators",
+      "likes_one": "{{count}} vote",
+      "likes_other": "{{count}} votes",
+      "like": "Vote for this answer",
+      "unlike": "Take back your vote",
+      "report": "Report answer",
+      "reportHint": "Long-press to report this answer",
+      "empty": "No answers yet.",
+      "anonymousNote": "Anonymous question: authors stay hidden.",
+      "waitingFor": "Hasn't answered yet: {{names}}"
+    },
+    "share": {
+      "answers_one": "{{count}} answer",
+      "answers_other": "{{count}} answers"
+    }
+  },
+  "aiQuestions": {
+    "title": "Questions about your crew",
+    "tag": "AI",
+    "slotTitle": "AI question about your crew",
+    "writtenBy": "Written by AI for your crew",
+    "card": {
+      "adminPaid_one": "AI writes {{count}} question about your group · {{price}}",
+      "adminPaid_other": "AI writes {{count}} questions about your group · {{price}}",
+      "adminFree_one": "AI writes {{count}} question about your group · free this week",
+      "adminFree_other": "AI writes {{count}} questions about your group · free this week",
+      "memberBody": "Only the group admin can order AI questions about the group."
+    },
+    "adminOnly": {
+      "title": "Only for the admin",
+      "body": "Only the group admin can order AI questions about the group."
+    },
+    "intro": {
+      "title": "Questions made just for your crew",
+      "body_one": "AI writes {{count}} question about your group. You look it over, drop what you don't like and keep the rest.",
+      "body_other": "AI writes {{count}} questions about your group. You look them over, drop what you don't like and keep the rest.",
+      "price": "{{price}} per batch",
+      "priceHint": "You only pay when you confirm the questions you keep.",
+      "priceHintBalance": "You only pay when you confirm the questions you keep. You have {{balance}}.",
+      "priceFree": "Free this week",
+      "priceFreeHint": "Your premium group gets one batch free every week.",
+      "left_one": "{{count}} batch left this week",
+      "left_other": "{{count}} batches left this week",
+      "leftNone": "No batches left this week",
+      "leftHint": "Every batch the AI writes counts, even if you don't keep it.",
+      "leftNoneHint": "Your group has used this week's batches. Come back next week.",
+      "where": "Today, in your group",
+      "whereHint": "Kept questions show up today as questions waiting for your crew.",
+      "noCharge": "Nothing is charged until you confirm.",
+      "cta_one": "Write {{count}} question",
+      "cta_other": "Write {{count}} questions"
+    },
+    "privacy": {
+      "title": "What the AI sees",
+      "sentTitle": "Sent to the AI",
+      "sent": {
+        "groupName": "The group name",
+        "nicknames": "Members' nicknames in this group",
+        "tone": "The group's tone and language",
+        "ownQuestions": "Questions your group wrote itself"
+      },
+      "notSentTitle": "Never sent",
+      "notSent": {
+        "votes": "Votes and who voted for whom",
+        "chat": "Chat messages",
+        "photos": "Photos",
+        "emails": "Email addresses"
+      },
+      "note": "The AI provider is named in our privacy policy. Spillit only keeps whether a batch worked and how many questions it had."
+    },
+    "generating": {
+      "title": "Writing your questions…",
+      "body": "This can take up to a minute. Keep this screen open.",
+      "noCharge": "Nothing is charged yet."
+    },
+    "review": {
+      "title": "Pick what to keep",
+      "body": "Turn off any question you don't want. The rest go to your group today.",
+      "kept": "Keep",
+      "dropped": "Drop",
+      "keepLabel": "Keep question {{n}}",
+      "keeping": "Keeping {{kept}} of {{total}}",
+      "cost": "{{price}} · you have {{balance}}",
+      "costOnly": "{{price}}",
+      "free": "Free this week",
+      "perBatch": "same price however many you keep",
+      "submit_one": "Add {{count}} question",
+      "submit_other": "Add {{count}} questions",
+      "keepOne": "Keep at least one question"
+    },
+    "regenerate": {
+      "cta": "Write new ones",
+      "title": "Write a new batch?",
+      "body_one": "This uses another of this week's batches ({{count}} left) and replaces these questions.",
+      "body_other": "This uses another of this week's batches ({{count}} left) and replaces these questions.",
+      "hint_one": "Writing new ones uses another batch · {{count}} left this week",
+      "hint_other": "Writing new ones uses another batch · {{count}} left this week",
+      "none": "No batches left this week to write new ones."
+    },
+    "confirm": {
+      "title_one": "Add {{count}} question?",
+      "title_other": "Add {{count}} questions?",
+      "body": "They show up in {{group}} today. This costs {{price}} (you have {{balance}}).",
+      "freeBody": "They show up in {{group}} today. This batch is free.",
+      "cta": "Add"
+    },
+    "noCoins": {
+      "title": "Not enough coins",
+      "body": "A batch costs {{price}}. Get more coins and try again.",
+      "getCoins": "Get coins"
+    },
+    "expired": {
+      "title": "Those questions expired",
+      "body": "Drafts are kept for 30 minutes. Write a new batch when you're ready."
+    },
+    "done": {
+      "title_one": "{{count}} question added",
+      "title_other": "{{count}} questions added",
+      "body": "They're waiting in {{group}} today.",
+      "paid": "Paid {{price}}",
+      "free": "This batch was free.",
+      "back": "Back to the group"
+    },
+    "types": {
+      "PICK_ONE": "Who of us",
+      "YES_NO": "Yes / no",
+      "OPTIONS": "Options",
+      "WOULD_YOU_RATHER": "Would you rather",
+      "WRITE": "Written answer"
+    },
+    "answers": {
+      "PICK_ONE": "Answer: a member of the group",
+      "YES_NO": "Answer: yes or no",
+      "WRITE": "Answer: everyone writes their own"
     }
   }
 }

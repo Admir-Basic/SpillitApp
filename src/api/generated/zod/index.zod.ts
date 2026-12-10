@@ -1,3 +1,4 @@
+export * from './ai-questions/ai-questions.zod';
 export * from './auth/auth.zod';
 export * from './awards/awards.zod';
 export * from './chat/chat.zod';

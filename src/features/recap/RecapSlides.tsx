@@ -24,7 +24,7 @@ export type RecapSlide = {
 };
 
 /** Staggered entrance; nothing moves with reduced motion. */
-function Enter({ index, children, zoom = false }: { index: number; children: ReactNode; zoom?: boolean }) {
+export function Enter({ index, children, zoom = false }: { index: number; children: ReactNode; zoom?: boolean }) {
   const reduced = useReducedMotion();
   const entering = reduced
     ? undefined
@@ -35,7 +35,7 @@ function Enter({ index, children, zoom = false }: { index: number; children: Rea
 }
 
 /** Eyebrow + big title shared by the person slides. */
-function Heading({ fg, eyebrow, title }: { fg: string; eyebrow: string; title?: string }) {
+export function Heading({ fg, eyebrow, title }: { fg: string; eyebrow: string; title?: string }) {
   return (
     <Enter index={0}>
       <AppText variant="label" style={[styles.eyebrow, { color: fg }]}>
@@ -51,7 +51,7 @@ function Heading({ fg, eyebrow, title }: { fg: string; eyebrow: string; title?: 
 }
 
 /** One person in the spotlight: big avatar with a hue ring, name, and a stat pill. */
-function Spotlight({ fg, hue, member, stat, t }: { fg: string; hue: Hue; member: RecapMember; stat: string; t: TFunction }) {
+export function Spotlight({ fg, hue, member, stat, t }: { fg: string; hue: Hue; member: RecapMember; stat: string; t: TFunction }) {
   const { hue: getHue, radii, shadows } = useTheme();
   const h = getHue(hue);
   const name = memberName(member, t);
@@ -78,7 +78,7 @@ function Spotlight({ fg, hue, member, stat, t }: { fg: string; hue: Hue; member:
   );
 }
 
-function StatTile({ value, label, hue, index }: { value: string; label: string; hue: Hue; index: number }) {
+export function StatTile({ value, label, hue, index }: { value: string; label: string; hue: Hue; index: number }) {
   const { hue: getHue, radii } = useTheme();
   const h = getHue(hue);
   return (
@@ -97,7 +97,7 @@ function StatTile({ value, label, hue, index }: { value: string; label: string; 
   );
 }
 
-function PersonRow({ member, stat, hue, index, t }: { member: RecapMember; stat: string; hue: Hue; index: number; t: TFunction }) {
+export function PersonRow({ member, stat, hue, index, t }: { member: RecapMember; stat: string; hue: Hue; index: number; t: TFunction }) {
   const { colors, radii, hue: getHue } = useTheme();
   const h = getHue(hue);
   const name = memberName(member, t);
@@ -361,7 +361,7 @@ export function buildRecapSlides(recap: GroupRecap, opts: { fg: string; period: 
   return slides;
 }
 
-const styles = StyleSheet.create({
+export const recapSlideStyles = StyleSheet.create({
   center: {
     flex: 1,
     justifyContent: 'center',
@@ -456,3 +456,5 @@ const styles = StyleSheet.create({
     gap: 4,
   },
 });
+
+const styles = recapSlideStyles;

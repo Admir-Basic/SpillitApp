@@ -29,6 +29,7 @@ import { useNotificationRouting } from '@/features/push/useNotificationRouting';
 import { useRealtime } from '@/features/realtime/hooks';
 import { AgeGate } from '@/features/session/AgeGate';
 import { bootstrapSession } from '@/features/session/auth';
+import { WidgetSync } from '@/features/widget/useWidgetSync';
 import { useSessionStore } from '@/stores/session';
 import { fontAssets, useTheme } from '@/theme';
 
@@ -115,6 +116,7 @@ export default function RootLayout() {
                 <Stack.Screen name="group/[id]/history" options={{ title: t('history.title') }} />
                 <Stack.Screen name="group/[id]/question/[qid]" options={{ title: '' }} />
                 <Stack.Screen name="group/[id]/recap/[recapId]" options={{ headerShown: false, animation: 'fade_from_bottom' }} />
+                <Stack.Screen name="group/[id]/year-recap/[recapId]" options={{ headerShown: false, animation: 'fade_from_bottom' }} />
                 <Stack.Screen name="group/[id]/awards/[awardId]" options={{ title: t('awards.title') }} />
                 <Stack.Screen name="group/[id]/member/[userId]" options={{ title: t('memberCard.title') }} />
                 <Stack.Screen name="group/[id]/pack/[slug]" options={{ title: t('packs.title') }} />
@@ -133,6 +135,8 @@ export default function RootLayout() {
               {/* Blocking "Update required" (GET /v1/config → minAppVersion); never blocks without a loaded config. */}
               <ForceUpdateGate />
               <OfflineBanner />
+              {/* Home-screen widgets (PLAN.md §3.18): keeps the shared widget store in sync; renders nothing. */}
+              <WidgetSync />
             </>
           )}
           {/* Hides the native splash on its first frame (same picture), then animates into the app. */}

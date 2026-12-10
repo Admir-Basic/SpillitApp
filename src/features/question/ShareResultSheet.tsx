@@ -9,6 +9,8 @@ import { PillButton } from '@/components/PillButton';
 import { Sheet } from '@/components/Sheet';
 import { ShareWordmark } from '@/features/share/ShareWordmark';
 import { type ShareTarget, useShareImage } from '@/features/share/shareImage';
+import { pickShareAnswer } from '@/features/write/write';
+import { WriteShareBody } from '@/features/write/WriteShareBody';
 import { linearGradient, onGradient, useTheme } from '@/theme';
 
 import { ResultBar } from './ResultBar';
@@ -21,11 +23,16 @@ const TYPE_TAGS = {
   DUEL_1V1: 'question.tags.duel',
   TEAM_2V2: 'question.tags.team2v2',
   TEAMS: 'question.tags.teams',
+  WRITE: 'write.tag',
 } as const;
 
 /** Whether the results card may be shared: results visible to me and not withheld (anonymous below the minimum). */
 export function canShareResults(q: Question): boolean {
-  return !!q.results && !q.results.hidden && q.results.totalVotes > 0 && (q.myAnswer !== null || q.status === 'CLOSED');
+  const visible =
+    !!q.results && !q.results.hidden && q.results.totalVotes > 0 && (q.myAnswer !== null || q.status === 'CLOSED');
+  // WRITE (PLAN §3.14): the card shows one answer — the best one once closed, otherwise mine; nothing to share without it.
+  if (q.type === 'WRITE') return visible && pickShareAnswer(q) !== null;
+  return visible;
 }
 
 type CardProps = {
@@ -74,7 +81,9 @@ function ResultShareCard({ question, groupName }: CardProps) {
         </AppText>
       </View>
 
-      {question.type === 'TEAMS' ? (
+      {question.type === 'WRITE' ? (
+        <WriteShareBody question={question} />
+      ) : question.type === 'TEAMS' ? (
         <TeamsResults question={question} />
       ) : (
         <View style={styles.bars}>
@@ -98,7 +107,11 @@ function ResultShareCard({ question, groupName }: CardProps) {
 
       <View style={styles.footer}>
         <ShareWordmark color={colors.highlight} />
-        <AppText variant="caption">{t('share.votes', { count: results.totalVotes })}</AppText>
+        <AppText variant="caption">
+          {question.type === 'WRITE'
+            ? t('write.share.answers', { count: results.totalVotes })
+            : t('share.votes', { count: results.totalVotes })}
+        </AppText>
       </View>
     </View>
   );

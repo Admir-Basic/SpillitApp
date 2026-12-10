@@ -1,4 +1,4 @@
-import { MessageCircle, MessageSquarePlus, Star, Sun } from 'lucide-react-native';
+import { MessageCircle, MessageSquarePlus, Sparkles, Star, Sun } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -24,6 +24,8 @@ type Props = {
 const DAILY_ICON = Sun;
 const CUSTOM_ICON = MessageSquarePlus;
 const BONUS_ICON = Star;
+/** AI-written custom questions (PLAN §3.15) — same Sparkles icon as the "Questions about your crew" entry. */
+const AI_ICON = Sparkles;
 /** Pack slots show the pack's own emoji (content from the backend). */
 const PACK_FALLBACK_EMOJI = '🎁';
 
@@ -148,11 +150,14 @@ export function SlotButton({ slot, memberCount, now, onPress }: Props) {
         ? t('group.bonusQuestion')
         : t('group.questionOfTheDay')
       : slot.kind === 'CUSTOM'
-        ? author
+        ? slot.question?.ai
+          ? t('aiQuestions.slotTitle')
+          : author
           ? t('group.customQuestionFrom', { name: author })
           : t('group.customQuestion')
         : (slot.pack?.name ?? '');
-  const icon = isBonus ? BONUS_ICON : slot.kind === 'DAILY' ? DAILY_ICON : slot.kind === 'CUSTOM' ? CUSTOM_ICON : null;
+  const customIcon = slot.question?.ai ? AI_ICON : CUSTOM_ICON;
+  const icon = isBonus ? BONUS_ICON : slot.kind === 'DAILY' ? DAILY_ICON : slot.kind === 'CUSTOM' ? customIcon : null;
   // Pack colors are content data from the backend; they only tint the pack's emoji tile.
   const packColor = slot.kind === 'PACK' ? slot.pack?.color?.[0] : undefined;
   const ready = slot.state === 'READY';

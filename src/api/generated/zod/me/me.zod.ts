@@ -142,3 +142,28 @@ export const RegisterDeviceResponse = zod.object({
   "ok": zod.literal(true)
 })
 
+/**
+ * @summary Home-screen widget: my groups with the state of the question of the day (no options, results or other members)
+ */
+export const getMyWidgetResponseGroupsItemIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const getMyWidgetResponseGroupsItemQuestionIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const getMyWidgetResponseGroupsItemStreakMin = -9007199254740991;
+export const getMyWidgetResponseGroupsItemStreakMax = 9007199254740991;
+
+export const getMyWidgetResponseGroupsItemClosesAtRegExp = new RegExp('^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$');
+export const getMyWidgetResponseGeneratedAtRegExp = new RegExp('^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$');
+
+
+export const GetMyWidgetResponse = zod.object({
+  "groups": zod.array(zod.object({
+  "id": zod.uuid().regex(getMyWidgetResponseGroupsItemIdRegExp),
+  "name": zod.string(),
+  "state": zod.enum(['NEW', 'ANSWERED', 'NONE']),
+  "questionId": zod.uuid().regex(getMyWidgetResponseGroupsItemQuestionIdRegExp).nullable(),
+  "questionText": zod.string().nullable(),
+  "streak": zod.int().min(getMyWidgetResponseGroupsItemStreakMin).max(getMyWidgetResponseGroupsItemStreakMax),
+  "closesAt": zod.iso.datetime({"offset":true}).regex(getMyWidgetResponseGroupsItemClosesAtRegExp).nullable()
+})),
+  "generatedAt": zod.iso.datetime({"offset":true}).regex(getMyWidgetResponseGeneratedAtRegExp)
+})
+

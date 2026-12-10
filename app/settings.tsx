@@ -22,6 +22,7 @@ import { showToast } from '@/components/Toast';
 import { env } from '@/config/env';
 import { ApiServerSheet } from '@/features/session/ApiServerSheet';
 import { UnreadBadge } from '@/features/support/UnreadBadge';
+import { AddWidgetCard } from '@/features/widget/AddWidgetCard';
 import { useAlertError } from '@/hooks/useAlertError';
 import { useRefreshOnFocus } from '@/hooks/useRefreshOnFocus';
 import { invalidateAllGroups } from '@/features/settings/avatar';
@@ -223,6 +224,9 @@ export default function SettingsScreen() {
             />
           </View>
         </Card>
+
+        {/* Home-screen widget hint + "pin" request (PLAN.md §3.18) — renders nothing unless features.widgets is on. */}
+        <AddWidgetCard />
 
         {/* Danger zone (PLAN.md §14.1): account deletion — consequences + typed confirmation on its own screen. */}
         <Card borderTone="danger">

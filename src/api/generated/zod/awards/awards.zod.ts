@@ -36,6 +36,17 @@ export const listWeeklyAwardsResponseItemsItemAwardsItemMemberUserIdRegExp = new
 export const listWeeklyAwardsResponseItemsItemAwardsItemValueMin = -9007199254740991;
 export const listWeeklyAwardsResponseItemsItemAwardsItemValueMax = 9007199254740991;
 
+export const listWeeklyAwardsResponseItemsItemPairsItemAUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const listWeeklyAwardsResponseItemsItemPairsItemBUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const listWeeklyAwardsResponseItemsItemPairsItemSharedMin = -9007199254740991;
+export const listWeeklyAwardsResponseItemsItemPairsItemSharedMax = 9007199254740991;
+
+export const listWeeklyAwardsResponseItemsItemPairsItemMatchesMin = -9007199254740991;
+export const listWeeklyAwardsResponseItemsItemPairsItemMatchesMax = 9007199254740991;
+
+export const listWeeklyAwardsResponseItemsItemPairsItemPercentMin = -9007199254740991;
+export const listWeeklyAwardsResponseItemsItemPairsItemPercentMax = 9007199254740991;
+
 
 
 export const ListWeeklyAwardsResponse = zod.object({
@@ -58,7 +69,23 @@ export const ListWeeklyAwardsResponse = zod.object({
   "avatarUrl": zod.string().nullable()
 }),
   "value": zod.int().min(listWeeklyAwardsResponseItemsItemAwardsItemValueMin).max(listWeeklyAwardsResponseItemsItemAwardsItemValueMax)
-}))
+})),
+  "pairs": zod.array(zod.object({
+  "key": zod.enum(['duo', 'fan', 'rivals']),
+  "a": zod.object({
+  "userId": zod.uuid().regex(listWeeklyAwardsResponseItemsItemPairsItemAUserIdRegExp),
+  "nickname": zod.string().nullable(),
+  "avatarUrl": zod.string().nullable()
+}),
+  "b": zod.object({
+  "userId": zod.uuid().regex(listWeeklyAwardsResponseItemsItemPairsItemBUserIdRegExp),
+  "nickname": zod.string().nullable(),
+  "avatarUrl": zod.string().nullable()
+}),
+  "shared": zod.int().min(listWeeklyAwardsResponseItemsItemPairsItemSharedMin).max(listWeeklyAwardsResponseItemsItemPairsItemSharedMax),
+  "matches": zod.int().min(listWeeklyAwardsResponseItemsItemPairsItemMatchesMin).max(listWeeklyAwardsResponseItemsItemPairsItemMatchesMax),
+  "percent": zod.int().min(listWeeklyAwardsResponseItemsItemPairsItemPercentMin).max(listWeeklyAwardsResponseItemsItemPairsItemPercentMax)
+})).optional()
 }))
 })
 
@@ -92,6 +119,17 @@ export const getWeeklyAwardResponseAwardsItemMemberUserIdRegExp = new RegExp('^(
 export const getWeeklyAwardResponseAwardsItemValueMin = -9007199254740991;
 export const getWeeklyAwardResponseAwardsItemValueMax = 9007199254740991;
 
+export const getWeeklyAwardResponsePairsItemAUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const getWeeklyAwardResponsePairsItemBUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const getWeeklyAwardResponsePairsItemSharedMin = -9007199254740991;
+export const getWeeklyAwardResponsePairsItemSharedMax = 9007199254740991;
+
+export const getWeeklyAwardResponsePairsItemMatchesMin = -9007199254740991;
+export const getWeeklyAwardResponsePairsItemMatchesMax = 9007199254740991;
+
+export const getWeeklyAwardResponsePairsItemPercentMin = -9007199254740991;
+export const getWeeklyAwardResponsePairsItemPercentMax = 9007199254740991;
+
 
 
 export const GetWeeklyAwardResponse = zod.object({
@@ -113,7 +151,23 @@ export const GetWeeklyAwardResponse = zod.object({
   "avatarUrl": zod.string().nullable()
 }),
   "value": zod.int().min(getWeeklyAwardResponseAwardsItemValueMin).max(getWeeklyAwardResponseAwardsItemValueMax)
-}))
+})),
+  "pairs": zod.array(zod.object({
+  "key": zod.enum(['duo', 'fan', 'rivals']),
+  "a": zod.object({
+  "userId": zod.uuid().regex(getWeeklyAwardResponsePairsItemAUserIdRegExp),
+  "nickname": zod.string().nullable(),
+  "avatarUrl": zod.string().nullable()
+}),
+  "b": zod.object({
+  "userId": zod.uuid().regex(getWeeklyAwardResponsePairsItemBUserIdRegExp),
+  "nickname": zod.string().nullable(),
+  "avatarUrl": zod.string().nullable()
+}),
+  "shared": zod.int().min(getWeeklyAwardResponsePairsItemSharedMin).max(getWeeklyAwardResponsePairsItemSharedMax),
+  "matches": zod.int().min(getWeeklyAwardResponsePairsItemMatchesMin).max(getWeeklyAwardResponsePairsItemMatchesMax),
+  "percent": zod.int().min(getWeeklyAwardResponsePairsItemPercentMin).max(getWeeklyAwardResponsePairsItemPercentMax)
+})).optional()
 })
 
 /**
@@ -165,6 +219,16 @@ export const getMemberCardResponseTopWinsItemPercentMax = 9007199254740991;
 export const getMemberCardResponseTopWinsItemVotesMin = -9007199254740991;
 export const getMemberCardResponseTopWinsItemVotesMax = 9007199254740991;
 
+export const getMemberCardResponseAgreesWithItemMemberUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const getMemberCardResponseAgreesWithItemSharedMin = -9007199254740991;
+export const getMemberCardResponseAgreesWithItemSharedMax = 9007199254740991;
+
+export const getMemberCardResponseAgreesWithItemMatchesMin = -9007199254740991;
+export const getMemberCardResponseAgreesWithItemMatchesMax = 9007199254740991;
+
+export const getMemberCardResponseAgreesWithItemPercentMin = -9007199254740991;
+export const getMemberCardResponseAgreesWithItemPercentMax = 9007199254740991;
+
 
 
 export const GetMemberCardResponse = zod.object({
@@ -193,6 +257,16 @@ export const GetMemberCardResponse = zod.object({
   "percent": zod.int().min(getMemberCardResponseTopWinsItemPercentMin).max(getMemberCardResponseTopWinsItemPercentMax),
   "votes": zod.int().min(getMemberCardResponseTopWinsItemVotesMin).max(getMemberCardResponseTopWinsItemVotesMax)
 })),
-  "titles": zod.array(zod.enum(['star', 'oracle', 'loyal', 'inSync', 'chatterbox', 'photographer', 'weeklyChamp']))
+  "titles": zod.array(zod.enum(['star', 'oracle', 'loyal', 'inSync', 'chatterbox', 'photographer', 'weeklyChamp'])),
+  "agreesWith": zod.array(zod.object({
+  "member": zod.object({
+  "userId": zod.uuid().regex(getMemberCardResponseAgreesWithItemMemberUserIdRegExp),
+  "nickname": zod.string(),
+  "avatarUrl": zod.string().nullable()
+}),
+  "shared": zod.int().min(getMemberCardResponseAgreesWithItemSharedMin).max(getMemberCardResponseAgreesWithItemSharedMax),
+  "matches": zod.int().min(getMemberCardResponseAgreesWithItemMatchesMin).max(getMemberCardResponseAgreesWithItemMatchesMax),
+  "percent": zod.int().min(getMemberCardResponseAgreesWithItemPercentMin).max(getMemberCardResponseAgreesWithItemPercentMax)
+})).nullish()
 })
 

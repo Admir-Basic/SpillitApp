@@ -15,6 +15,7 @@ import { alpha, linearGradient, onGradient, useTheme } from '@/theme';
 
 import { AwardRow } from './AwardRow';
 import { knownAwards } from './awards';
+import { knownPairs, PairRow } from './PairRow';
 
 type Props = {
   visible: boolean;
@@ -59,6 +60,9 @@ export function AwardsShareSheet({ visible, onClose, awards, groupName }: Props)
           </View>
           {knownAwards(awards.awards).map((a) => (
             <AwardRow key={a.key} award={a} namesOnly />
+          ))}
+          {knownPairs(awards.pairs).map((p) => (
+            <PairRow key={p.key} pair={p} namesOnly />
           ))}
           <View style={styles.footer}>
             <ShareWordmark color={colors.highlight} />

@@ -50,6 +50,9 @@ export const getConfigResponsePricesPackUnlockDefaultMax = 9007199254740991;
 export const getConfigResponsePricesStreakSaveMin = -9007199254740991;
 export const getConfigResponsePricesStreakSaveMax = 9007199254740991;
 
+export const getConfigResponsePricesAiQuestionsMin = -9007199254740991;
+export const getConfigResponsePricesAiQuestionsMax = 9007199254740991;
+
 export const getConfigResponseLimitsMinActiveMembersMin = -9007199254740991;
 export const getConfigResponseLimitsMinActiveMembersMax = 9007199254740991;
 
@@ -98,6 +101,15 @@ export const getConfigResponseLimitsQuickCoinAnswersPerDayMax = 9007199254740991
 export const getConfigResponseLimitsQuickMaxGuestsMin = -9007199254740991;
 export const getConfigResponseLimitsQuickMaxGuestsMax = 9007199254740991;
 
+export const getConfigResponseLimitsWriteAnswerMaxLengthMin = -9007199254740991;
+export const getConfigResponseLimitsWriteAnswerMaxLengthMax = 9007199254740991;
+
+export const getConfigResponseLimitsAiQuestionsPerBatchMin = -9007199254740991;
+export const getConfigResponseLimitsAiQuestionsPerBatchMax = 9007199254740991;
+
+export const getConfigResponseLimitsAiGenerationsPerWeekMin = -9007199254740991;
+export const getConfigResponseLimitsAiGenerationsPerWeekMax = 9007199254740991;
+
 export const getConfigResponseLimitsWeeklyAwardsHourMin = -9007199254740991;
 export const getConfigResponseLimitsWeeklyAwardsHourMax = 9007199254740991;
 
@@ -145,7 +157,8 @@ export const GetConfigResponse = zod.object({
   "prices": zod.object({
   "customQuestion": zod.int().min(getConfigResponsePricesCustomQuestionMin).max(getConfigResponsePricesCustomQuestionMax),
   "packUnlockDefault": zod.int().min(getConfigResponsePricesPackUnlockDefaultMin).max(getConfigResponsePricesPackUnlockDefaultMax),
-  "streakSave": zod.int().min(getConfigResponsePricesStreakSaveMin).max(getConfigResponsePricesStreakSaveMax)
+  "streakSave": zod.int().min(getConfigResponsePricesStreakSaveMin).max(getConfigResponsePricesStreakSaveMax),
+  "aiQuestions": zod.int().min(getConfigResponsePricesAiQuestionsMin).max(getConfigResponsePricesAiQuestionsMax)
 }),
   "limits": zod.object({
   "minActiveMembers": zod.int().min(getConfigResponseLimitsMinActiveMembersMin).max(getConfigResponseLimitsMinActiveMembersMax),
@@ -164,6 +177,9 @@ export const GetConfigResponse = zod.object({
   "customQuestionsPerDay": zod.int().min(getConfigResponseLimitsCustomQuestionsPerDayMin).max(getConfigResponseLimitsCustomQuestionsPerDayMax),
   "quickCoinAnswersPerDay": zod.int().min(getConfigResponseLimitsQuickCoinAnswersPerDayMin).max(getConfigResponseLimitsQuickCoinAnswersPerDayMax),
   "quickMaxGuests": zod.int().min(getConfigResponseLimitsQuickMaxGuestsMin).max(getConfigResponseLimitsQuickMaxGuestsMax),
+  "writeAnswerMaxLength": zod.int().min(getConfigResponseLimitsWriteAnswerMaxLengthMin).max(getConfigResponseLimitsWriteAnswerMaxLengthMax),
+  "aiQuestionsPerBatch": zod.int().min(getConfigResponseLimitsAiQuestionsPerBatchMin).max(getConfigResponseLimitsAiQuestionsPerBatchMax),
+  "aiGenerationsPerWeek": zod.int().min(getConfigResponseLimitsAiGenerationsPerWeekMin).max(getConfigResponseLimitsAiGenerationsPerWeekMax),
   "weeklyAwardsHour": zod.int().min(getConfigResponseLimitsWeeklyAwardsHourMin).max(getConfigResponseLimitsWeeklyAwardsHourMax),
   "photoChallengeWeekday": zod.int().min(getConfigResponseLimitsPhotoChallengeWeekdayMin).max(getConfigResponseLimitsPhotoChallengeWeekdayMax),
   "photoRetentionDays": zod.int().min(getConfigResponseLimitsPhotoRetentionDaysMin).max(getConfigResponseLimitsPhotoRetentionDaysMax)

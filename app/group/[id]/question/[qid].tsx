@@ -2,9 +2,9 @@ import { useQueryClient } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
 import { Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { EllipsisVertical, Share2 } from 'lucide-react-native';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, RefreshControl, ScrollView, type ScrollViewInstance, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FlipInEasyY } from 'react-native-reanimated';
 
 import { getErrorCode } from '@/api/errors';
@@ -32,6 +32,8 @@ import { StreakChip } from '@/features/question/StreakChip';
 import { VoteView } from '@/features/question/VoteView';
 import { useGroupLive, useLivePollInterval } from '@/features/realtime/hooks';
 import { ReportSheet, type ReportTarget } from '@/features/report/ReportSheet';
+import { syncWidget } from '@/features/widget/sync';
+import { useAndroidKeyboardInset } from '@/hooks/useAndroidKeyboardInset';
 import { useNow } from '@/lib/time';
 import { useTheme } from '@/theme';
 
@@ -50,6 +52,8 @@ export default function QuestionScreen() {
   const group = useGetGroup(id);
   const [reportTarget, setReportTarget] = useState<ReportTarget | null>(null);
   const [shareOpen, setShareOpen] = useState(false);
+  const scrollRef = useRef<ScrollViewInstance>(null);
+  const keyboardInset = useAndroidKeyboardInset(scrollRef);
 
   useGroupLive(id);
   useFocusEffect(
@@ -86,6 +90,8 @@ export default function QuestionScreen() {
         if (q.coinsEarned) showToast(t('question.coinsEarned', { count: q.coinsEarned }));
         // Voting on the question of the day can move my streak (group detail → me.streak).
         if (q.kind === 'DAILY') void queryClient.invalidateQueries({ queryKey: getGetGroupQueryKey(id) });
+        // Home-screen widget (PLAN §3.18): "New question" → "Answered" + the new streak (no-op when the feature is off).
+        if (q.kind === 'DAILY') void syncWidget({ force: true });
       },
       onError: (err) => {
         void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
@@ -194,37 +200,46 @@ export default function QuestionScreen() {
   return (
     <Screen edges={['bottom']}>
       {headerOptions}
-      <ScrollView
-        contentContainerStyle={styles.content}
-        refreshControl={
-          <RefreshControl
-            refreshing={question.isRefetching}
-            onRefresh={refresh}
-            tintColor={colors.highlight}
-            colors={[colors.primary]}
-          />
-        }
-      >
-        <Animated.View entering={FlipInEasyY.duration(380)}>
-          <QuestionHeader question={q} now={now} />
-        </Animated.View>
-        <Animated.View entering={FadeIn.duration(250)}>
-          <VoteView
-            question={q}
-            submitting={answer.isPending}
-            error={answer.error}
-            onSubmit={(choice, prediction) =>
-              answer.mutate({ id, qid, data: prediction ? { choice, prediction } : { choice } })
-            }
-          />
-        </Animated.View>
-      </ScrollView>
+      {/* Keyboard-safe for WRITE questions (PLAN §3.14): the answer field + send button stay above the keyboard. */}
+      <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <ScrollView
+          ref={scrollRef}
+          contentContainerStyle={[styles.content, keyboardInset > 0 && { paddingBottom: keyboardInset + 20 }]}
+          keyboardShouldPersistTaps="handled"
+          refreshControl={
+            <RefreshControl
+              refreshing={question.isRefetching}
+              onRefresh={refresh}
+              tintColor={colors.highlight}
+              colors={[colors.primary]}
+            />
+          }
+        >
+          <Animated.View entering={FlipInEasyY.duration(380)}>
+            <QuestionHeader question={q} now={now} />
+          </Animated.View>
+          <Animated.View entering={FadeIn.duration(250)}>
+            <VoteView
+              question={q}
+              submitting={answer.isPending}
+              error={answer.error}
+              onSubmit={(choice, prediction) =>
+                answer.mutate({ id, qid, data: prediction ? { choice, prediction } : { choice } })
+              }
+              onSubmitText={(text) => answer.mutate({ id, qid, data: { text } })}
+            />
+          </Animated.View>
+        </ScrollView>
+      </KeyboardAvoidingView>
       {reportSheet}
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
+  flex: {
+    flex: 1,
+  },
   content: {
     padding: 20,
     paddingBottom: 48,

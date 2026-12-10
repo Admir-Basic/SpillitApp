@@ -18,6 +18,7 @@ import { PillButton } from '@/components/PillButton';
 import { Sheet } from '@/components/Sheet';
 import { showToast } from '@/components/Toast';
 import { PredictionResultCard } from '@/features/predictions/PredictionResultCard';
+import { WriteResults } from '@/features/write/WriteResults';
 import { useWinnerCelebration } from '@/hooks/useWinnerCelebration';
 import { useTheme } from '@/theme';
 
@@ -80,6 +81,8 @@ export function ResultsView({ question, answerBadge }: Props) {
   const renderResults = () => {
     if (!results) return null;
     if (question.type === 'TEAMS') return <TeamsResults question={question} />;
+    // Written answers (PLAN §3.14) — handles the "not enough answers yet" state itself.
+    if (question.type === 'WRITE') return <WriteResults question={question} />;
     if (results.hidden) {
       return (
         <Card tone="sunSoft" borderTone="sun" style={styles.hidden}>

@@ -56,7 +56,7 @@ export const ListMyCoinTransactionsResponse = zod.object({
   "items": zod.array(zod.object({
   "id": zod.uuid().regex(listMyCoinTransactionsResponseItemsItemIdRegExp),
   "amount": zod.int().min(listMyCoinTransactionsResponseItemsItemAmountMin).max(listMyCoinTransactionsResponseItemsItemAmountMax),
-  "reason": zod.enum(['FIRST_ANSWER_OF_DAY', 'ANSWER', 'REWARDED_AD', 'REFERRAL', 'STREAK_BONUS', 'PROMO_CODE', 'IAP_PURCHASE', 'IAP_REFUND', 'CUSTOM_QUESTION', 'PACK_UNLOCK', 'STREAK_SAVE', 'ADMIN_ADJUSTMENT', 'PREDICTION', 'PHOTO_WIN']),
+  "reason": zod.enum(['FIRST_ANSWER_OF_DAY', 'ANSWER', 'REWARDED_AD', 'REFERRAL', 'STREAK_BONUS', 'PROMO_CODE', 'IAP_PURCHASE', 'IAP_REFUND', 'CUSTOM_QUESTION', 'PACK_UNLOCK', 'STREAK_SAVE', 'ADMIN_ADJUSTMENT', 'PREDICTION', 'PHOTO_WIN', 'AI_QUESTIONS']),
   "balanceAfter": zod.int().min(listMyCoinTransactionsResponseItemsItemBalanceAfterMin).max(listMyCoinTransactionsResponseItemsItemBalanceAfterMax),
   "createdAt": zod.iso.datetime({"offset":true}).regex(listMyCoinTransactionsResponseItemsItemCreatedAtRegExp)
 })),

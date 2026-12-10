@@ -73,7 +73,11 @@
     "NICKNAME_TAKEN": "Neko u ovoj igri već koristi taj nadimak.",
     "PHOTO_CLOSED": "Ovaj foto izazov je zatvoren.",
     "PHOTO_SUBMIT_FIRST": "Prvo pošalji svoju fotku, pa glasaj.",
-    "PHOTO_OWN_VOTE": "Ne možeš glasati za svoju fotku."
+    "PHOTO_OWN_VOTE": "Ne možeš glasati za svoju fotku.",
+    "AI_LIMIT_REACHED": "Tvoja grupa je iskoristila sve AI serije za ovu sedmicu. Pokušaj ponovo sljedeće sedmice.",
+    "AI_GENERATION_FAILED": "AI ovaj put nije uspio napisati pitanja. Ništa nije naplaćeno — pokušaj ponovo.",
+    "AI_GENERATION_REJECTED": "AI pitanja nisu prošla našu provjeru. Ništa nije naplaćeno — pokušaj ponovo.",
+    "AI_DRAFT_EXPIRED": "Ova pitanja su istekla nakon 30 minuta. Napravi novu seriju."
   },
   "time": {
     "justNow": "upravo",
@@ -661,6 +665,7 @@
       "ADMIN_ADJUSTMENT": "Korekcija od Spillita",
       "PREDICTION": "Pogođen ishod",
       "PHOTO_WIN": "Pobjeda u foto izazovu",
+      "AI_QUESTIONS": "Pitanja o vašoj ekipi",
       "OTHER": "Coini"
     }
   },
@@ -953,6 +958,100 @@
       "open": "Otvori recap za {{period}}",
       "new": "NOVO"
     }
+  },
+  "yearRecap": {
+    "intro": {
+      "eyebrow": "GODINA U PREGLEDU",
+      "title": "{{group}} u {{year}}. godini",
+      "tagline": "Cijela godina glasanja, chata i obrta. Evo kako je bilo."
+    },
+    "numbers": {
+      "eyebrow": "Godina u brojkama",
+      "title": "Kakva godina",
+      "questions_one": "pitanje",
+      "questions_few": "pitanja",
+      "questions_other": "pitanja",
+      "a11y": "Pitanja: {{questions}}, glasova: {{votes}}, poruka u chatu: {{messages}}"
+    },
+    "votes_one": "{{count}} glas",
+    "votes_few": "{{count}} glasa",
+    "votes_other": "{{count}} glasova",
+    "mostPicked": {
+      "eyebrow": "Prvi izbor ekipe",
+      "title": "Najčešće biran/a ove godine"
+    },
+    "mostActive": {
+      "eyebrow": "Nije propustio/la ništa",
+      "title": "Najaktivniji član",
+      "stat_one": "{{count}} odgovor",
+      "stat_few": "{{count}} odgovora",
+      "stat_other": "{{count}} odgovora"
+    },
+    "busiestMonth": {
+      "eyebrow": "Vrhunac sezone",
+      "title": "Najživlji mjesec",
+      "stat_one": "{{count}} glas",
+      "stat_few": "{{count}} glasa",
+      "stat_other": "{{count}} glasova"
+    },
+    "closest": {
+      "eyebrow": "Fotofiniš",
+      "title": "Najtješnji ishod",
+      "stat": "Odlučila je razlika od {{margin}}%"
+    },
+    "oneSided": {
+      "eyebrow": "Bez konkurencije",
+      "title": "Najuvjerljiviji ishod",
+      "stat": "{{pct}}% izabralo isto"
+    },
+    "bestPair": {
+      "eyebrow": "Dvije glave, jedan glas",
+      "title": "Par godine"
+    },
+    "photo": {
+      "eyebrow": "Foto izazov",
+      "title": "Najbolje oko",
+      "stat_one": "{{count}} pobjeda",
+      "stat_few": "{{count}} pobjede",
+      "stat_other": "{{count}} pobjeda"
+    },
+    "outro": {
+      "title": "Vidimo se u {{year}}. godini!",
+      "body": "Hvala na godini punoj priča. Sljedeća počinje sad."
+    },
+    "shareTitle": "{{group}} — {{year}}. godina u pregledu",
+    "card": {
+      "title": "Vaša {{year}}. godina u pregledu je stigla",
+      "body": "Cijela godina ekipe u par slajdova.",
+      "cta": "Pogledaj"
+    },
+    "section": {
+      "row": "{{year}}. godina u pregledu",
+      "open": "Otvori {{year}}. godinu u pregledu"
+    }
+  },
+  "rivals": {
+    "heading": "Parovi sedmice",
+    "names": {
+      "duo": "Par sedmice",
+      "fan": "Najveći fan",
+      "rivals": "Rivali"
+    },
+    "agreed": "Isti izbor u {{matches}} od {{shared}} pitanja",
+    "fanLine_one": "{{a}} je izabrao/la {{b}} {{count}} put",
+    "fanLine_few": "{{a}} je izabrao/la {{b}} {{count}} puta",
+    "fanLine_other": "{{a}} je izabrao/la {{b}} {{count}} puta",
+    "agreesWith": {
+      "heading": "Najviše se slažeš s",
+      "empty": "Glasaj na još par pitanja pa ćeš vidjeti s kim se slažeš."
+    }
+  },
+  "tv": {
+    "title": "Prikaži na TV-u",
+    "hint": "Otvori ovaj link u pregledniku na TV-u ili laptopu.",
+    "linkLabel": "Link za TV",
+    "share": "Podijeli link za TV",
+    "shareMessage": "Spillit na velikom ekranu: {{url}}"
   },
   "predictions": {
     "title": "Pogodi ishod",
@@ -1466,6 +1565,198 @@
       "removed": "{{name}} više nije u igri.",
       "joined": "Gosti u igri: {{joined}}/{{max}}",
       "menuTitle": "Opcije igre"
+    }
+  },
+  "widget": {
+    "title": "Pitanje dana",
+    "state": {
+      "NEW": "Novo pitanje",
+      "ANSWERED": "Odgovoreno",
+      "NONE": "Trenutno nema pitanja"
+    },
+    "waiting": "Čeka te novo pitanje",
+    "streak_one": "Niz od {{count}} dan",
+    "streak_few": "Niz od {{count}} dana",
+    "streak_other": "Niz od {{count}} dana",
+    "openTitle": "Otvori Spillit",
+    "openBody": "Ovdje će se pojaviti tvoje pitanje dana.",
+    "picker": {
+      "smallName": "Pitanje dana",
+      "smallDescription": "Današnje pitanje iz jedne od tvojih grupa i tvoj niz.",
+      "mediumName": "Moje grupe",
+      "mediumDescription": "Do tri grupe s današnjim pitanjem."
+    },
+    "hint": {
+      "title": "Dodaj widget",
+      "body": "Pitanje dana ti je odmah na početnom ekranu.",
+      "add": "Dodaj na početni ekran",
+      "requested": "Potvrdi na početnom ekranu.",
+      "manual": "Drži prst na početnom ekranu, izaberi Widgeti i nađi Spillit."
+    }
+  },
+  "write": {
+    "tag": "Napiši odgovor",
+    "anonymous": "Anonimno",
+    "formerMember": "Bivši član",
+    "reportTitle": "Prijavi odgovor",
+    "vote": {
+      "label": "Tvoj odgovor",
+      "placeholder": "Napiši nešto što će samo tvoja ekipa skontati…",
+      "hint": "Odgovore ostalih vidiš kad pošalješ svoj. Poslije ga ne možeš mijenjati.",
+      "hintAnonymous": "Anonimno: niko ne vidi ko je šta napisao. Odgovore ostalih vidiš kad pošalješ svoj, a poslije ga ne možeš mijenjati.",
+      "invalid": "Napiši odgovor koji stane u ograničenje znakova.",
+      "send": "Pošalji odgovor"
+    },
+    "results": {
+      "pickBest": "Dodirni srce na odgovoru koji ti se najviše sviđa",
+      "best": "Najbolji odgovor",
+      "mine": "Ti",
+      "removed": "Uklonili moderatori",
+      "likes_one": "{{count}} glas",
+      "likes_few": "{{count}} glasa",
+      "likes_other": "{{count}} glasova",
+      "like": "Glasaj za ovaj odgovor",
+      "unlike": "Povuci svoj glas",
+      "report": "Prijavi odgovor",
+      "reportHint": "Drži prst da prijaviš ovaj odgovor",
+      "empty": "Još nema odgovora.",
+      "anonymousNote": "Anonimno pitanje: autori ostaju skriveni.",
+      "waitingFor": "Još nisu odgovorili: {{names}}"
+    },
+    "share": {
+      "answers_one": "{{count}} odgovor",
+      "answers_few": "{{count}} odgovora",
+      "answers_other": "{{count}} odgovora"
+    }
+  },
+  "aiQuestions": {
+    "title": "Pitanja o vašoj ekipi",
+    "tag": "AI",
+    "slotTitle": "AI pitanje o vašoj ekipi",
+    "writtenBy": "AI je napisao za vašu ekipu",
+    "card": {
+      "adminPaid_one": "AI piše {{count}} pitanje o vašoj grupi · {{price}}",
+      "adminPaid_few": "AI piše {{count}} pitanja o vašoj grupi · {{price}}",
+      "adminPaid_other": "AI piše {{count}} pitanja o vašoj grupi · {{price}}",
+      "adminFree_one": "AI piše {{count}} pitanje o vašoj grupi · besplatno ove sedmice",
+      "adminFree_few": "AI piše {{count}} pitanja o vašoj grupi · besplatno ove sedmice",
+      "adminFree_other": "AI piše {{count}} pitanja o vašoj grupi · besplatno ove sedmice",
+      "memberBody": "Samo admin grupe može naručiti AI pitanja o grupi."
+    },
+    "adminOnly": {
+      "title": "Samo za admina",
+      "body": "Samo admin grupe može naručiti AI pitanja o grupi."
+    },
+    "intro": {
+      "title": "Pitanja napravljena baš za vašu ekipu",
+      "body_one": "AI napiše {{count}} pitanje o vašoj grupi. Pregledaš ga, izbaciš šta ti se ne sviđa i zadržiš ostalo.",
+      "body_few": "AI napiše {{count}} pitanja o vašoj grupi. Pregledaš ih, izbaciš šta ti se ne sviđa i zadržiš ostalo.",
+      "body_other": "AI napiše {{count}} pitanja o vašoj grupi. Pregledaš ih, izbaciš šta ti se ne sviđa i zadržiš ostalo.",
+      "price": "{{price}} po seriji",
+      "priceHint": "Plaćaš tek kad potvrdiš pitanja koja zadržiš.",
+      "priceHintBalance": "Plaćaš tek kad potvrdiš pitanja koja zadržiš. Imaš {{balance}}.",
+      "priceFree": "Besplatno ove sedmice",
+      "priceFreeHint": "Tvoja premium grupa dobija jednu seriju besplatno svake sedmice.",
+      "left_one": "Još {{count}} serija ove sedmice",
+      "left_few": "Još {{count}} serije ove sedmice",
+      "left_other": "Još {{count}} serija ove sedmice",
+      "leftNone": "Nema više serija ove sedmice",
+      "leftHint": "Svaka serija koju AI napiše se broji, čak i ako je ne zadržiš.",
+      "leftNoneHint": "Tvoja grupa je iskoristila serije za ovu sedmicu. Vrati se sljedeće sedmice.",
+      "where": "Danas, u tvojoj grupi",
+      "whereHint": "Zadržana pitanja se danas pojave kao pitanja koja čekaju tvoju ekipu.",
+      "noCharge": "Ništa se ne naplaćuje dok ne potvrdiš.",
+      "cta_one": "Napiši {{count}} pitanje",
+      "cta_few": "Napiši {{count}} pitanja",
+      "cta_other": "Napiši {{count}} pitanja"
+    },
+    "privacy": {
+      "title": "Šta AI vidi",
+      "sentTitle": "Šalje se AI-ju",
+      "sent": {
+        "groupName": "Naziv grupe",
+        "nicknames": "Nadimci članova u ovoj grupi",
+        "tone": "Ton i jezik grupe",
+        "ownQuestions": "Pitanja koja je vaša grupa sama napisala"
+      },
+      "notSentTitle": "Nikad se ne šalje",
+      "notSent": {
+        "votes": "Glasovi i ko je za koga glasao",
+        "chat": "Poruke iz chata",
+        "photos": "Slike",
+        "emails": "E-mail adrese"
+      },
+      "note": "AI provajder je naveden u našoj politici privatnosti. Spillit čuva samo da li je serija uspjela i koliko je imala pitanja."
+    },
+    "generating": {
+      "title": "Pišemo tvoja pitanja…",
+      "body": "Ovo može potrajati do minute. Ostavi ovaj ekran otvoren.",
+      "noCharge": "Još ništa nije naplaćeno."
+    },
+    "review": {
+      "title": "Izaberi šta zadržavaš",
+      "body": "Isključi pitanje koje ne želiš. Ostala danas idu u tvoju grupu.",
+      "kept": "Zadrži",
+      "dropped": "Izbaci",
+      "keepLabel": "Zadrži pitanje {{n}}",
+      "keeping": "Zadržavaš {{kept}} od {{total}}",
+      "cost": "{{price}} · imaš {{balance}}",
+      "costOnly": "{{price}}",
+      "free": "Besplatno ove sedmice",
+      "perBatch": "ista cijena koliko god zadržiš",
+      "submit_one": "Dodaj {{count}} pitanje",
+      "submit_few": "Dodaj {{count}} pitanja",
+      "submit_other": "Dodaj {{count}} pitanja",
+      "keepOne": "Zadrži bar jedno pitanje"
+    },
+    "regenerate": {
+      "cta": "Napiši nova",
+      "title": "Napisati novu seriju?",
+      "body_one": "Ovo troši još jednu seriju ove sedmice (ostala je {{count}}) i mijenja ova pitanja.",
+      "body_few": "Ovo troši još jednu seriju ove sedmice (ostale su {{count}}) i mijenja ova pitanja.",
+      "body_other": "Ovo troši još jednu seriju ove sedmice (ostalo ih je {{count}}) i mijenja ova pitanja.",
+      "hint_one": "Nova pitanja troše još jednu seriju · ostala je {{count}} ove sedmice",
+      "hint_few": "Nova pitanja troše još jednu seriju · ostale su {{count}} ove sedmice",
+      "hint_other": "Nova pitanja troše još jednu seriju · ostalo ih je {{count}} ove sedmice",
+      "none": "Ove sedmice nema više serija za nova pitanja."
+    },
+    "confirm": {
+      "title_one": "Dodati {{count}} pitanje?",
+      "title_few": "Dodati {{count}} pitanja?",
+      "title_other": "Dodati {{count}} pitanja?",
+      "body": "Danas se pojave u grupi {{group}}. Košta {{price}} (imaš {{balance}}).",
+      "freeBody": "Danas se pojave u grupi {{group}}. Ova serija je besplatna.",
+      "cta": "Dodaj"
+    },
+    "noCoins": {
+      "title": "Nemaš dovoljno coina",
+      "body": "Serija košta {{price}}. Nabavi još coina i pokušaj ponovo.",
+      "getCoins": "Nabavi coine"
+    },
+    "expired": {
+      "title": "Ta pitanja su istekla",
+      "body": "Nacrt se čuva 30 minuta. Napiši novu seriju kad budeš spreman/na."
+    },
+    "done": {
+      "title_one": "Dodano {{count}} pitanje",
+      "title_few": "Dodana {{count}} pitanja",
+      "title_other": "Dodano {{count}} pitanja",
+      "body": "Danas čekaju u grupi {{group}}.",
+      "paid": "Plaćeno {{price}}",
+      "free": "Ova serija je bila besplatna.",
+      "back": "Nazad u grupu"
+    },
+    "types": {
+      "PICK_ONE": "Ko od nas",
+      "YES_NO": "Da / ne",
+      "OPTIONS": "Ponuđeni odgovori",
+      "WOULD_YOU_RATHER": "Da li bi radije",
+      "WRITE": "Pisani odgovor"
+    },
+    "answers": {
+      "PICK_ONE": "Odgovor: član grupe",
+      "YES_NO": "Odgovor: da ili ne",
+      "WRITE": "Odgovor: svako napiše svoj"
     }
   }
 }

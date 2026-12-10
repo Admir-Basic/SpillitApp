@@ -18,6 +18,7 @@ import { EmptyView, ErrorView, LoadingView } from '@/components/StateView';
 import { AwardRow } from '@/features/awards/AwardRow';
 import { knownAwards } from '@/features/awards/awards';
 import { AwardsShareSheet } from '@/features/awards/AwardsShareSheet';
+import { knownPairs, PairRow } from '@/features/awards/PairRow';
 import { formatPeriod } from '@/features/recap/format';
 import { useSessionStore } from '@/stores/session';
 import { alpha, linearGradient, onGradient, useTheme } from '@/theme';
@@ -45,8 +46,9 @@ export default function AwardsScreen() {
 
   const data = query.data;
   const awards = data ? knownAwards(data.awards) : [];
+  const pairs = data ? knownPairs(data.pairs) : [];
   const iWon = !!myId && awards.some((a) => a.member.userId === myId);
-  const canShare = awards.length > 0;
+  const canShare = awards.length > 0 || pairs.length > 0;
 
   useEffect(() => {
     if (!iWon || celebrated.has(awardId)) return;
@@ -142,7 +144,9 @@ export default function AwardsScreen() {
         </View>
 
         {awards.length === 0 ? (
-          <EmptyView compact icon={Trophy} hue="sun" title={t('awards.empty.title')} body={t('awards.empty.body')} />
+          pairs.length === 0 ? (
+            <EmptyView compact icon={Trophy} hue="sun" title={t('awards.empty.title')} body={t('awards.empty.body')} />
+          ) : null
         ) : (
           <View style={styles.list}>
             {awards.map((a, i) => (
@@ -152,6 +156,18 @@ export default function AwardsScreen() {
             ))}
           </View>
         )}
+
+        {/* Rivals and pairs (PLAN §3.19) after the awards; missing on older backends. */}
+        {pairs.length > 0 ? (
+          <View style={styles.list}>
+            <AppText variant="heading">{t('rivals.heading')}</AppText>
+            {pairs.map((p, i) => (
+              <Animated.View key={p.key} entering={awardEntering(awards.length + i)}>
+                <PairRow pair={p} />
+              </Animated.View>
+            ))}
+          </View>
+        ) : null}
 
         {canShare ? <PillButton label={t('awards.share')} onPress={() => setShareOpen(true)} /> : null}
       </ScrollView>

@@ -9,6 +9,7 @@ import type { GroupDetail, TodaySlot } from '@/api/generated/model';
 import { AppText } from '@/components/AppText';
 import { PillButton } from '@/components/PillButton';
 import { EmptyView, ErrorView, LoadingView } from '@/components/StateView';
+import { AiQuestionsCard } from '@/features/aiQuestions/AiQuestionsCard';
 import { AwardsCard } from '@/features/awards/AwardsCard';
 import { refreshPhotoOverview } from '@/features/photo/photo';
 import { PhotoChallengeCard } from '@/features/photo/PhotoChallengeCard';
@@ -16,6 +17,7 @@ import { QuickGameCard } from '@/features/quick/QuickGameCard';
 import { useQuickEnabled } from '@/features/quick/quick';
 import { useLivePollInterval } from '@/features/realtime/hooks';
 import { RecapCard } from '@/features/recap/RecapCard';
+import { YearRecapCard } from '@/features/recap/YearRecapCard';
 import { useNow } from '@/lib/time';
 import { useTheme } from '@/theme';
 
@@ -77,6 +79,7 @@ export function VotingTab({ group, bottomInset, onOpenPacks }: Props) {
       }
     >
       {quickLive ? quickCard : null}
+      <YearRecapCard groupId={group.id} now={now} />
       <RecapCard group={group} now={now} />
       <AwardsCard group={group} now={now} />
       {!data.isActive ? (
@@ -108,6 +111,8 @@ export function VotingTab({ group, bottomInset, onOpenPacks }: Props) {
 
           <PhotoChallengeCard group={group} placement="bottom" />
           {quickLive ? null : quickCard}
+          {/* "Questions about your crew" (PLAN §3.15), next to "Ask the group"; renders nothing while unavailable. */}
+          <AiQuestionsCard group={group} />
 
           <View style={styles.footer}>
             {onOpenPacks ? <PillButton variant="soft" label={t('group.unlockPack')} onPress={onOpenPacks} /> : null}

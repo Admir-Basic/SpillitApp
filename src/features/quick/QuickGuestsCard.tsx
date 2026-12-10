@@ -16,6 +16,7 @@ import { useAppConfig } from '@/hooks/useAppConfig';
 import { useTheme } from '@/theme';
 
 import { isQuickActive, useQuickGuestsEnabled } from './quick';
+import { QuickTvLink } from './QuickTvLink';
 import type { QuickGuestControls } from './useQuickGuests';
 
 type Props = {
@@ -137,6 +138,8 @@ export function QuickGuestsCard({ game, guests, bare = false }: Props) {
       <AppText variant="caption" center={!!joinUrl}>
         {max !== undefined ? t('quick.guests.note', { count: max }) : t('quick.guests.noteNoLimit')}
       </AppText>
+      {/* Big screen (PLAN §3.17): only when the backend hands out a screen link (guests on + tvScreen flag). */}
+      {on && game.screenUrl ? <QuickTvLink url={game.screenUrl} /> : null}
     </>
   );
 

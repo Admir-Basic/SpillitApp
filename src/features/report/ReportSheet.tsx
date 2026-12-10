@@ -55,7 +55,9 @@ export function ReportSheet({ groupId, target, onClose }: Props) {
         ? t('report.titleMessage')
         : target?.type === 'PHOTO'
           ? t('report.titlePhoto')
-          : t('report.titleQuestion');
+          : target?.type === 'ANSWER'
+            ? t('write.reportTitle')
+            : t('report.titleQuestion');
 
   const submit = () => {
     if (!target || !reason) return;

@@ -3,6 +3,8 @@ import type { ConfigContext, ExpoConfig } from 'expo/config';
 const BRAND_BG = '#120D24'; // palette.dark.bg — PLAN.md §12.2
 const BRAND_PRIMARY = '#7B5CFF'; // palette.dark.primary — notification accent (Android)
 const INVITE_HOST = 'spillit.app';
+/** iOS App Group shared with the widget extension — same value in src/features/widget/store.ts and targets/widget/. */
+const WIDGET_APP_GROUP = 'group.app.spillit.mobile';
 /** EAS project @wipiii/spillit (push tokens, cloud builds). Not a secret; EAS_PROJECT_ID overrides it. */
 const EAS_PROJECT_ID = process.env.EAS_PROJECT_ID || '0dfe0ce6-5ef9-406b-b64a-313e2bcd59b6';
 /** development | preview | production (set per profile in eas.json). Non-production builds may call a plain-http LAN API. */
@@ -40,6 +42,10 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     bundleIdentifier: 'app.spillit.mobile',
     // Universal links: https://spillit.app/j/<code> (needs apple-app-site-association on spillit-web).
     associatedDomains: [`applinks:${INVITE_HOST}`],
+    // Signs the app and the widget extension (targets/widget). Not a secret; needed for iOS builds only.
+    ...(process.env.APPLE_TEAM_ID ? { appleTeamId: process.env.APPLE_TEAM_ID } : {}),
+    // Shared container the app writes the widget JSON into (src/features/widget/store.ts → WIDGET_APP_GROUP).
+    entitlements: { 'com.apple.security.application-groups': [WIDGET_APP_GROUP] },
   },
   android: {
     package: 'app.spillit.mobile',
@@ -74,6 +80,10 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
             '-keep class * extends androidx.room.RoomDatabase { <init>(); }',
             '-keep class androidx.work.impl.WorkDatabase_Impl { *; }',
             '-keep class androidx.work.** { *; }',
+            // Home-screen widgets (react-native-android-widget ships no consumer rules): the library resolves widgets by
+            // the provider's class name and WorkManager stores its worker's class name → keep both un-renamed.
+            '-keep class com.reactnativeandroidwidget.** { *; }',
+            '-keep class app.spillit.mobile.widget.** { *; }',
           ].join('\n'),
         },
       },
@@ -117,6 +127,11 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
           'Spillit uses this to show you more relevant videos when you choose to watch one for free coins.',
       },
     ],
+    // Home-screen widgets (PLAN.md §3.18). Android: react-native-android-widget (providers, fonts, localized picker
+    // texts) — code in src/features/widget/, headless task registered in index.ts.
+    './plugins/withSpillitWidgets',
+    // iOS: WidgetKit extension from targets/widget/ (SwiftUI), linked on `expo prebuild -p ios`; no effect on Android.
+    '@bacons/apple-targets',
   ],
   extra: {
     ...config.extra,

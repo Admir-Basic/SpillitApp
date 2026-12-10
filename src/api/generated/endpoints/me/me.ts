@@ -26,6 +26,7 @@ import type {
 
 import type {
   Me,
+  MyWidget,
   OkResponse,
   RegisterDeviceRequest,
   UpdateMeRequest,
@@ -517,3 +518,103 @@ export const useRegisterDevice = <TError = ErrorType<unknown>,
       > => {
       return useMutation(getRegisterDeviceMutationOptions(options), queryClient);
     }
+    export const getGetMyWidgetUrl = () => {
+
+
+
+
+  return `/v1/me/widget`
+}
+
+/**
+ * @summary Home-screen widget: my groups with the state of the question of the day (no options, results or other members)
+ */
+export const getMyWidget = async ( options?: Parameters<typeof apiFetch>[1]): Promise<MyWidget> => {
+
+  return apiFetch<MyWidget>(getGetMyWidgetUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetMyWidgetQueryKey = () => {
+    return [
+    `/v1/me/widget`
+    ] as const;
+    }
+
+
+export const getGetMyWidgetQueryOptions = <TData = Awaited<ReturnType<typeof getMyWidget>>, TError = ErrorType<unknown>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyWidget>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetMyWidgetQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMyWidget>>> = ({ signal }) => getMyWidget({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMyWidget>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetMyWidgetQueryResult = NonNullable<Awaited<ReturnType<typeof getMyWidget>>>
+export type GetMyWidgetQueryError = ErrorType<unknown>
+
+
+/** @summary Home-screen widget: my groups with the state of the question of the day (no options, results or other members) */
+export function useGetMyWidget<TData = Awaited<ReturnType<typeof getMyWidget>>, TError = ErrorType<unknown>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyWidget>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyWidget>>,
+          TError,
+          Awaited<ReturnType<typeof getMyWidget>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Home-screen widget: my groups with the state of the question of the day (no options, results or other members) */
+export function useGetMyWidget<TData = Awaited<ReturnType<typeof getMyWidget>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyWidget>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyWidget>>,
+          TError,
+          Awaited<ReturnType<typeof getMyWidget>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Home-screen widget: my groups with the state of the question of the day (no options, results or other members) */
+export function useGetMyWidget<TData = Awaited<ReturnType<typeof getMyWidget>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyWidget>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Home-screen widget: my groups with the state of the question of the day (no options, results or other members) */
+export function useGetMyWidget<TData = Awaited<ReturnType<typeof getMyWidget>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyWidget>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetMyWidgetQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+

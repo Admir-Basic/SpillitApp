@@ -5,6 +5,7 @@ import {
   ChevronRight,
   Crown,
   Flame,
+  Handshake,
   Medal,
   Share2,
   Target,
@@ -17,7 +18,7 @@ import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-n
 
 import { useGetMemberCard } from '@/api/generated/endpoints/awards/awards';
 import { useGetGroup } from '@/api/generated/endpoints/groups/groups';
-import type { MemberCard } from '@/api/generated/model';
+import type { MemberCard, MemberCardAgreement } from '@/api/generated/model';
 import { AppText } from '@/components/AppText';
 import { Avatar } from '@/components/Avatar';
 import { Card } from '@/components/Card';
@@ -101,6 +102,7 @@ export default function MemberCardScreen() {
       onShare={() => void share(cardRef, t('memberCard.shareTitle', { name: card.member.nickname }))}
       sharing={sharing}
       cardRef={cardRef}
+      isMe={isMe}
       onOpenQuestion={(qid) => router.push({ pathname: '/group/[id]/question/[qid]', params: { id, qid } })}
     />
   );
@@ -115,6 +117,8 @@ type ContentProps = {
   onShare: () => void;
   sharing: boolean;
   cardRef: RefObject<ShareTarget | null>;
+  /** My own card → "You agree most with" (PLAN §3.19; never on someone else's card). */
+  isMe: boolean;
   onOpenQuestion: (questionId: string) => void;
 };
 
@@ -127,6 +131,7 @@ function MemberCardContent({
   onShare,
   sharing,
   cardRef,
+  isMe,
   onOpenQuestion,
 }: ContentProps) {
   const { t, i18n } = useTranslation();
@@ -229,6 +234,9 @@ function MemberCardContent({
           </AppText>
         ) : null}
 
+        {/* Not part of the share image: who I agree with stays private. Hidden when the backend sends null. */}
+        {isMe && card.agreesWith ? <AgreesWithCard agreements={card.agreesWith} /> : null}
+
         <Card>
           <AppText variant="heading">{t('memberCard.hits.heading')}</AppText>
           {card.topWins.length === 0 ? (
@@ -275,7 +283,65 @@ function MemberCardContent({
   );
 }
 
+/** "You agree most with" — up to 3 members with how often our picks matched. */
+function AgreesWithCard({ agreements }: { agreements: MemberCardAgreement[] }) {
+  const { t } = useTranslation();
+  const { colors, radii } = useTheme();
+  const top = agreements.slice(0, 3);
+  return (
+    <Card>
+      <View style={styles.agreeHeader}>
+        <IconTile icon={Handshake} hue="accent" size={36} />
+        <AppText variant="heading" style={styles.flex}>
+          {t('rivals.agreesWith.heading')}
+        </AppText>
+      </View>
+      {top.length === 0 ? (
+        <AppText variant="caption">{t('rivals.agreesWith.empty')}</AppText>
+      ) : (
+        <View style={styles.hits}>
+          {top.map((a) => {
+            // `nickname` can be null for someone who left, even if the contract says string.
+            const name = a.member.nickname || t('recap.formerMember');
+            const line = t('rivals.agreed', { matches: a.matches, shared: a.shared });
+            return (
+              <View
+                key={a.member.userId}
+                accessible
+                accessibilityLabel={`${name}, ${a.percent}%. ${line}`}
+                style={[styles.agreeRow, { backgroundColor: colors.bg, borderColor: colors.border, borderRadius: radii.input }]}
+              >
+                <Avatar uri={a.member.avatarUrl} name={name} size={40} ring="surface" />
+                <View style={styles.flex}>
+                  <AppText variant="bodyStrong" numberOfLines={1}>
+                    {name}
+                  </AppText>
+                  <AppText variant="caption">{line}</AppText>
+                </View>
+                <Chip label={t('memberCard.hits.percent', { percent: a.percent })} hue="accent" tone="soft" size="md" />
+              </View>
+            );
+          })}
+        </View>
+      )}
+    </Card>
+  );
+}
+
 const styles = StyleSheet.create({
+  agreeHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  agreeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    borderWidth: 1,
+  },
   content: {
     padding: 8,
     paddingBottom: 40,

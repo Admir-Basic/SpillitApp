@@ -79,6 +79,12 @@ export const getQuickOverviewResponseActiveGameOneCurrentOnePredictionStatsOneCo
 export const getQuickOverviewResponseActiveGameOneCurrentOnePredictionStatsOneCorrectMax = 9007199254740991;
 
 export const getQuickOverviewResponseActiveGameOneCurrentOneHotSeatMemberUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const getQuickOverviewResponseActiveGameOneCurrentOneWrittenAnswersItemIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const getQuickOverviewResponseActiveGameOneCurrentOneWrittenAnswersItemAuthorOneUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const getQuickOverviewResponseActiveGameOneCurrentOneWrittenAnswersItemLikesMin = -9007199254740991;
+export const getQuickOverviewResponseActiveGameOneCurrentOneWrittenAnswersItemLikesMax = 9007199254740991;
+
+export const getQuickOverviewResponseActiveGameOneCurrentOneWrittenAnswersItemCreatedAtRegExp = new RegExp('^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$');
 export const getQuickOverviewResponseActiveGameOneAnsweredCountMin = -9007199254740991;
 export const getQuickOverviewResponseActiveGameOneAnsweredCountMax = 9007199254740991;
 
@@ -194,7 +200,7 @@ export const GetQuickOverviewResponse = zod.object({
   "kind": zod.enum(['DAILY', 'PACK', 'CUSTOM', 'QUICK']),
   "forDate": zod.iso.date().regex(getQuickOverviewResponseActiveGameOneCurrentOneForDateRegExp),
   "status": zod.enum(['WAITING', 'OPEN', 'CLOSED']),
-  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM']),
+  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM', 'WRITE']),
   "text": zod.string().nullable(),
   "isAnonymous": zod.boolean(),
   "multiSelect": zod.boolean(),
@@ -270,6 +276,7 @@ export const GetQuickOverviewResponse = zod.object({
   "nickname": zod.string(),
   "avatarUrl": zod.string().nullable()
 }),zod.null()]).optional(),
+  "ai": zod.boolean().optional(),
   "coinsEarned": zod.int().min(getQuickOverviewResponseActiveGameOneCurrentOneCoinsEarnedMin).max(getQuickOverviewResponseActiveGameOneCurrentOneCoinsEarnedMax).optional(),
   "quickGameId": zod.uuid().regex(getQuickOverviewResponseActiveGameOneCurrentOneQuickGameIdRegExp).nullish(),
   "canPredict": zod.boolean().optional(),
@@ -287,7 +294,22 @@ export const GetQuickOverviewResponse = zod.object({
   "avatarUrl": zod.string().nullable()
 }),
   "answer": zod.array(zod.string()).nullable()
-}).nullish()
+}).nullish(),
+  "writtenAnswers": zod.array(zod.object({
+  "id": zod.uuid().regex(getQuickOverviewResponseActiveGameOneCurrentOneWrittenAnswersItemIdRegExp),
+  "text": zod.string().nullable(),
+  "author": zod.union([zod.object({
+  "userId": zod.uuid().regex(getQuickOverviewResponseActiveGameOneCurrentOneWrittenAnswersItemAuthorOneUserIdRegExp),
+  "nickname": zod.string(),
+  "avatarUrl": zod.string().nullable()
+}),zod.null()]),
+  "likes": zod.int().min(getQuickOverviewResponseActiveGameOneCurrentOneWrittenAnswersItemLikesMin).max(getQuickOverviewResponseActiveGameOneCurrentOneWrittenAnswersItemLikesMax),
+  "likedByMe": zod.boolean(),
+  "isMine": zod.boolean(),
+  "isBest": zod.boolean(),
+  "removed": zod.boolean(),
+  "createdAt": zod.iso.datetime({"offset":true}).regex(getQuickOverviewResponseActiveGameOneCurrentOneWrittenAnswersItemCreatedAtRegExp).nullable()
+})).nullish()
 }),zod.null()]),
   "answeredCount": zod.int().min(getQuickOverviewResponseActiveGameOneAnsweredCountMin).max(getQuickOverviewResponseActiveGameOneAnsweredCountMax),
   "playersCount": zod.int().min(getQuickOverviewResponseActiveGameOnePlayersCountMin).max(getQuickOverviewResponseActiveGameOnePlayersCountMax),
@@ -299,7 +321,7 @@ export const GetQuickOverviewResponse = zod.object({
   "questionId": zod.uuid().regex(getQuickOverviewResponseActiveGameOneSummaryOneQuestionsItemQuestionIdRegExp),
   "index": zod.int().min(getQuickOverviewResponseActiveGameOneSummaryOneQuestionsItemIndexMin).max(getQuickOverviewResponseActiveGameOneSummaryOneQuestionsItemIndexMax),
   "text": zod.string(),
-  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM']),
+  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM', 'WRITE']),
   "isAnonymous": zod.boolean(),
   "totalVotes": zod.int().min(getQuickOverviewResponseActiveGameOneSummaryOneQuestionsItemTotalVotesMin).max(getQuickOverviewResponseActiveGameOneSummaryOneQuestionsItemTotalVotesMax),
   "winners": zod.array(zod.object({
@@ -351,7 +373,8 @@ export const GetQuickOverviewResponse = zod.object({
 }),zod.null()]).optional(),
   "guestsEnabled": zod.boolean().optional(),
   "joinUrl": zod.string().nullish(),
-  "guestIds": zod.array(zod.uuid().regex(getQuickOverviewResponseActiveGameOneGuestIdsItemRegExp)).optional()
+  "guestIds": zod.array(zod.uuid().regex(getQuickOverviewResponseActiveGameOneGuestIdsItemRegExp)).optional(),
+  "screenUrl": zod.string().nullish()
 }),zod.null()]),
   "sources": zod.array(zod.object({
   "pack": zod.object({
@@ -490,6 +513,12 @@ export const createQuickGameResponseCurrentOnePredictionStatsOneCorrectMin = -90
 export const createQuickGameResponseCurrentOnePredictionStatsOneCorrectMax = 9007199254740991;
 
 export const createQuickGameResponseCurrentOneHotSeatMemberUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const createQuickGameResponseCurrentOneWrittenAnswersItemIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const createQuickGameResponseCurrentOneWrittenAnswersItemAuthorOneUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const createQuickGameResponseCurrentOneWrittenAnswersItemLikesMin = -9007199254740991;
+export const createQuickGameResponseCurrentOneWrittenAnswersItemLikesMax = 9007199254740991;
+
+export const createQuickGameResponseCurrentOneWrittenAnswersItemCreatedAtRegExp = new RegExp('^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$');
 export const createQuickGameResponseAnsweredCountMin = -9007199254740991;
 export const createQuickGameResponseAnsweredCountMax = 9007199254740991;
 
@@ -563,7 +592,7 @@ export const CreateQuickGameResponse = zod.object({
   "kind": zod.enum(['DAILY', 'PACK', 'CUSTOM', 'QUICK']),
   "forDate": zod.iso.date().regex(createQuickGameResponseCurrentOneForDateRegExp),
   "status": zod.enum(['WAITING', 'OPEN', 'CLOSED']),
-  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM']),
+  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM', 'WRITE']),
   "text": zod.string().nullable(),
   "isAnonymous": zod.boolean(),
   "multiSelect": zod.boolean(),
@@ -639,6 +668,7 @@ export const CreateQuickGameResponse = zod.object({
   "nickname": zod.string(),
   "avatarUrl": zod.string().nullable()
 }),zod.null()]).optional(),
+  "ai": zod.boolean().optional(),
   "coinsEarned": zod.int().min(createQuickGameResponseCurrentOneCoinsEarnedMin).max(createQuickGameResponseCurrentOneCoinsEarnedMax).optional(),
   "quickGameId": zod.uuid().regex(createQuickGameResponseCurrentOneQuickGameIdRegExp).nullish(),
   "canPredict": zod.boolean().optional(),
@@ -656,7 +686,22 @@ export const CreateQuickGameResponse = zod.object({
   "avatarUrl": zod.string().nullable()
 }),
   "answer": zod.array(zod.string()).nullable()
-}).nullish()
+}).nullish(),
+  "writtenAnswers": zod.array(zod.object({
+  "id": zod.uuid().regex(createQuickGameResponseCurrentOneWrittenAnswersItemIdRegExp),
+  "text": zod.string().nullable(),
+  "author": zod.union([zod.object({
+  "userId": zod.uuid().regex(createQuickGameResponseCurrentOneWrittenAnswersItemAuthorOneUserIdRegExp),
+  "nickname": zod.string(),
+  "avatarUrl": zod.string().nullable()
+}),zod.null()]),
+  "likes": zod.int().min(createQuickGameResponseCurrentOneWrittenAnswersItemLikesMin).max(createQuickGameResponseCurrentOneWrittenAnswersItemLikesMax),
+  "likedByMe": zod.boolean(),
+  "isMine": zod.boolean(),
+  "isBest": zod.boolean(),
+  "removed": zod.boolean(),
+  "createdAt": zod.iso.datetime({"offset":true}).regex(createQuickGameResponseCurrentOneWrittenAnswersItemCreatedAtRegExp).nullable()
+})).nullish()
 }),zod.null()]),
   "answeredCount": zod.int().min(createQuickGameResponseAnsweredCountMin).max(createQuickGameResponseAnsweredCountMax),
   "playersCount": zod.int().min(createQuickGameResponsePlayersCountMin).max(createQuickGameResponsePlayersCountMax),
@@ -668,7 +713,7 @@ export const CreateQuickGameResponse = zod.object({
   "questionId": zod.uuid().regex(createQuickGameResponseSummaryOneQuestionsItemQuestionIdRegExp),
   "index": zod.int().min(createQuickGameResponseSummaryOneQuestionsItemIndexMin).max(createQuickGameResponseSummaryOneQuestionsItemIndexMax),
   "text": zod.string(),
-  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM']),
+  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM', 'WRITE']),
   "isAnonymous": zod.boolean(),
   "totalVotes": zod.int().min(createQuickGameResponseSummaryOneQuestionsItemTotalVotesMin).max(createQuickGameResponseSummaryOneQuestionsItemTotalVotesMax),
   "winners": zod.array(zod.object({
@@ -720,7 +765,8 @@ export const CreateQuickGameResponse = zod.object({
 }),zod.null()]).optional(),
   "guestsEnabled": zod.boolean().optional(),
   "joinUrl": zod.string().nullish(),
-  "guestIds": zod.array(zod.uuid().regex(createQuickGameResponseGuestIdsItemRegExp)).optional()
+  "guestIds": zod.array(zod.uuid().regex(createQuickGameResponseGuestIdsItemRegExp)).optional(),
+  "screenUrl": zod.string().nullish()
 })
 
 /**
@@ -796,6 +842,12 @@ export const getQuickGameResponseCurrentOnePredictionStatsOneCorrectMin = -90071
 export const getQuickGameResponseCurrentOnePredictionStatsOneCorrectMax = 9007199254740991;
 
 export const getQuickGameResponseCurrentOneHotSeatMemberUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const getQuickGameResponseCurrentOneWrittenAnswersItemIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const getQuickGameResponseCurrentOneWrittenAnswersItemAuthorOneUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const getQuickGameResponseCurrentOneWrittenAnswersItemLikesMin = -9007199254740991;
+export const getQuickGameResponseCurrentOneWrittenAnswersItemLikesMax = 9007199254740991;
+
+export const getQuickGameResponseCurrentOneWrittenAnswersItemCreatedAtRegExp = new RegExp('^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$');
 export const getQuickGameResponseAnsweredCountMin = -9007199254740991;
 export const getQuickGameResponseAnsweredCountMax = 9007199254740991;
 
@@ -869,7 +921,7 @@ export const GetQuickGameResponse = zod.object({
   "kind": zod.enum(['DAILY', 'PACK', 'CUSTOM', 'QUICK']),
   "forDate": zod.iso.date().regex(getQuickGameResponseCurrentOneForDateRegExp),
   "status": zod.enum(['WAITING', 'OPEN', 'CLOSED']),
-  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM']),
+  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM', 'WRITE']),
   "text": zod.string().nullable(),
   "isAnonymous": zod.boolean(),
   "multiSelect": zod.boolean(),
@@ -945,6 +997,7 @@ export const GetQuickGameResponse = zod.object({
   "nickname": zod.string(),
   "avatarUrl": zod.string().nullable()
 }),zod.null()]).optional(),
+  "ai": zod.boolean().optional(),
   "coinsEarned": zod.int().min(getQuickGameResponseCurrentOneCoinsEarnedMin).max(getQuickGameResponseCurrentOneCoinsEarnedMax).optional(),
   "quickGameId": zod.uuid().regex(getQuickGameResponseCurrentOneQuickGameIdRegExp).nullish(),
   "canPredict": zod.boolean().optional(),
@@ -962,7 +1015,22 @@ export const GetQuickGameResponse = zod.object({
   "avatarUrl": zod.string().nullable()
 }),
   "answer": zod.array(zod.string()).nullable()
-}).nullish()
+}).nullish(),
+  "writtenAnswers": zod.array(zod.object({
+  "id": zod.uuid().regex(getQuickGameResponseCurrentOneWrittenAnswersItemIdRegExp),
+  "text": zod.string().nullable(),
+  "author": zod.union([zod.object({
+  "userId": zod.uuid().regex(getQuickGameResponseCurrentOneWrittenAnswersItemAuthorOneUserIdRegExp),
+  "nickname": zod.string(),
+  "avatarUrl": zod.string().nullable()
+}),zod.null()]),
+  "likes": zod.int().min(getQuickGameResponseCurrentOneWrittenAnswersItemLikesMin).max(getQuickGameResponseCurrentOneWrittenAnswersItemLikesMax),
+  "likedByMe": zod.boolean(),
+  "isMine": zod.boolean(),
+  "isBest": zod.boolean(),
+  "removed": zod.boolean(),
+  "createdAt": zod.iso.datetime({"offset":true}).regex(getQuickGameResponseCurrentOneWrittenAnswersItemCreatedAtRegExp).nullable()
+})).nullish()
 }),zod.null()]),
   "answeredCount": zod.int().min(getQuickGameResponseAnsweredCountMin).max(getQuickGameResponseAnsweredCountMax),
   "playersCount": zod.int().min(getQuickGameResponsePlayersCountMin).max(getQuickGameResponsePlayersCountMax),
@@ -974,7 +1042,7 @@ export const GetQuickGameResponse = zod.object({
   "questionId": zod.uuid().regex(getQuickGameResponseSummaryOneQuestionsItemQuestionIdRegExp),
   "index": zod.int().min(getQuickGameResponseSummaryOneQuestionsItemIndexMin).max(getQuickGameResponseSummaryOneQuestionsItemIndexMax),
   "text": zod.string(),
-  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM']),
+  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM', 'WRITE']),
   "isAnonymous": zod.boolean(),
   "totalVotes": zod.int().min(getQuickGameResponseSummaryOneQuestionsItemTotalVotesMin).max(getQuickGameResponseSummaryOneQuestionsItemTotalVotesMax),
   "winners": zod.array(zod.object({
@@ -1026,7 +1094,8 @@ export const GetQuickGameResponse = zod.object({
 }),zod.null()]).optional(),
   "guestsEnabled": zod.boolean().optional(),
   "joinUrl": zod.string().nullish(),
-  "guestIds": zod.array(zod.uuid().regex(getQuickGameResponseGuestIdsItemRegExp)).optional()
+  "guestIds": zod.array(zod.uuid().regex(getQuickGameResponseGuestIdsItemRegExp)).optional(),
+  "screenUrl": zod.string().nullish()
 })
 
 /**
@@ -1102,6 +1171,12 @@ export const joinQuickGameResponseCurrentOnePredictionStatsOneCorrectMin = -9007
 export const joinQuickGameResponseCurrentOnePredictionStatsOneCorrectMax = 9007199254740991;
 
 export const joinQuickGameResponseCurrentOneHotSeatMemberUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const joinQuickGameResponseCurrentOneWrittenAnswersItemIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const joinQuickGameResponseCurrentOneWrittenAnswersItemAuthorOneUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const joinQuickGameResponseCurrentOneWrittenAnswersItemLikesMin = -9007199254740991;
+export const joinQuickGameResponseCurrentOneWrittenAnswersItemLikesMax = 9007199254740991;
+
+export const joinQuickGameResponseCurrentOneWrittenAnswersItemCreatedAtRegExp = new RegExp('^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$');
 export const joinQuickGameResponseAnsweredCountMin = -9007199254740991;
 export const joinQuickGameResponseAnsweredCountMax = 9007199254740991;
 
@@ -1175,7 +1250,7 @@ export const JoinQuickGameResponse = zod.object({
   "kind": zod.enum(['DAILY', 'PACK', 'CUSTOM', 'QUICK']),
   "forDate": zod.iso.date().regex(joinQuickGameResponseCurrentOneForDateRegExp),
   "status": zod.enum(['WAITING', 'OPEN', 'CLOSED']),
-  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM']),
+  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM', 'WRITE']),
   "text": zod.string().nullable(),
   "isAnonymous": zod.boolean(),
   "multiSelect": zod.boolean(),
@@ -1251,6 +1326,7 @@ export const JoinQuickGameResponse = zod.object({
   "nickname": zod.string(),
   "avatarUrl": zod.string().nullable()
 }),zod.null()]).optional(),
+  "ai": zod.boolean().optional(),
   "coinsEarned": zod.int().min(joinQuickGameResponseCurrentOneCoinsEarnedMin).max(joinQuickGameResponseCurrentOneCoinsEarnedMax).optional(),
   "quickGameId": zod.uuid().regex(joinQuickGameResponseCurrentOneQuickGameIdRegExp).nullish(),
   "canPredict": zod.boolean().optional(),
@@ -1268,7 +1344,22 @@ export const JoinQuickGameResponse = zod.object({
   "avatarUrl": zod.string().nullable()
 }),
   "answer": zod.array(zod.string()).nullable()
-}).nullish()
+}).nullish(),
+  "writtenAnswers": zod.array(zod.object({
+  "id": zod.uuid().regex(joinQuickGameResponseCurrentOneWrittenAnswersItemIdRegExp),
+  "text": zod.string().nullable(),
+  "author": zod.union([zod.object({
+  "userId": zod.uuid().regex(joinQuickGameResponseCurrentOneWrittenAnswersItemAuthorOneUserIdRegExp),
+  "nickname": zod.string(),
+  "avatarUrl": zod.string().nullable()
+}),zod.null()]),
+  "likes": zod.int().min(joinQuickGameResponseCurrentOneWrittenAnswersItemLikesMin).max(joinQuickGameResponseCurrentOneWrittenAnswersItemLikesMax),
+  "likedByMe": zod.boolean(),
+  "isMine": zod.boolean(),
+  "isBest": zod.boolean(),
+  "removed": zod.boolean(),
+  "createdAt": zod.iso.datetime({"offset":true}).regex(joinQuickGameResponseCurrentOneWrittenAnswersItemCreatedAtRegExp).nullable()
+})).nullish()
 }),zod.null()]),
   "answeredCount": zod.int().min(joinQuickGameResponseAnsweredCountMin).max(joinQuickGameResponseAnsweredCountMax),
   "playersCount": zod.int().min(joinQuickGameResponsePlayersCountMin).max(joinQuickGameResponsePlayersCountMax),
@@ -1280,7 +1371,7 @@ export const JoinQuickGameResponse = zod.object({
   "questionId": zod.uuid().regex(joinQuickGameResponseSummaryOneQuestionsItemQuestionIdRegExp),
   "index": zod.int().min(joinQuickGameResponseSummaryOneQuestionsItemIndexMin).max(joinQuickGameResponseSummaryOneQuestionsItemIndexMax),
   "text": zod.string(),
-  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM']),
+  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM', 'WRITE']),
   "isAnonymous": zod.boolean(),
   "totalVotes": zod.int().min(joinQuickGameResponseSummaryOneQuestionsItemTotalVotesMin).max(joinQuickGameResponseSummaryOneQuestionsItemTotalVotesMax),
   "winners": zod.array(zod.object({
@@ -1332,7 +1423,8 @@ export const JoinQuickGameResponse = zod.object({
 }),zod.null()]).optional(),
   "guestsEnabled": zod.boolean().optional(),
   "joinUrl": zod.string().nullish(),
-  "guestIds": zod.array(zod.uuid().regex(joinQuickGameResponseGuestIdsItemRegExp)).optional()
+  "guestIds": zod.array(zod.uuid().regex(joinQuickGameResponseGuestIdsItemRegExp)).optional(),
+  "screenUrl": zod.string().nullish()
 })
 
 /**
@@ -1408,6 +1500,12 @@ export const startQuickGameResponseCurrentOnePredictionStatsOneCorrectMin = -900
 export const startQuickGameResponseCurrentOnePredictionStatsOneCorrectMax = 9007199254740991;
 
 export const startQuickGameResponseCurrentOneHotSeatMemberUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const startQuickGameResponseCurrentOneWrittenAnswersItemIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const startQuickGameResponseCurrentOneWrittenAnswersItemAuthorOneUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const startQuickGameResponseCurrentOneWrittenAnswersItemLikesMin = -9007199254740991;
+export const startQuickGameResponseCurrentOneWrittenAnswersItemLikesMax = 9007199254740991;
+
+export const startQuickGameResponseCurrentOneWrittenAnswersItemCreatedAtRegExp = new RegExp('^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$');
 export const startQuickGameResponseAnsweredCountMin = -9007199254740991;
 export const startQuickGameResponseAnsweredCountMax = 9007199254740991;
 
@@ -1481,7 +1579,7 @@ export const StartQuickGameResponse = zod.object({
   "kind": zod.enum(['DAILY', 'PACK', 'CUSTOM', 'QUICK']),
   "forDate": zod.iso.date().regex(startQuickGameResponseCurrentOneForDateRegExp),
   "status": zod.enum(['WAITING', 'OPEN', 'CLOSED']),
-  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM']),
+  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM', 'WRITE']),
   "text": zod.string().nullable(),
   "isAnonymous": zod.boolean(),
   "multiSelect": zod.boolean(),
@@ -1557,6 +1655,7 @@ export const StartQuickGameResponse = zod.object({
   "nickname": zod.string(),
   "avatarUrl": zod.string().nullable()
 }),zod.null()]).optional(),
+  "ai": zod.boolean().optional(),
   "coinsEarned": zod.int().min(startQuickGameResponseCurrentOneCoinsEarnedMin).max(startQuickGameResponseCurrentOneCoinsEarnedMax).optional(),
   "quickGameId": zod.uuid().regex(startQuickGameResponseCurrentOneQuickGameIdRegExp).nullish(),
   "canPredict": zod.boolean().optional(),
@@ -1574,7 +1673,22 @@ export const StartQuickGameResponse = zod.object({
   "avatarUrl": zod.string().nullable()
 }),
   "answer": zod.array(zod.string()).nullable()
-}).nullish()
+}).nullish(),
+  "writtenAnswers": zod.array(zod.object({
+  "id": zod.uuid().regex(startQuickGameResponseCurrentOneWrittenAnswersItemIdRegExp),
+  "text": zod.string().nullable(),
+  "author": zod.union([zod.object({
+  "userId": zod.uuid().regex(startQuickGameResponseCurrentOneWrittenAnswersItemAuthorOneUserIdRegExp),
+  "nickname": zod.string(),
+  "avatarUrl": zod.string().nullable()
+}),zod.null()]),
+  "likes": zod.int().min(startQuickGameResponseCurrentOneWrittenAnswersItemLikesMin).max(startQuickGameResponseCurrentOneWrittenAnswersItemLikesMax),
+  "likedByMe": zod.boolean(),
+  "isMine": zod.boolean(),
+  "isBest": zod.boolean(),
+  "removed": zod.boolean(),
+  "createdAt": zod.iso.datetime({"offset":true}).regex(startQuickGameResponseCurrentOneWrittenAnswersItemCreatedAtRegExp).nullable()
+})).nullish()
 }),zod.null()]),
   "answeredCount": zod.int().min(startQuickGameResponseAnsweredCountMin).max(startQuickGameResponseAnsweredCountMax),
   "playersCount": zod.int().min(startQuickGameResponsePlayersCountMin).max(startQuickGameResponsePlayersCountMax),
@@ -1586,7 +1700,7 @@ export const StartQuickGameResponse = zod.object({
   "questionId": zod.uuid().regex(startQuickGameResponseSummaryOneQuestionsItemQuestionIdRegExp),
   "index": zod.int().min(startQuickGameResponseSummaryOneQuestionsItemIndexMin).max(startQuickGameResponseSummaryOneQuestionsItemIndexMax),
   "text": zod.string(),
-  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM']),
+  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM', 'WRITE']),
   "isAnonymous": zod.boolean(),
   "totalVotes": zod.int().min(startQuickGameResponseSummaryOneQuestionsItemTotalVotesMin).max(startQuickGameResponseSummaryOneQuestionsItemTotalVotesMax),
   "winners": zod.array(zod.object({
@@ -1638,7 +1752,8 @@ export const StartQuickGameResponse = zod.object({
 }),zod.null()]).optional(),
   "guestsEnabled": zod.boolean().optional(),
   "joinUrl": zod.string().nullish(),
-  "guestIds": zod.array(zod.uuid().regex(startQuickGameResponseGuestIdsItemRegExp)).optional()
+  "guestIds": zod.array(zod.uuid().regex(startQuickGameResponseGuestIdsItemRegExp)).optional(),
+  "screenUrl": zod.string().nullish()
 })
 
 /**
@@ -1714,6 +1829,12 @@ export const revealQuickQuestionResponseCurrentOnePredictionStatsOneCorrectMin =
 export const revealQuickQuestionResponseCurrentOnePredictionStatsOneCorrectMax = 9007199254740991;
 
 export const revealQuickQuestionResponseCurrentOneHotSeatMemberUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const revealQuickQuestionResponseCurrentOneWrittenAnswersItemIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const revealQuickQuestionResponseCurrentOneWrittenAnswersItemAuthorOneUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const revealQuickQuestionResponseCurrentOneWrittenAnswersItemLikesMin = -9007199254740991;
+export const revealQuickQuestionResponseCurrentOneWrittenAnswersItemLikesMax = 9007199254740991;
+
+export const revealQuickQuestionResponseCurrentOneWrittenAnswersItemCreatedAtRegExp = new RegExp('^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$');
 export const revealQuickQuestionResponseAnsweredCountMin = -9007199254740991;
 export const revealQuickQuestionResponseAnsweredCountMax = 9007199254740991;
 
@@ -1787,7 +1908,7 @@ export const RevealQuickQuestionResponse = zod.object({
   "kind": zod.enum(['DAILY', 'PACK', 'CUSTOM', 'QUICK']),
   "forDate": zod.iso.date().regex(revealQuickQuestionResponseCurrentOneForDateRegExp),
   "status": zod.enum(['WAITING', 'OPEN', 'CLOSED']),
-  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM']),
+  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM', 'WRITE']),
   "text": zod.string().nullable(),
   "isAnonymous": zod.boolean(),
   "multiSelect": zod.boolean(),
@@ -1863,6 +1984,7 @@ export const RevealQuickQuestionResponse = zod.object({
   "nickname": zod.string(),
   "avatarUrl": zod.string().nullable()
 }),zod.null()]).optional(),
+  "ai": zod.boolean().optional(),
   "coinsEarned": zod.int().min(revealQuickQuestionResponseCurrentOneCoinsEarnedMin).max(revealQuickQuestionResponseCurrentOneCoinsEarnedMax).optional(),
   "quickGameId": zod.uuid().regex(revealQuickQuestionResponseCurrentOneQuickGameIdRegExp).nullish(),
   "canPredict": zod.boolean().optional(),
@@ -1880,7 +2002,22 @@ export const RevealQuickQuestionResponse = zod.object({
   "avatarUrl": zod.string().nullable()
 }),
   "answer": zod.array(zod.string()).nullable()
-}).nullish()
+}).nullish(),
+  "writtenAnswers": zod.array(zod.object({
+  "id": zod.uuid().regex(revealQuickQuestionResponseCurrentOneWrittenAnswersItemIdRegExp),
+  "text": zod.string().nullable(),
+  "author": zod.union([zod.object({
+  "userId": zod.uuid().regex(revealQuickQuestionResponseCurrentOneWrittenAnswersItemAuthorOneUserIdRegExp),
+  "nickname": zod.string(),
+  "avatarUrl": zod.string().nullable()
+}),zod.null()]),
+  "likes": zod.int().min(revealQuickQuestionResponseCurrentOneWrittenAnswersItemLikesMin).max(revealQuickQuestionResponseCurrentOneWrittenAnswersItemLikesMax),
+  "likedByMe": zod.boolean(),
+  "isMine": zod.boolean(),
+  "isBest": zod.boolean(),
+  "removed": zod.boolean(),
+  "createdAt": zod.iso.datetime({"offset":true}).regex(revealQuickQuestionResponseCurrentOneWrittenAnswersItemCreatedAtRegExp).nullable()
+})).nullish()
 }),zod.null()]),
   "answeredCount": zod.int().min(revealQuickQuestionResponseAnsweredCountMin).max(revealQuickQuestionResponseAnsweredCountMax),
   "playersCount": zod.int().min(revealQuickQuestionResponsePlayersCountMin).max(revealQuickQuestionResponsePlayersCountMax),
@@ -1892,7 +2029,7 @@ export const RevealQuickQuestionResponse = zod.object({
   "questionId": zod.uuid().regex(revealQuickQuestionResponseSummaryOneQuestionsItemQuestionIdRegExp),
   "index": zod.int().min(revealQuickQuestionResponseSummaryOneQuestionsItemIndexMin).max(revealQuickQuestionResponseSummaryOneQuestionsItemIndexMax),
   "text": zod.string(),
-  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM']),
+  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM', 'WRITE']),
   "isAnonymous": zod.boolean(),
   "totalVotes": zod.int().min(revealQuickQuestionResponseSummaryOneQuestionsItemTotalVotesMin).max(revealQuickQuestionResponseSummaryOneQuestionsItemTotalVotesMax),
   "winners": zod.array(zod.object({
@@ -1944,7 +2081,8 @@ export const RevealQuickQuestionResponse = zod.object({
 }),zod.null()]).optional(),
   "guestsEnabled": zod.boolean().optional(),
   "joinUrl": zod.string().nullish(),
-  "guestIds": zod.array(zod.uuid().regex(revealQuickQuestionResponseGuestIdsItemRegExp)).optional()
+  "guestIds": zod.array(zod.uuid().regex(revealQuickQuestionResponseGuestIdsItemRegExp)).optional(),
+  "screenUrl": zod.string().nullish()
 })
 
 /**
@@ -2020,6 +2158,12 @@ export const nextQuickQuestionResponseCurrentOnePredictionStatsOneCorrectMin = -
 export const nextQuickQuestionResponseCurrentOnePredictionStatsOneCorrectMax = 9007199254740991;
 
 export const nextQuickQuestionResponseCurrentOneHotSeatMemberUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const nextQuickQuestionResponseCurrentOneWrittenAnswersItemIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const nextQuickQuestionResponseCurrentOneWrittenAnswersItemAuthorOneUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const nextQuickQuestionResponseCurrentOneWrittenAnswersItemLikesMin = -9007199254740991;
+export const nextQuickQuestionResponseCurrentOneWrittenAnswersItemLikesMax = 9007199254740991;
+
+export const nextQuickQuestionResponseCurrentOneWrittenAnswersItemCreatedAtRegExp = new RegExp('^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$');
 export const nextQuickQuestionResponseAnsweredCountMin = -9007199254740991;
 export const nextQuickQuestionResponseAnsweredCountMax = 9007199254740991;
 
@@ -2093,7 +2237,7 @@ export const NextQuickQuestionResponse = zod.object({
   "kind": zod.enum(['DAILY', 'PACK', 'CUSTOM', 'QUICK']),
   "forDate": zod.iso.date().regex(nextQuickQuestionResponseCurrentOneForDateRegExp),
   "status": zod.enum(['WAITING', 'OPEN', 'CLOSED']),
-  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM']),
+  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM', 'WRITE']),
   "text": zod.string().nullable(),
   "isAnonymous": zod.boolean(),
   "multiSelect": zod.boolean(),
@@ -2169,6 +2313,7 @@ export const NextQuickQuestionResponse = zod.object({
   "nickname": zod.string(),
   "avatarUrl": zod.string().nullable()
 }),zod.null()]).optional(),
+  "ai": zod.boolean().optional(),
   "coinsEarned": zod.int().min(nextQuickQuestionResponseCurrentOneCoinsEarnedMin).max(nextQuickQuestionResponseCurrentOneCoinsEarnedMax).optional(),
   "quickGameId": zod.uuid().regex(nextQuickQuestionResponseCurrentOneQuickGameIdRegExp).nullish(),
   "canPredict": zod.boolean().optional(),
@@ -2186,7 +2331,22 @@ export const NextQuickQuestionResponse = zod.object({
   "avatarUrl": zod.string().nullable()
 }),
   "answer": zod.array(zod.string()).nullable()
-}).nullish()
+}).nullish(),
+  "writtenAnswers": zod.array(zod.object({
+  "id": zod.uuid().regex(nextQuickQuestionResponseCurrentOneWrittenAnswersItemIdRegExp),
+  "text": zod.string().nullable(),
+  "author": zod.union([zod.object({
+  "userId": zod.uuid().regex(nextQuickQuestionResponseCurrentOneWrittenAnswersItemAuthorOneUserIdRegExp),
+  "nickname": zod.string(),
+  "avatarUrl": zod.string().nullable()
+}),zod.null()]),
+  "likes": zod.int().min(nextQuickQuestionResponseCurrentOneWrittenAnswersItemLikesMin).max(nextQuickQuestionResponseCurrentOneWrittenAnswersItemLikesMax),
+  "likedByMe": zod.boolean(),
+  "isMine": zod.boolean(),
+  "isBest": zod.boolean(),
+  "removed": zod.boolean(),
+  "createdAt": zod.iso.datetime({"offset":true}).regex(nextQuickQuestionResponseCurrentOneWrittenAnswersItemCreatedAtRegExp).nullable()
+})).nullish()
 }),zod.null()]),
   "answeredCount": zod.int().min(nextQuickQuestionResponseAnsweredCountMin).max(nextQuickQuestionResponseAnsweredCountMax),
   "playersCount": zod.int().min(nextQuickQuestionResponsePlayersCountMin).max(nextQuickQuestionResponsePlayersCountMax),
@@ -2198,7 +2358,7 @@ export const NextQuickQuestionResponse = zod.object({
   "questionId": zod.uuid().regex(nextQuickQuestionResponseSummaryOneQuestionsItemQuestionIdRegExp),
   "index": zod.int().min(nextQuickQuestionResponseSummaryOneQuestionsItemIndexMin).max(nextQuickQuestionResponseSummaryOneQuestionsItemIndexMax),
   "text": zod.string(),
-  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM']),
+  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM', 'WRITE']),
   "isAnonymous": zod.boolean(),
   "totalVotes": zod.int().min(nextQuickQuestionResponseSummaryOneQuestionsItemTotalVotesMin).max(nextQuickQuestionResponseSummaryOneQuestionsItemTotalVotesMax),
   "winners": zod.array(zod.object({
@@ -2250,7 +2410,8 @@ export const NextQuickQuestionResponse = zod.object({
 }),zod.null()]).optional(),
   "guestsEnabled": zod.boolean().optional(),
   "joinUrl": zod.string().nullish(),
-  "guestIds": zod.array(zod.uuid().regex(nextQuickQuestionResponseGuestIdsItemRegExp)).optional()
+  "guestIds": zod.array(zod.uuid().regex(nextQuickQuestionResponseGuestIdsItemRegExp)).optional(),
+  "screenUrl": zod.string().nullish()
 })
 
 /**
@@ -2326,6 +2487,12 @@ export const endQuickGameResponseCurrentOnePredictionStatsOneCorrectMin = -90071
 export const endQuickGameResponseCurrentOnePredictionStatsOneCorrectMax = 9007199254740991;
 
 export const endQuickGameResponseCurrentOneHotSeatMemberUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const endQuickGameResponseCurrentOneWrittenAnswersItemIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const endQuickGameResponseCurrentOneWrittenAnswersItemAuthorOneUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const endQuickGameResponseCurrentOneWrittenAnswersItemLikesMin = -9007199254740991;
+export const endQuickGameResponseCurrentOneWrittenAnswersItemLikesMax = 9007199254740991;
+
+export const endQuickGameResponseCurrentOneWrittenAnswersItemCreatedAtRegExp = new RegExp('^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$');
 export const endQuickGameResponseAnsweredCountMin = -9007199254740991;
 export const endQuickGameResponseAnsweredCountMax = 9007199254740991;
 
@@ -2399,7 +2566,7 @@ export const EndQuickGameResponse = zod.object({
   "kind": zod.enum(['DAILY', 'PACK', 'CUSTOM', 'QUICK']),
   "forDate": zod.iso.date().regex(endQuickGameResponseCurrentOneForDateRegExp),
   "status": zod.enum(['WAITING', 'OPEN', 'CLOSED']),
-  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM']),
+  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM', 'WRITE']),
   "text": zod.string().nullable(),
   "isAnonymous": zod.boolean(),
   "multiSelect": zod.boolean(),
@@ -2475,6 +2642,7 @@ export const EndQuickGameResponse = zod.object({
   "nickname": zod.string(),
   "avatarUrl": zod.string().nullable()
 }),zod.null()]).optional(),
+  "ai": zod.boolean().optional(),
   "coinsEarned": zod.int().min(endQuickGameResponseCurrentOneCoinsEarnedMin).max(endQuickGameResponseCurrentOneCoinsEarnedMax).optional(),
   "quickGameId": zod.uuid().regex(endQuickGameResponseCurrentOneQuickGameIdRegExp).nullish(),
   "canPredict": zod.boolean().optional(),
@@ -2492,7 +2660,22 @@ export const EndQuickGameResponse = zod.object({
   "avatarUrl": zod.string().nullable()
 }),
   "answer": zod.array(zod.string()).nullable()
-}).nullish()
+}).nullish(),
+  "writtenAnswers": zod.array(zod.object({
+  "id": zod.uuid().regex(endQuickGameResponseCurrentOneWrittenAnswersItemIdRegExp),
+  "text": zod.string().nullable(),
+  "author": zod.union([zod.object({
+  "userId": zod.uuid().regex(endQuickGameResponseCurrentOneWrittenAnswersItemAuthorOneUserIdRegExp),
+  "nickname": zod.string(),
+  "avatarUrl": zod.string().nullable()
+}),zod.null()]),
+  "likes": zod.int().min(endQuickGameResponseCurrentOneWrittenAnswersItemLikesMin).max(endQuickGameResponseCurrentOneWrittenAnswersItemLikesMax),
+  "likedByMe": zod.boolean(),
+  "isMine": zod.boolean(),
+  "isBest": zod.boolean(),
+  "removed": zod.boolean(),
+  "createdAt": zod.iso.datetime({"offset":true}).regex(endQuickGameResponseCurrentOneWrittenAnswersItemCreatedAtRegExp).nullable()
+})).nullish()
 }),zod.null()]),
   "answeredCount": zod.int().min(endQuickGameResponseAnsweredCountMin).max(endQuickGameResponseAnsweredCountMax),
   "playersCount": zod.int().min(endQuickGameResponsePlayersCountMin).max(endQuickGameResponsePlayersCountMax),
@@ -2504,7 +2687,7 @@ export const EndQuickGameResponse = zod.object({
   "questionId": zod.uuid().regex(endQuickGameResponseSummaryOneQuestionsItemQuestionIdRegExp),
   "index": zod.int().min(endQuickGameResponseSummaryOneQuestionsItemIndexMin).max(endQuickGameResponseSummaryOneQuestionsItemIndexMax),
   "text": zod.string(),
-  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM']),
+  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM', 'WRITE']),
   "isAnonymous": zod.boolean(),
   "totalVotes": zod.int().min(endQuickGameResponseSummaryOneQuestionsItemTotalVotesMin).max(endQuickGameResponseSummaryOneQuestionsItemTotalVotesMax),
   "winners": zod.array(zod.object({
@@ -2556,7 +2739,8 @@ export const EndQuickGameResponse = zod.object({
 }),zod.null()]).optional(),
   "guestsEnabled": zod.boolean().optional(),
   "joinUrl": zod.string().nullish(),
-  "guestIds": zod.array(zod.uuid().regex(endQuickGameResponseGuestIdsItemRegExp)).optional()
+  "guestIds": zod.array(zod.uuid().regex(endQuickGameResponseGuestIdsItemRegExp)).optional(),
+  "screenUrl": zod.string().nullish()
 })
 
 /**
@@ -2636,6 +2820,12 @@ export const setQuickGuestsResponseCurrentOnePredictionStatsOneCorrectMin = -900
 export const setQuickGuestsResponseCurrentOnePredictionStatsOneCorrectMax = 9007199254740991;
 
 export const setQuickGuestsResponseCurrentOneHotSeatMemberUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const setQuickGuestsResponseCurrentOneWrittenAnswersItemIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const setQuickGuestsResponseCurrentOneWrittenAnswersItemAuthorOneUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const setQuickGuestsResponseCurrentOneWrittenAnswersItemLikesMin = -9007199254740991;
+export const setQuickGuestsResponseCurrentOneWrittenAnswersItemLikesMax = 9007199254740991;
+
+export const setQuickGuestsResponseCurrentOneWrittenAnswersItemCreatedAtRegExp = new RegExp('^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$');
 export const setQuickGuestsResponseAnsweredCountMin = -9007199254740991;
 export const setQuickGuestsResponseAnsweredCountMax = 9007199254740991;
 
@@ -2709,7 +2899,7 @@ export const SetQuickGuestsResponse = zod.object({
   "kind": zod.enum(['DAILY', 'PACK', 'CUSTOM', 'QUICK']),
   "forDate": zod.iso.date().regex(setQuickGuestsResponseCurrentOneForDateRegExp),
   "status": zod.enum(['WAITING', 'OPEN', 'CLOSED']),
-  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM']),
+  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM', 'WRITE']),
   "text": zod.string().nullable(),
   "isAnonymous": zod.boolean(),
   "multiSelect": zod.boolean(),
@@ -2785,6 +2975,7 @@ export const SetQuickGuestsResponse = zod.object({
   "nickname": zod.string(),
   "avatarUrl": zod.string().nullable()
 }),zod.null()]).optional(),
+  "ai": zod.boolean().optional(),
   "coinsEarned": zod.int().min(setQuickGuestsResponseCurrentOneCoinsEarnedMin).max(setQuickGuestsResponseCurrentOneCoinsEarnedMax).optional(),
   "quickGameId": zod.uuid().regex(setQuickGuestsResponseCurrentOneQuickGameIdRegExp).nullish(),
   "canPredict": zod.boolean().optional(),
@@ -2802,7 +2993,22 @@ export const SetQuickGuestsResponse = zod.object({
   "avatarUrl": zod.string().nullable()
 }),
   "answer": zod.array(zod.string()).nullable()
-}).nullish()
+}).nullish(),
+  "writtenAnswers": zod.array(zod.object({
+  "id": zod.uuid().regex(setQuickGuestsResponseCurrentOneWrittenAnswersItemIdRegExp),
+  "text": zod.string().nullable(),
+  "author": zod.union([zod.object({
+  "userId": zod.uuid().regex(setQuickGuestsResponseCurrentOneWrittenAnswersItemAuthorOneUserIdRegExp),
+  "nickname": zod.string(),
+  "avatarUrl": zod.string().nullable()
+}),zod.null()]),
+  "likes": zod.int().min(setQuickGuestsResponseCurrentOneWrittenAnswersItemLikesMin).max(setQuickGuestsResponseCurrentOneWrittenAnswersItemLikesMax),
+  "likedByMe": zod.boolean(),
+  "isMine": zod.boolean(),
+  "isBest": zod.boolean(),
+  "removed": zod.boolean(),
+  "createdAt": zod.iso.datetime({"offset":true}).regex(setQuickGuestsResponseCurrentOneWrittenAnswersItemCreatedAtRegExp).nullable()
+})).nullish()
 }),zod.null()]),
   "answeredCount": zod.int().min(setQuickGuestsResponseAnsweredCountMin).max(setQuickGuestsResponseAnsweredCountMax),
   "playersCount": zod.int().min(setQuickGuestsResponsePlayersCountMin).max(setQuickGuestsResponsePlayersCountMax),
@@ -2814,7 +3020,7 @@ export const SetQuickGuestsResponse = zod.object({
   "questionId": zod.uuid().regex(setQuickGuestsResponseSummaryOneQuestionsItemQuestionIdRegExp),
   "index": zod.int().min(setQuickGuestsResponseSummaryOneQuestionsItemIndexMin).max(setQuickGuestsResponseSummaryOneQuestionsItemIndexMax),
   "text": zod.string(),
-  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM']),
+  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM', 'WRITE']),
   "isAnonymous": zod.boolean(),
   "totalVotes": zod.int().min(setQuickGuestsResponseSummaryOneQuestionsItemTotalVotesMin).max(setQuickGuestsResponseSummaryOneQuestionsItemTotalVotesMax),
   "winners": zod.array(zod.object({
@@ -2866,7 +3072,8 @@ export const SetQuickGuestsResponse = zod.object({
 }),zod.null()]).optional(),
   "guestsEnabled": zod.boolean().optional(),
   "joinUrl": zod.string().nullish(),
-  "guestIds": zod.array(zod.uuid().regex(setQuickGuestsResponseGuestIdsItemRegExp)).optional()
+  "guestIds": zod.array(zod.uuid().regex(setQuickGuestsResponseGuestIdsItemRegExp)).optional(),
+  "screenUrl": zod.string().nullish()
 })
 
 /**
@@ -2944,6 +3151,12 @@ export const removeQuickGuestResponseCurrentOnePredictionStatsOneCorrectMin = -9
 export const removeQuickGuestResponseCurrentOnePredictionStatsOneCorrectMax = 9007199254740991;
 
 export const removeQuickGuestResponseCurrentOneHotSeatMemberUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const removeQuickGuestResponseCurrentOneWrittenAnswersItemIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const removeQuickGuestResponseCurrentOneWrittenAnswersItemAuthorOneUserIdRegExp = new RegExp('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$');
+export const removeQuickGuestResponseCurrentOneWrittenAnswersItemLikesMin = -9007199254740991;
+export const removeQuickGuestResponseCurrentOneWrittenAnswersItemLikesMax = 9007199254740991;
+
+export const removeQuickGuestResponseCurrentOneWrittenAnswersItemCreatedAtRegExp = new RegExp('^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$');
 export const removeQuickGuestResponseAnsweredCountMin = -9007199254740991;
 export const removeQuickGuestResponseAnsweredCountMax = 9007199254740991;
 
@@ -3017,7 +3230,7 @@ export const RemoveQuickGuestResponse = zod.object({
   "kind": zod.enum(['DAILY', 'PACK', 'CUSTOM', 'QUICK']),
   "forDate": zod.iso.date().regex(removeQuickGuestResponseCurrentOneForDateRegExp),
   "status": zod.enum(['WAITING', 'OPEN', 'CLOSED']),
-  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM']),
+  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM', 'WRITE']),
   "text": zod.string().nullable(),
   "isAnonymous": zod.boolean(),
   "multiSelect": zod.boolean(),
@@ -3093,6 +3306,7 @@ export const RemoveQuickGuestResponse = zod.object({
   "nickname": zod.string(),
   "avatarUrl": zod.string().nullable()
 }),zod.null()]).optional(),
+  "ai": zod.boolean().optional(),
   "coinsEarned": zod.int().min(removeQuickGuestResponseCurrentOneCoinsEarnedMin).max(removeQuickGuestResponseCurrentOneCoinsEarnedMax).optional(),
   "quickGameId": zod.uuid().regex(removeQuickGuestResponseCurrentOneQuickGameIdRegExp).nullish(),
   "canPredict": zod.boolean().optional(),
@@ -3110,7 +3324,22 @@ export const RemoveQuickGuestResponse = zod.object({
   "avatarUrl": zod.string().nullable()
 }),
   "answer": zod.array(zod.string()).nullable()
-}).nullish()
+}).nullish(),
+  "writtenAnswers": zod.array(zod.object({
+  "id": zod.uuid().regex(removeQuickGuestResponseCurrentOneWrittenAnswersItemIdRegExp),
+  "text": zod.string().nullable(),
+  "author": zod.union([zod.object({
+  "userId": zod.uuid().regex(removeQuickGuestResponseCurrentOneWrittenAnswersItemAuthorOneUserIdRegExp),
+  "nickname": zod.string(),
+  "avatarUrl": zod.string().nullable()
+}),zod.null()]),
+  "likes": zod.int().min(removeQuickGuestResponseCurrentOneWrittenAnswersItemLikesMin).max(removeQuickGuestResponseCurrentOneWrittenAnswersItemLikesMax),
+  "likedByMe": zod.boolean(),
+  "isMine": zod.boolean(),
+  "isBest": zod.boolean(),
+  "removed": zod.boolean(),
+  "createdAt": zod.iso.datetime({"offset":true}).regex(removeQuickGuestResponseCurrentOneWrittenAnswersItemCreatedAtRegExp).nullable()
+})).nullish()
 }),zod.null()]),
   "answeredCount": zod.int().min(removeQuickGuestResponseAnsweredCountMin).max(removeQuickGuestResponseAnsweredCountMax),
   "playersCount": zod.int().min(removeQuickGuestResponsePlayersCountMin).max(removeQuickGuestResponsePlayersCountMax),
@@ -3122,7 +3351,7 @@ export const RemoveQuickGuestResponse = zod.object({
   "questionId": zod.uuid().regex(removeQuickGuestResponseSummaryOneQuestionsItemQuestionIdRegExp),
   "index": zod.int().min(removeQuickGuestResponseSummaryOneQuestionsItemIndexMin).max(removeQuickGuestResponseSummaryOneQuestionsItemIndexMax),
   "text": zod.string(),
-  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM']),
+  "type": zod.enum(['PICK_ONE', 'PICK_MANY', 'YES_NO', 'OPTIONS', 'WOULD_YOU_RATHER', 'DUEL_1V1', 'TEAM_2V2', 'PREDICT', 'TEAMS', 'ROLE', 'CUSTOM', 'WRITE']),
   "isAnonymous": zod.boolean(),
   "totalVotes": zod.int().min(removeQuickGuestResponseSummaryOneQuestionsItemTotalVotesMin).max(removeQuickGuestResponseSummaryOneQuestionsItemTotalVotesMax),
   "winners": zod.array(zod.object({
@@ -3174,6 +3403,7 @@ export const RemoveQuickGuestResponse = zod.object({
 }),zod.null()]).optional(),
   "guestsEnabled": zod.boolean().optional(),
   "joinUrl": zod.string().nullish(),
-  "guestIds": zod.array(zod.uuid().regex(removeQuickGuestResponseGuestIdsItemRegExp)).optional()
+  "guestIds": zod.array(zod.uuid().regex(removeQuickGuestResponseGuestIdsItemRegExp)).optional(),
+  "screenUrl": zod.string().nullish()
 })
 

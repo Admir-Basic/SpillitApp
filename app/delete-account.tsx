@@ -16,6 +16,7 @@ import { showToast } from '@/components/Toast';
 import { syncPushTokenIfGranted } from '@/features/push/push';
 import { startOverAfterAccountDeletion } from '@/features/session/auth';
 import { openSubscriptionManagement } from '@/features/update/store';
+import { clearWidget } from '@/features/widget/sync';
 import { useAlertError } from '@/hooks/useAlertError';
 import { useTheme } from '@/theme';
 
@@ -60,6 +61,8 @@ export default function DeleteAccountScreen() {
     }
     router.dismissTo('/');
     showToast(t('deleteAccount.done'));
+    // Home-screen widgets must not keep the deleted account's groups (the new account syncs again by itself).
+    await clearWidget({ keepEnabled: true });
     await startOverAfterAccountDeletion();
     void syncPushTokenIfGranted();
   };

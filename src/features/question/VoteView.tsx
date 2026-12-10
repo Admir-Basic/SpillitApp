@@ -12,6 +12,7 @@ import { EmojiTile } from '@/components/EmojiTile';
 import { PillButton } from '@/components/PillButton';
 import { PredictionPicker } from '@/features/predictions/PredictionPicker';
 import { usePredictionsEnabled } from '@/features/predictions/predictions';
+import { WriteVote } from '@/features/write/WriteVote';
 import { HUES, linearGradient, onColor, onGradient, useTheme } from '@/theme';
 
 import { TeamsVote } from './TeamsVote';
@@ -24,6 +25,8 @@ type Props = {
   onSubmit: (choice: string[], prediction?: string) => void;
   /** Replaces the default "pick one" line above the options (e.g. hot seat: "What will Amra say?"). */
   hint?: string;
+  /** WRITE questions (PLAN §3.14): send the written answer. Without it the send button stays disabled. */
+  onSubmitText?: (text: string) => void;
 };
 
 type OptionProps = {
@@ -164,13 +167,17 @@ function VsDivider() {
 }
 
 /** State C — voting (PLAN.md §4.5 C, §5). Single choice votes on tap; multi-select confirms. */
-export function VoteView({ question, submitting, error, onSubmit, hint: customHint }: Props) {
+export function VoteView({ question, submitting, error, onSubmit, hint: customHint, onSubmitText }: Props) {
   const { t } = useTranslation();
   const errorMessage = useErrorMessage();
   const [selected, setSelected] = useState<string[]>([]);
   // Optional "predict the outcome": picked before voting, sent together with the vote.
   const predictionsEnabled = usePredictionsEnabled();
   const [prediction, setPrediction] = useState<string | null>(null);
+
+  if (question.type === 'WRITE') {
+    return <WriteVote question={question} submitting={submitting} error={error} onSubmit={onSubmitText} />;
+  }
 
   if (question.type === 'TEAMS') {
     return (
